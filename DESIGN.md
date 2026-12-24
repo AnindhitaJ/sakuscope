@@ -1,7 +1,7 @@
 # SakuScope Design System (`DESIGN.md`)
 
 **Style:** Soft Claymorphism × Pastel Kawaii (Pink Pastel & Ungu Lavender) + Frosted Glass Navigation  
-**Mascot:** Saku-chan (Chibi Cewek Rambut Lavender & Pita Pink)  
+**Mascot:** Y2K World Chibi Squad (8 karakter cewek cantik dari berbagai belahan dunia dengan fashion Y2K)  
 **Standard:** WCAG 2.1 AA Contrast (≥ 4.5:1 teks normal), 8px Spacing Rhythm, 44px Touch Targets
 
 ---
@@ -9,7 +9,15 @@
 ## 1. Prinsip & Arah Visual
 
 1. **Tactile & Gemes (Soft Claymorphism)**: Kartu membulat empuk (`20px–24px`), border lembut `1.5px`, dan bayangan ganda halus (*outer glow* + *inner cushion*) bernuansa pink–lavender.
-2. **Maskot Chibi Cewek (Saku-chan)**: Karakter chibi cewek ekspresif yang bereaksi sesuai kondisi keuangan (`happy`, `sweat`, `rich`, `think`, `chart`, `note`, `clock`, `heart`), dengan `aria-hidden="true"` agar ramah screen reader.
+2. **Y2K World Chibi Squad (8 Karakter Cewek Berbeda)**:
+   - `happy` **Britney / Cali Pop Diva** (USA) — rambut pirang *high pigtails*, *pink baby tee*, rok denim *low-rise*, anting *gold hoops*.
+   - `rich` **Amara** (Afrika Barat) — kulit cokelat eksotis, *afro puffs* dengan *butterfly clips* pastel, atasan lilac metalik, *silver hoops*.
+   - `think` **Hana** (Jepang / Harajuku) — bob *hime-cut* hitam dengan *pink streak*, *choker*, atasan ungu pastel.
+   - `chart` **Priya** (India) — rambut panjang bergelombang gelap, kacamata oval *tinted pink* khas Y2K, atasan kupu-kupu.
+   - `note` **Sofia** (Brasil / Latina) — gelombang cokelat karamel, bandana putih Y2K, *hot-pink velour tracksuit*, pena pastel.
+   - `clock` **Amina** (Nusantara / Timur Tengah) — hijab lavender Y2K dengan pin bunga pink, kardigan baby-pink.
+   - `heart` **Minji** (Korea / Seoul) — *twin space buns* dengan ujung pink ombre, *heart choker*, atasan lilac.
+   - `sweat` **Chloe** (Prancis / Eropa) — rambut jahe bergelombang, baret pink Y2K, atasan garis biru-pink.
 3. **Keterbacaan & Kontras AA**: Semua teks utama, subjudul, dan warna semantik diuji memenuhi rasio kontras minimal **4.5:1** di mode terang maupun mode gelap.
 4. **Bebas Emoji/Simbol Struktural**: Seluruh ikon navigasi, aksi (termasuk duplikat transaksi), dan lencana kategori memakai SVG vektor seragam (`stroke-width: 1.8px`, `round` cap/join).
 
