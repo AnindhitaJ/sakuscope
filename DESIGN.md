@@ -21,6 +21,15 @@
      - *Magenta lace tie-front cardigan* + *white crop tank* + *floral-patch flared jeans* + kacamata oval *tinted pink*.
      - *Pink/purple butterfly halter top* + *black contrast-stitch baggy cargo pants* + *chunky pink platform flip-flops* + tas *rhinestone* Y2K.
      - *White graphic baby tank* + *metallic/emerald leather flared pants* + kacamata hitam mini + *shoulder bag* + *pointed heels*.
+   - **Scene Grup Ikonik Film 2000-an (aktif di aplikasi)**:
+     - **Naik Mobil Convertible Pink (`SCENE('car')`)** — *Mean Girls* vibe: Britney & Amara naik mobil *pink convertible* `Y2K·00` bareng *(Beranda)*.
+     - **Abis Shopping Bareng (`SCENE('shop')`)** — *Clueless / Shopaholic* vibe: Sofia & Britney jalan bareng bawa *shopping bags* pink & lavender *(Transaksi)*.
+     - **Besties Squad (`SCENE('squad')`)** — Sofia, Britney & Amara berdempetan bareng *(Lainnya & Login)*.
+   - **Referensi Fashion & Scene Batch Berikutnya (siap di-generate setelah kuota gambar reset)**:
+     - *Beaded teal/pastel corset top* + *rhinestone-swirl low-rise flared jeans* + tas bahu denim + sandal platform denim + *choker* berlian.
+     - *Magenta lace tie-front cardigan* + *white crop tank* + *floral-patch flared jeans* + kacamata oval *tinted pink*.
+     - *Pink/purple butterfly halter top* + *black contrast-stitch baggy cargo pants* + *chunky pink platform flip-flops* + tas *rhinestone* Y2K.
+     - *White graphic baby tank* + *metallic/emerald leather flared pants* + kacamata hitam mini + *shoulder bag* + *pointed heels*.
 3. **Keterbacaan & Kontras AA**: Semua teks utama, subjudul, dan warna semantik diuji memenuhi rasio kontras minimal **4.5:1** di mode terang maupun mode gelap.
 4. **Bebas Emoji/Simbol Struktural**: Seluruh ikon navigasi, aksi (termasuk duplikat transaksi), dan lencana kategori memakai SVG vektor seragam (`stroke-width: 1.8px`, `round` cap/join).
 
