@@ -67,7 +67,7 @@ const ICO=(d,c='ic-gn',sm)=>`<span class="ic ${sm?'ic-sm ':''}${c}"><svg viewBox
 function go(t,f){tab=t;if(f)F=Object.assign({q:'',ty:'',c:'',n:'',all:0},f);V();scrollTo(0,0)}
 const Rk=n=>Math.abs(n)>=10000?R(Math.round(n/1000)*1000):R(n),addD=(d,k)=>new Date(new Date(d+'T00:00:00Z').getTime()+k*864e5).toISOString().slice(0,10);
 function gajiLast(m){const L=S.t.filter(t=>t.ty=='in'&&nn(t.c)=='gaji'&&t.d<=td()).sort((a,b)=>a.d<b.d?-1:1);if(!L.length)return null;const G=[];L.forEach(t=>{const p=G[G.length-1];if(p&&dd(p.e,t.d)<=4){p.e=t.d;p.tot+=t.a;p.n++}else G.push({s:t.d,e:t.d,tot:t.a,n:1})});
-let idx=G.length-1;if(m&&m.length==7){const inM=G.findIndex(g=>g.s.slice(0,7)==m);if(inM>=0)idx=inM;else{idx=-1;for(let i=G.length-1;i>=0;i--)if(G[i].s.slice(0,7)<=m){idx=i;break}}}
+let idx=G.length-1;if(m&&m.length==7){const ms=m+'-01',me=m+'-'+String(new Date(+m.slice(0,4),+m.slice(5),0).getDate()).padStart(2,'0');let best=0;idx=-1;G.forEach((g,i)=>{const ge=G[i+1]?addD(G[i+1].s,-1):td(),ov=dd(g.s>ms?g.s:ms,ge<me?ge:me)+1;if(ov>best){best=ov;idx=i}})}
 if(idx<0)return null;const g=G[idx],nx=G[idx+1],pv=G[idx-1],end=nx?addD(nx.s,-1):td(),done=!!nx;
 const diffs=[];for(let i=1;i<G.length;i++){const d=dd(G[i-1].s,G[i].s);if(d>=20&&d<=40)diffs.push(d)}
 const cyc=diffs.length?Math.round(mdn(diffs)):30,exL=S.t.filter(t=>t.ty=='ex'&&t.d>=g.s&&t.d<=end),spent=sum(exL),days=Math.max(1,dd(g.s,end)+1),rem=g.tot-spent,avg=spent/days,left=Math.max(0,cyc-days),estD=addD(g.s,cyc),gc=grp(exL,t=>t.c),top=gc[0]||null,flex=gc.find(x=>/jajan|belanja|main|makan/i.test(x.k))||top;
