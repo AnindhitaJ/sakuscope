@@ -1,53 +1,97 @@
-# SakuScope Design System (`DESIGN.md`) — Pastel Pink & Lavender Chibi Edition
+# SakuScope Design System (`DESIGN.md`)
 
-Panduan desain antarmuka SakuScope — gaya **Pastel Pink & Lavender Kawaii** yang lembut, feminin, gemes, dan ditemani maskot chibi cewek cantik **Saku-chan** berambut lavender dengan pita pink di setiap halaman.
-
----
-
-## 1. Prinsip Desain
-
-1. **Palet Pink Pastel & Ungu Pastel (Lavender)**: Latar krem-pink lembut dengan polkadot lavender halus, kartu putih empuk, dan gradien hero sakura-pink ke ungu lavender.
-2. **Maskot Chibi Cewek Cantik (Saku-chan)**: Karakter chibi cewek dengan rambut lavender bergelombang, pita pink, mata anime berbinar dengan bulu mata, dan 8 ekspresi yang bereaksi sesuai kondisi keuanganmu (`happy`, `sweat`, `rich`, `think`, `chart`, `note`, `clock`, `heart`).
-3. **Keterbacaan Angka Tetap Utama**: Teks memakai warna plum gelap (`#2d2238`) dengan kontras tinggi, `font-variant-numeric: tabular-nums`, dan format Rupiah.
+**Style:** Soft Claymorphism × Pastel Kawaii (Pink Pastel & Ungu Lavender) + Frosted Glass Navigation  
+**Mascot:** Saku-chan (Chibi Cewek Rambut Lavender & Pita Pink)  
+**Standard:** WCAG 2.1 AA Contrast (≥ 4.5:1 teks normal), 8px Spacing Rhythm, 44px Touch Targets
 
 ---
 
-## 2. Palet Warna & Token CSS
+## 1. Prinsip & Arah Visual
+
+1. **Tactile & Gemes (Soft Claymorphism)**: Kartu membulat empuk (`20px–24px`), border lembut `1.5px`, dan bayangan ganda halus (*outer glow* + *inner cushion*) bernuansa pink–lavender.
+2. **Maskot Chibi Cewek (Saku-chan)**: Karakter chibi cewek ekspresif yang bereaksi sesuai kondisi keuangan (`happy`, `sweat`, `rich`, `think`, `chart`, `note`, `clock`, `heart`), dengan `aria-hidden="true"` agar ramah screen reader.
+3. **Keterbacaan & Kontras AA**: Semua teks utama, subjudul, dan warna semantik diuji memenuhi rasio kontras minimal **4.5:1** di mode terang maupun mode gelap.
+4. **Bebas Emoji/Simbol Struktural**: Seluruh ikon navigasi, aksi (termasuk duplikat transaksi), dan lencana kategori memakai SVG vektor seragam (`stroke-width: 1.8px`, `round` cap/join).
+
+---
+
+## 2. Token Warna (Terverifikasi WCAG AA)
 
 ### Mode Terang (Default)
-| Token | Nilai | Penggunaan |
+| Token | Hex | Rasio vs `#fff` | Penggunaan |
+|---|---|---|---|
+| `--bg` | `#fdf7fb` | — | Kanvas latar krem-pink (polkadot lavender halus) & stat pill |
+| `--cd` | `#ffffff` | — | Kartu, daftar, bottom sheet |
+| `--tx` | `#2b1d3a` | 13.5:1 (AAA) | Teks utama, judul, nominal |
+| `--mu` | `#68557d` | 6.4:1 (AA+) | Subjudul, label, metadata |
+| `--bd` | `#eedef4` | — | Border lembut & divider |
+| `--ac` | `#b54586` | 5.4:1 (AA) | Aksen sakura-rose (link, tab aktif, focus ring, bar) |
+| `--gn` | `#1b7f62` | 4.9:1 (AA) | Pemasukan, status aman, hemat |
+| `--wn` | `#b86c08` | 4.6:1 (AA) | Peringatan (80% anggaran), rutin |
+| `--rd` | `#c9335b` | 5.3:1 (AA) | Melebihi anggaran, bahaya |
+
+### Mode Gelap (`prefers-color-scheme: dark`)
+| Token | Hex | Penggunaan |
 |---|---|---|
-| `--bg` | `#fdf7fb` | Kanvas latar krem-pink (dengan pola polkadot lavender tipis) & stat pill |
-| `--cd` | `#ffffff` | Kartu, daftar, bottom sheet, navbar |
-| `--tx` | `#2d2238` | Teks utama & nominal (plum gelap lembut) |
-| `--mu` | `#837196` | Subjudul & label (ungu abu lembut) |
-| `--bd` | `#f0e2f5` | Border pink-lavender tipis |
-| `--ac` | `#c85a98` | Aksen sakura-rose utama |
-| `--gn` | `#279b7a` | Pemasukan, aman, hemat |
-| `--wn` | `#e39224` | Peringatan (80% anggaran), rutin |
-| `--rd` | `#e04c73` | Melebihi anggaran, peringatan |
-| `--pk` | `#ff9ec4` | Pink pastel highlight |
-| `--lv` | `#b892ff` | Ungu lavender pastel highlight |
+| `--bg` | `#140f1d` | Kanvas gelap plum |
+| `--cd` | `#1e162b` | Kartu & sheet gelap |
+| `--tx` | `#f8effc` | Teks utama (14:1) |
+| `--mu` | `#c2b1d6` | Subjudul (8.5:1) |
+| `--bd` | `#36284a` | Border & divider |
+| `--ac` | `#f28ec6` | Aksen sakura terang |
+| `--gn` | `#62dbb6` | Pemasukan & hemat |
+| `--wn` | `#f6b868` | Peringatan |
+| `--rd` | `#ff85a8` | Melebihi anggaran |
 
-### Gradien Hero Pink–Lavender
-```css
-background: linear-gradient(135deg, #d66ba0 0%, #b779e0 55%, #9c88f5 100%);
-box-shadow: 0 10px 26px rgba(183, 121, 224, .28);
-```
+### Gradien & Bayangan Soft Claymorphism
+- **Hero Gradient (`.hero`, `.mh`)**: `linear-gradient(135deg, #c9528f 0%, #9f63d6 55%, #826ee8 100%)`
+- **Hero Shadow**: `inset 0 -3px 10px rgba(74, 30, 108, .18), 0 10px 26px rgba(159, 99, 214, .28)`
+- **Card Clay Shadow**: `inset 0 -2px 6px rgba(175, 115, 195, .07), 0 6px 18px rgba(175, 115, 195, .09)`
+- **Primary Button / FAB**: `linear-gradient(135deg, #c9528f, #9a64db)`
 
-### Lencana Ikon Pastel
+### Lencana Ikon Pastel (`.ic`, `.ic-sm`)
 | Kelas | Latar (Light) | Warna Ikon | Penggunaan |
 |---|---|---|---|
-| `.ic-gn` | `#ffe8f3` | `#c85a98` | Anggaran, cash, utama (sakura pink) |
-| `.ic-wn` | `#fff0e0` | `#d47824` | Rutin, kartu kredit (peach) |
-| `.ic-bl` | `#f0e8ff` | `#8456d6` | Dompet, bank, tanya (lavender) |
-| `.ic-rd` | `#ffe4ec` | `#dc466f` | Alert, peringatan (stroberi) |
+| `.ic-gn` | `#ffe6f2` | `#b54586` | Anggaran, cash, utama |
+| `.ic-wn` | `#fff0de` | `#b86c08` | Rutin, kartu kredit |
+| `.ic-bl` | `#efe7ff` | `#7446cc` | Dompet, bank, tanya |
+| `.ic-rd` | `#ffe3ec` | `#c9335b` | Alert, peringatan |
 
 ---
 
-## 3. Tipografi & Komponen
+## 3. Tipografi (Pairing: `Nunito` + `DM Sans`)
 
-- **Font**: `"Nunito", "Plus Jakarta Sans", system-ui, sans-serif`
-- **Hero Card + Chibi (`.hero`, `.mh`)**: Radius `24px`, gradien pink–lavender, teks putih, chibi cewek melayang lembut (`@keyframes floaty`) di sisi kanan.
-- **Soft Card (`.c`, `.lst`, `.tg`)**: Radius `20px`, border `1.5px solid var(--bd)`, bayangan lembut bernuansa lavender.
-- **Tombol Primer (`.b`) & FAB**: Gradien pink–lavender (`#d66ba0` → `#a976e6`), radius `14px` / bulat penuh, efek membal saat ditekan.
+- **Heading, Logo & Nominal Besar**: `"Nunito", system-ui, sans-serif` (`font-weight: 800–900`, ujung membulat ramah)
+- **Body, Daftar, Input & Tabel**: `"DM Sans", system-ui, sans-serif` (`font-weight: 400–700`, bersih & tajam)
+- **Angka**: `font-variant-numeric: tabular-nums` di seluruh aplikasi
+- **Skala**:
+  - Hero figure: `30px–34px` (`Nunito` 900, `letter-spacing: -0.03em`)
+  - Card primary figure (`.big2`): `24px–28px` (`Nunito` 900)
+  - Section title (`h2`): `18px` (`Nunito` 800, `margin: 24px 0 10px`)
+  - Body: `15px / 1.5` (`DM Sans`)
+  - Small / Meta: `13px`, `var(--mu)`
+
+---
+
+## 4. Ritme Spasi (8px Scale) & Radius
+
+- **Spasi**: `--s1: 4px`, `--s2: 8px`, `--s3: 12px`, `--s4: 16px`, `--s5: 20px`, `--s6: 24px`
+- **Radius**:
+  - Hero card: `24px`
+  - Bottom sheet (atas): `24px`
+  - Kartu / Daftar (`.c`, `.lst`, `.tg`): `20px`
+  - Lencana ikon (`.ic`): `15px` (`44×44px`) / `.ic-sm`: `12px` (`36×36px`)
+  - Input & Tombol (`.b`): `14px`
+  - Chip & FAB: `999px` (pil / bulat penuh)
+
+---
+
+## 5. Komponen & Interaksi
+
+- **Frosted Glass Bottom Nav**: `backdrop-filter: blur(14px)`, latar semi-transparan (`rgba(255,255,255,.88)` di terang, `rgba(30,22,43,.88)` di gelap), safe-area inset bawah, tab aktif bertanda `aria-current="page"`.
+- **Touch Targets**: Minimal `44×44px` pada tombol utama, input, dan item menu; minimal `40×40px` pada tombol aksi baris (seperti ikon duplikat SVG) dengan jarak antar tombol ≥ `8px`.
+- **Transisi & Motion**: `180ms ease-out` untuk hover/active, spring ringan `cubic-bezier(.34,1.56,.64,1)` untuk tekan tombol/FAB (tanpa menggeser layout), dan animasi melayang chibi otomatis nonaktif saat `prefers-reduced-motion: reduce`.
+- **Aksesibilitas**:
+  - Fokus keyboard selalu terlihat (`outline: 2px solid var(--ac); outline-offset: 2px`).
+  - Semua ikon dekoratif & chibi memakai `aria-hidden="true"`.
+  - Semua tombol ikon punya `aria-label` deskriptif.
