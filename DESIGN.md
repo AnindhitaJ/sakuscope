@@ -12,7 +12,11 @@
    - `chibis/britney.png` (USA) — *high pigtails* pirang + *pink scrunchies*, *sparkly pink halter crop top*, *low-rise distressed flared jeans* dengan glitter ombre pink-lavender.
    - `chibis/amara.png` (Afrika Barat) — *curly afro puffs* + *butterfly clips* pink-ungu, *metallic lilac star halter top*, *white low-rise cargo pants* + sabuk pink, *chunky lilac sneakers*.
    - `chibis/sofia.png` (Brasil / Latina) — gelombang *honey-caramel* + bandana putih, *hot-pink velour tracksuit* berbandul hati perak + *chunky white sneakers*.
-   - **Referensi Fashion Batch Berikutnya (siap di-generate setelah kuota gambar reset)**:
+   - **Scene Grup Ikonik Film 2000-an (aktif di aplikasi)**:
+     - **Naik Mobil Convertible Pink (`SCENE('car')`)** — *Mean Girls* vibe: Britney & Amara naik mobil *pink convertible* `Y2K·00` bareng *(Beranda)*.
+     - **Abis Shopping Bareng (`SCENE('shop')`)** — *Clueless / Shopaholic* vibe: Sofia & Britney jalan bareng bawa *shopping bags* pink & lavender *(Transaksi)*.
+     - **Besties Squad (`SCENE('squad')`)** — Sofia, Britney & Amara berdempetan bareng *(Lainnya & Login)*.
+   - **Referensi Fashion & Scene Batch Berikutnya (siap di-generate setelah kuota gambar reset)**:
      - *Beaded teal/pastel corset top* + *rhinestone-swirl low-rise flared jeans* + tas bahu denim + sandal platform denim + *choker* berlian.
      - *Magenta lace tie-front cardigan* + *white crop tank* + *floral-patch flared jeans* + kacamata oval *tinted pink*.
      - *Pink/purple butterfly halter top* + *black contrast-stitch baggy cargo pants* + *chunky pink platform flip-flops* + tas *rhinestone* Y2K.
