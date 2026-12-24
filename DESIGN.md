@@ -8,7 +8,10 @@
 ## 1. Prinsip & Arah Visual
 
 1. **Tactile & Gemes (Soft Claymorphism)**: Kartu membulat empuk (`20px–24px`), border lembut `1.5px`, dan bayangan ganda halus (*outer glow* + *inner cushion*) bernuansa pink–lavender.
-2. **Bersih Tanpa Maskot**: Fokus pada angka, tipografi yang rapi, dan lencana ikon vektor pastel tanpa ilustrasi maskot.
+2. **Illustrated Y2K Chibi Dolls (PNG transparan berdetail tinggi)**:
+   - `chibis/britney.png` (USA) — *high pigtails* pirang + *pink scrunchies*, *sparkly pink halter crop top*, *low-rise distressed flared jeans* dengan glitter ombre pink-lavender.
+   - `chibis/amara.png` (Afrika Barat) — *curly afro puffs* + *butterfly clips* pink-ungu, *metallic lilac star halter top*, *white low-rise cargo pants* + sabuk pink, *chunky lilac sneakers*.
+   - `chibis/sofia.png` (Brasil / Latina) — gelombang *honey-caramel* + bandana putih, *hot-pink velour tracksuit* berbandul hati perak + *chunky white sneakers*.
 3. **Keterbacaan & Kontras AA**: Semua teks utama, subjudul, dan warna semantik diuji memenuhi rasio kontras minimal **4.5:1** di mode terang maupun mode gelap.
 4. **Bebas Emoji/Simbol Struktural**: Seluruh ikon navigasi, aksi (termasuk duplikat transaksi), dan lencana kategori memakai SVG vektor seragam (`stroke-width: 1.8px`, `round` cap/join).
 
