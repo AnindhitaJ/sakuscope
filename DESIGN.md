@@ -1,23 +1,14 @@
-# SakuScope Design System (`DESIGN.md`) — Kawaii Chibi Edition
+# SakuScope Design System (`DESIGN.md`) — Pastel Pink & Lavender Chibi Edition
 
-Panduan desain antarmuka SakuScope — gaya **Pastel Mint Kawaii** yang gemes, hangat, membulat lembut, dan ditemani maskot chibi **Saku-chan** di setiap halaman, sambil tetap menjaga keterbacaan angka keuangan.
+Panduan desain antarmuka SakuScope — gaya **Pastel Pink & Lavender Kawaii** yang lembut, feminin, gemes, dan ditemani maskot chibi cewek cantik **Saku-chan** berambut lavender dengan pita pink di setiap halaman.
 
 ---
 
 ## 1. Prinsip Desain
 
-1. **Gemes tapi tetap rapi**: Sudut membulat lembut (`20px–24px`), tipografi bulat (`Nunito`), warna pastel, dan maskot chibi ekspresif — tanpa mengorbankan kejelasan nominal Rupiah.
-2. **Maskot Saku-chan yang ekspresif**: Setiap hero card dan status penting ditemani chibi Saku-chan yang bereaksi terhadap kondisi keuanganmu:
-   - `happy` — ceria & memegang koin (Beranda aman, Lainnya)
-   - `sweat` — berkeringat gemes (melebihi anggaran / sisa gaji ketat)
-   - `rich` — mata berbinar penuh bintang (Dompet, sisa gaji aman)
-   - `think` — pose berpikir + gelembung `?` (Tanya SakuScope)
-   - `chart` — berkacamata bulat (Analitik)
-   - `note` — memegang pensil (Transaksi & empty state)
-   - `clock` — lonceng pengingat (Rutin)
-   - `heart` — memeluk hati pink (Insight & Keluarga)
-3. **Permukaan empuk (Soft Squircle)**: Kartu putih di atas latar pastel lembut dengan pola titik halus, border tipis, dan bayangan lembut.
-4. **Lencana ikon pastel**: Ikon garis dalam kotak membulat pastel (mint, peach, lavender-biru, stroberi).
+1. **Palet Pink Pastel & Ungu Pastel (Lavender)**: Latar krem-pink lembut dengan polkadot lavender halus, kartu putih empuk, dan gradien hero sakura-pink ke ungu lavender.
+2. **Maskot Chibi Cewek Cantik (Saku-chan)**: Karakter chibi cewek dengan rambut lavender bergelombang, pita pink, mata anime berbinar dengan bulu mata, dan 8 ekspresi yang bereaksi sesuai kondisi keuanganmu (`happy`, `sweat`, `rich`, `think`, `chart`, `note`, `clock`, `heart`).
+3. **Keterbacaan Angka Tetap Utama**: Teks memakai warna plum gelap (`#2d2238`) dengan kontras tinggi, `font-variant-numeric: tabular-nums`, dan format Rupiah.
 
 ---
 
@@ -26,49 +17,37 @@ Panduan desain antarmuka SakuScope — gaya **Pastel Mint Kawaii** yang gemes, h
 ### Mode Terang (Default)
 | Token | Nilai | Penggunaan |
 |---|---|---|
-| `--bg` | `#f5f7f6` | Kanvas latar (dengan pola polkadot pastel tipis) & stat pill |
+| `--bg` | `#fdf7fb` | Kanvas latar krem-pink (dengan pola polkadot lavender tipis) & stat pill |
 | `--cd` | `#ffffff` | Kartu, daftar, bottom sheet, navbar |
-| `--tx` | `#1c2638` | Teks utama & nominal |
-| `--mu` | `#6c788b` | Subjudul & label |
-| `--bd` | `#e4ece8` | Border lembut |
-| `--ac` | `#167c68` | Aksen mint-emerald utama |
-| `--gn` | `#169670` | Pemasukan, aman, hemat |
-| `--wn` | `#e08e16` | Peringatan (80% anggaran), rutin |
-| `--rd` | `#df4d57` | Melebihi anggaran, peringatan |
-| `--pk` | `#ff8fab` | Aksen pipi merah / kawaii highlight |
+| `--tx` | `#2d2238` | Teks utama & nominal (plum gelap lembut) |
+| `--mu` | `#837196` | Subjudul & label (ungu abu lembut) |
+| `--bd` | `#f0e2f5` | Border pink-lavender tipis |
+| `--ac` | `#c85a98` | Aksen sakura-rose utama |
+| `--gn` | `#279b7a` | Pemasukan, aman, hemat |
+| `--wn` | `#e39224` | Peringatan (80% anggaran), rutin |
+| `--rd` | `#e04c73` | Melebihi anggaran, peringatan |
+| `--pk` | `#ff9ec4` | Pink pastel highlight |
+| `--lv` | `#b892ff` | Ungu lavender pastel highlight |
 
-### Gradien Hero Pastel-Emerald
+### Gradien Hero Pink–Lavender
 ```css
-background: linear-gradient(135deg, #167c68 0%, #249b82 58%, #41b59b 100%);
-box-shadow: 0 10px 26px rgba(22, 124, 104, .2);
+background: linear-gradient(135deg, #d66ba0 0%, #b779e0 55%, #9c88f5 100%);
+box-shadow: 0 10px 26px rgba(183, 121, 224, .28);
 ```
 
 ### Lencana Ikon Pastel
 | Kelas | Latar (Light) | Warna Ikon | Penggunaan |
 |---|---|---|---|
-| `.ic-gn` | `#e3f7f0` | `#167c68` | Anggaran, cash, aman |
-| `.ic-wn` | `#fff2db` | `#c4760a` | Rutin, kartu kredit |
-| `.ic-bl` | `#e9f0ff` | `#3a6ad4` | Dompet, bank, tanya |
-| `.ic-rd` | `#ffe8ee` | `#d9455a` | Alert, keluarga/hati |
+| `.ic-gn` | `#ffe8f3` | `#c85a98` | Anggaran, cash, utama (sakura pink) |
+| `.ic-wn` | `#fff0e0` | `#d47824` | Rutin, kartu kredit (peach) |
+| `.ic-bl` | `#f0e8ff` | `#8456d6` | Dompet, bank, tanya (lavender) |
+| `.ic-rd` | `#ffe4ec` | `#dc466f` | Alert, peringatan (stroberi) |
 
 ---
 
-## 3. Tipografi
+## 3. Tipografi & Komponen
 
-- **Font**: `"Nunito", "Plus Jakarta Sans", system-ui, sans-serif` (bulat, ramah, gemes)
-- **Angka**: `font-variant-numeric: tabular-nums`
-- **Skala**:
-  - Hero figure: `28px–32px`, `font-weight: 900`, putih
-  - Card primary figure (`.big2`): `24px`, `font-weight: 900`
-  - Section title (`h2`): `18px`, `font-weight: 800`
-  - Body / Row title: `15px`, `font-weight: 700`
-
----
-
-## 4. Komponen Inti
-
-- **Hero Card + Chibi (`.hero`, `.mh`, `.mh-w`)**: Radius `24px`, padding `20px`, gradien mint-emerald, tata letak teks kiri + chibi Saku-chan melayang pelan (`@keyframes floaty`) di kanan.
-- **Soft Card (`.c`, `.lst`, `.tg`)**: Radius `20px`, border `1.5px solid var(--bd)`, bayangan halus.
-- **Icon-Badge List Row (`.li`, `.tr`)**: Lencana ikon squircle `44×44` (`border-radius: 15px`) atau `36×36` (`border-radius: 12px`), subjudul hidup, chevron `.cv` rata tengah kanan.
-- **Tombol & Input**: Radius `14px`, tombol primer (`.b`) dan chip (`.chip`) membulat ramah, FAB `+` dengan efek membal lembut.
-- **Animasi**: Gerakan mengambang halus pada chibi (otomatis nonaktif saat `prefers-reduced-motion: reduce`).
+- **Font**: `"Nunito", "Plus Jakarta Sans", system-ui, sans-serif`
+- **Hero Card + Chibi (`.hero`, `.mh`)**: Radius `24px`, gradien pink–lavender, teks putih, chibi cewek melayang lembut (`@keyframes floaty`) di sisi kanan.
+- **Soft Card (`.c`, `.lst`, `.tg`)**: Radius `20px`, border `1.5px solid var(--bd)`, bayangan lembut bernuansa lavender.
+- **Tombol Primer (`.b`) & FAB**: Gradien pink–lavender (`#d66ba0` → `#a976e6`), radius `14px` / bulat penuh, efek membal saat ditekan.
