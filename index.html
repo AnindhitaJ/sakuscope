@@ -203,7 +203,7 @@ async function pull(){const[w,c,b,t,r]=await Promise.all(ORD.map(all)),{data:s,e
 const tt=t.filter(x=>!x.deleted_at);H={};
 if(!w.length&&!tt.length){await push();return}
 let n=Date.now();const wm={};
-S.w=w.map(x=>{const o={id:n++,u:x.id,n:x.name,b:+x.initial_balance};wm[x.id]=o.id;return o});
+S.w=[];w.forEach(x=>{const f=S.w.find(y=>nn(y.n)==nn(x.name));if(f){wm[x.id]=f.id;return}const o={id:n++,u:x.id,n:x.name,b:+x.initial_balance};wm[x.id]=o.id;S.w.push(o)});
 if(c.length)S.c=c.map(x=>x.name);
 S.t=tt.map(x=>({id:n++,u:x.id,d:x.tx_date,n:x.name,a:+x.amount,ty:x.type,c:x.category||(x.type=='tf'?'Transfer':'Others'),w:wm[x.wallet_id],w2:wm[x.wallet_to_id]||null,note:x.note||''}));
 S.bud={};b.forEach(x=>S.bud[x.category]=+x.amount);
@@ -246,8 +246,8 @@ function af(v){if(ed!='new')return;const k=nn(v),t=S.t.filter(x=>nn(x.n)==k&&x.t
 const csvOf=l=>'tanggal,jenis,nama,nominal,kategori,dompet,dompet_tujuan,catatan\n'+l.map(t=>[t.d,t.ty,q(t.n),t.a,q(t.c),q(wn(t.w)),q(wn(t.w2)),q(t.note)].join(',')).join('\n');
 function dl(p){const l=p?inM(M):S.t;if(!l.length)return toast('Tidak ada transaksi untuk diunduh');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csvOf(l)],{type:'text/csv'}));a.download='sakuscope-'+(p?'periode':'semua')+'-'+td()+'.csv';document.body.appendChild(a);a.click();a.remove();toast(l.length+' transaksi diunduh')}
 let RF=0;
-function aw(){const n=$('#nw').value.trim();if(n){S.w.push({id:Date.now(),n,b:0});save();V()}}
-function rnw(id){const w=S.w.find(x=>x.id==id),n=prompt('Nama dompet',w.n);if(n&&n.trim()){w.n=n.trim();save();V()}}
+function aw(){const n=$('#nw').value.trim();if(!n)return;if(S.w.some(x=>nn(x.n)==nn(n)))return toast('Dompet "'+n+'" sudah ada');S.w.push({id:Date.now(),n,b:0});save();V()}
+function rnw(id){const w=S.w.find(x=>x.id==id),n=prompt('Nama dompet',w.n);if(n&&n.trim()){if(S.w.some(x=>x.id!=id&&nn(x.n)==nn(n)))return toast('Dompet "'+n.trim()+'" sudah ada');w.n=n.trim();save();V()}}
 function dw(id){if(S.w.length<2)return toast('Minimal harus ada satu dompet');const w=S.w.find(x=>x.id==id);S.w=S.w.filter(x=>x.id!=id);save();V();toast('Dompet dihapus','Urungkan',()=>{S.w.push(w);save();V()})}
 function ac(){const n=$('#nc').value.trim();if(n&&!S.c.includes(n)){S.c.push(n);save();V()}}
 function dc(c){S.c=S.c.filter(x=>x!=c);delete S.bud[c];save();V()}
