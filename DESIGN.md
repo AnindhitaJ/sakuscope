@@ -51,11 +51,11 @@
 | `--wn` | `#f6b868` | Peringatan |
 | `--rd` | `#ff85a8` | Melebihi anggaran |
 
-### Gradien & Bayangan Soft Claymorphism
-- **Hero Gradient (`.hero`, `.mh`)**: `linear-gradient(135deg, #c9528f 0%, #9f63d6 55%, #826ee8 100%)`
-- **Hero Shadow**: `inset 0 -3px 10px rgba(74, 30, 108, .18), 0 10px 26px rgba(159, 99, 214, .28)`
-- **Card Clay Shadow**: `inset 0 -2px 6px rgba(175, 115, 195, .07), 0 6px 18px rgba(175, 115, 195, .09)`
-- **Primary Button / FAB**: `linear-gradient(135deg, #c9528f, #9a64db)`
+### Gradien & Bayangan Soft Pastel
+- **Hero Gradient (`.hero`, `.mh`)**: `linear-gradient(135deg, #ffd6eb 0%, #ecd8ff 100%)` dengan teks plum gelap `#3b254a` (kontras ≥ 10:1), border `#f0d2ee`, tanpa bulatan/dekorasi overlay.
+- **Hero Shadow**: `0 8px 24px rgba(195, 140, 220, .16)`
+- **Card Shadow**: `inset 0 -2px 6px rgba(175, 115, 195, .07), 0 6px 18px rgba(175, 115, 195, .09)`
+- **Primary Button / FAB**: `linear-gradient(135deg, #e27eb2, #c392ee)`
 
 ### Lencana Ikon Pastel (`.ic`, `.ic-sm`)
 | Kelas | Latar (Light) | Warna Ikon | Penggunaan |
