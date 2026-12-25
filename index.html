@@ -511,14 +511,15 @@ async function lwLoad(silent){
   LW.loading=1;LW.err='';
   if(!silent&&tab=='lw')V();
   try{
-    const today=td();
+    const today=td(),yest=addD(today,-1);
     if(!LW.selDate||LW.selDate>today)LW.selDate=today;
     const cm_=lwMonthBounds(today.slice(0,7)),cal_=lwMonthBounds(LW.calMonth);
     const{error:pe}=await sb.rpc('ensure_user_profile');if(pe)throw pe;
-    const[sR,tR,selR,mR,cR,rwR,acR,wlR,stR]=await Promise.all([
+    const[sR,tR,yR,selR,mR,cR,rwR,acR,wlR,stR]=await Promise.all([
       sb.from('settings').select('*').eq('user_id',LW_UID).single(),
       sb.from('daily_logs').select('*').eq('user_id',LW_UID).eq('log_date',today).maybeSingle(),
-      LW.selDate==today?Promise.resolve(null):sb.from('daily_logs').select('*').eq('user_id',LW_UID).eq('log_date',LW.selDate).maybeSingle(),
+      sb.from('daily_logs').select('*').eq('user_id',LW_UID).eq('log_date',yest).maybeSingle(),
+      LW.selDate==today||LW.selDate==yest?Promise.resolve(null):sb.from('daily_logs').select('*').eq('user_id',LW_UID).eq('log_date',LW.selDate).maybeSingle(),
       sb.from('daily_logs').select('id,log_date,status,created_at').eq('user_id',LW_UID).gte('log_date',cm_.start).lte('log_date',cm_.end).order('log_date',{ascending:true}),
       LW.calMonth==today.slice(0,7)?Promise.resolve(null):sb.from('daily_logs').select('id,log_date,status,created_at').eq('user_id',LW_UID).gte('log_date',cal_.start).lte('log_date',cal_.end).order('log_date',{ascending:true}),
       sb.from('rewards').select('*').eq('user_id',LW_UID).order('earned_date',{ascending:false}).order('created_at',{ascending:false}).limit(500),
@@ -526,10 +527,11 @@ async function lwLoad(silent){
       sb.from('wishlist').select('*').eq('user_id',LW_UID).order('created_at',{ascending:false}),
       sb.rpc('get_statistics',{p_local_date:today})
     ]);
-    for(const r of [sR,tR,selR,mR,cR,rwR,acR,wlR,stR])if(r&&r.error)throw r.error;
+    for(const r of [sR,tR,yR,selR,mR,cR,rwR,acR,wlR,stR])if(r&&r.error)throw r.error;
     LW.settings=sR.data;
     LW.todayLog=tR.data;
-    LW.selLog=LW.selDate==today?tR.data:selR.data;
+    LW.yestLog=yR.data;
+    LW.selLog=LW.selDate==today?tR.data:LW.selDate==yest?yR.data:selR.data;
     LW.monthLogs=mR.data||[];
     LW.calLogs=LW.calMonth==today.slice(0,7)?LW.monthLogs:(cR.data||[]);
     LW.rewards=rwR.data||[];
@@ -555,20 +557,20 @@ async function lwPickDate(d){
     if(LW.selDate==d){LW.selLog=data;V()}
   }catch(err){toast(lwErr(err))}
 }
-async function lwCheckIn(status){
+async function lwCheckIn(status,logDate){
   if(LW.busy||!sb)return;
   LW.busy=1;V();
   try{
-    const today=td();
-    const{data,error}=await sb.rpc('check_in',{p_status:status,p_log_date:LW.selDate,p_local_today:today});
+    const today=td(),targetDate=logDate||LW.selDate;
+    const{data,error}=await sb.rpc('check_in',{p_status:status,p_log_date:targetDate,p_local_today:today});
     if(error)throw error;
     await lwLoad(1);
     if(data&&data.earned_reward){
-      LW.cel=data.reward_name||'Hadiah target rutin';
+      LW.cel=data.reward_name||'Hadiah tercapai';
       V();
       setTimeout(lwConfetti,40);
     }else{
-      const lbl=LW.selDate==today?'Hari ini':dn(LW.selDate);
+      const lbl=targetDate==today?'Hari ini':targetDate==addD(today,-1)?'Kemarin':dn(targetDate);
       toast(status=='no_spend'?`${lbl} dicatat sebagai No Spend (+1 Win)`:`${lbl} dicatat sebagai Spent`);
     }
     if(data&&Array.isArray(data.newly_unlocked)&&data.newly_unlocked.length){
@@ -733,17 +735,25 @@ function lwConfetti(){
     if(now-t0<3800)requestAnimationFrame(fr);else ctx.clearRect(0,0,rc.width,rc.height);
   })(t0);
 }
+function lwYestCard(){
+  if(!sb||!LW.ready||LW.yestLog)return '';
+  const yest=addD(td(),-1),jj=S.t.filter(t=>t.ty=='ex'&&t.d==yest&&nn(t.c)=='jajan'),hasJ=jj.length>0;
+  const sub=hasJ?`Ada ${jj.length} transaksi Jajan (${R(sum(jj))}) di SakuScope`:'Tidak ada transaksi Jajan di SakuScope';
+  const mainSt=hasJ?'spent':'no_spend',altSt=hasJ?'no_spend':'spent';
+  const mainLbl=hasJ?'Konfirmasi Spent':'Konfirmasi No Spend (+1 Win)',altLbl=hasJ?'Ubah ke No Spend':'Ubah ke Spent';
+  return `<h2>Konfirmasi Little Wins kemarin</h2><div class="c"><div class="row" style="align-items:flex-start"><div><b>${dn(yest)} belum di-check-in</b><br><small>${sub}</small></div><span class="lw-badge ${hasJ?'sp':'ns'}">${hasJ?'Ada Jajan':'No Jajan'}</span></div><div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap"><button class="b" style="flex:1;min-height:42px" ${LW.busy?'disabled':''} onclick="lwCheckIn('${mainSt}','${yest}')">${mainLbl}</button><button class="l" style="padding:8px 10px" ${LW.busy?'disabled':''} onclick="lwCheckIn('${altSt}','${yest}')">${altLbl}</button></div></div>`;
+}
 function lwDashCard(){
   if(!sb)return '';
   if(!LW.ready)return `<h2>Little Wins</h2><div class="lst"><button class="li" onclick="go('lw')">${ICO(LWIC,'ic-gn')}<span class="lt"><b>No-Spend Tracker</b><small>${LW.loading?'Memuat data Little Wins…':'Catat No Spend harian & kumpulkan Wins'}</small></span><span class="cv" aria-hidden="true">›</span></button></div>`;
   const s=LW.settings||{};
   const stBadge=LW.todayLog?(LW.todayLog.status=='no_spend'?'<span class="lw-badge ns">No Spend hari ini</span>':'<span class="lw-badge sp">Spent hari ini</span>'):'<span class="lw-badge ac">Belum check-in</span>';
-  return `<h2>Little Wins</h2><div class="c" onclick="go('lw')" style="cursor:pointer"><div class="row"><div style="display:flex;align-items:center;gap:12px">${ICO(LWIC,'ic-gn',1)}<div><b style="font-size:17px">${s.wins||0} Wins</b><br><small>${s.total_no_spend||0} No Spend · ${s.total_rewards||0} hadiah</small></div></div>${stBadge}</div></div>`;
+  return `${lwYestCard()}<h2>Little Wins</h2><div class="c" onclick="go('lw')" style="cursor:pointer"><div class="row"><div style="display:flex;align-items:center;gap:12px">${ICO(LWIC,'ic-gn',1)}<div><b style="font-size:17px">${s.wins||0} Wins</b><br><small>${s.total_no_spend||0} No Spend · ${s.total_rewards||0} hadiah</small></div></div>${stBadge}</div></div>`;
 }
 function lwTabCheckin(){
   const s=LW.settings||{},today=td(),isTd=LW.selDate==today,log=LW.selLog;
-  const dayEx=S.t.filter(t=>t.ty=='ex'&&t.d==LW.selDate),dayExTot=sum(dayEx);
-  const hint=dayEx.length?`Catatan SakuScope (${isTd?'hari ini':dn(LW.selDate)}): ada <b>${dayEx.length} pengeluaran</b> (${R(dayExTot)}).`:`Catatan SakuScope (${isTd?'hari ini':dn(LW.selDate)}): belum ada pengeluaran tercatat.`;
+  const dayEx=S.t.filter(t=>t.ty=='ex'&&t.d==LW.selDate),dayJj=dayEx.filter(t=>nn(t.c)=='jajan');
+  const hint=dayJj.length?`Catatan SakuScope (${isTd?'hari ini':dn(LW.selDate)}): ada <b>${dayJj.length} Jajan</b> (${R(sum(dayJj))}).`:dayEx.length?`Catatan SakuScope (${isTd?'hari ini':dn(LW.selDate)}): tidak ada Jajan (hanya ${dayEx.length} pengeluaran lain).`:`Catatan SakuScope (${isTd?'hari ini':dn(LW.selDate)}): belum ada pengeluaran Jajan.`;
   const nsM=LW.monthLogs.filter(x=>x.status=='no_spend').length,spM=LW.monthLogs.filter(x=>x.status=='spent').length,totM=nsM+spM,rtM=totM?Math.round(nsM/totM*100):0;
   const cm_=lwMonthBounds(today.slice(0,7)),rwM=LW.rewards.filter(r=>r.earned_date>=cm_.start&&r.earned_date<=cm_.end).length;
   const badge=!log?'<span class="lw-badge">Belum check-in</span>':log.status=='no_spend'?'<span class="lw-badge ns">No Spend</span>':'<span class="lw-badge sp">Spent</span>';
