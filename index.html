@@ -838,17 +838,22 @@ function lwTabCal(){
   </div>`;
 }
 function lwTabRewards(){
+  return `<div class="c"><div class="row"><div><b>Total hadiah diraih</b><br><small>Riwayat hadiah yang sudah kamu kumpulkan</small></div><b style="font-family:Nunito,sans-serif;font-size:22px;color:var(--ac)">${LW.rewards.length}</b></div></div>
+  ${LW.rewards.length?`<div class="c">${LW.rewards.map(r=>`<div class="bd"><div class="row"><div><b>${e(r.reward_name)}</b><br><small>${dn(r.earned_date)} · target ${r.goal_wins||r.streak_length} Wins</small></div><span class="lw-badge ac">+1</span></div></div>`).join('')}</div>`:`<div class="c empty">${CHIBI('happy',64)}<b>Belum ada hadiah</b>Riwayat hadiahmu akan muncul di sini.</div>`}`;
+}
+function lwTabBadges(){
   const un=new Map(LW.achievements.map(a=>[a.achievement_key,a.unlocked_at])),s=LW.settings||{};
   const vals={ci:+(s.total_checkins||0),ns:+(s.total_no_spend||0),rw:+(s.total_rewards||0),wn:+(s.wins||0),wl:LW.wishlist.filter(w=>w.item_type!='recurring'&&w.owned).length};
-  const items=LW_ACH.map(a=>{const at=un.get(a.k),cur=vals[a.m]||0,ok=Boolean(at)||cur>=a.g;return{...a,at,cur,ok,pct:Math.min(100,Math.round(cur/a.g*100))}});
-  const openCnt=items.filter(x=>x.ok).length;
-  return `<div class="c"><div class="row"><div><b>Koleksi lencana</b><br><small>${openCnt} dari ${items.length} lencana sudah terbuka</small></div><b>${Math.round(openCnt/items.length*100)}%</b></div><div class="bar" style="margin-top:8px"><i style="width:${Math.round(openCnt/items.length*100)}%"></i></div></div>
+  const all=LW_ACH.map(a=>{const at=un.get(a.k),cur=vals[a.m]||0,ok=Boolean(at)||cur>=a.g;return{...a,at,cur,ok,pct:Math.min(100,Math.round(cur/a.g*100))}});
+  const openCnt=all.filter(x=>x.ok).length,bf=LW.bdF||'all';
+  const items=all.filter(x=>bf=='open'?x.ok:bf=='lock'?!x.ok:true);
+  const flts=[['all',`Semua (${all.length})`],['open',`Terbuka (${openCnt})`],['lock',`Terkunci (${all.length-openCnt})`]];
+  return `<div class="c"><div class="row"><div><b>Koleksi lencana</b><br><small>${openCnt} dari ${all.length} lencana sudah terbuka</small></div><b>${Math.round(openCnt/all.length*100)}%</b></div><div class="bar" style="margin-top:8px"><i style="width:${Math.round(openCnt/all.length*100)}%"></i></div></div>
+  <div class="lw-tabs">${flts.map(x=>`<button class="chip ${bf==x[0]?'on':''}" onclick="LW.bdF='${x[0]}';V()">${x[1]}</button>`).join('')}</div>
   <div class="lw-ach">${items.map(a=>{
     const foot=a.ok?`<small style="margin-top:auto;font-weight:700;color:var(--ac)">${a.at?'Terbuka '+dn(a.at.slice(0,10)):'Tercapai!'}</small>`:`<div style="margin-top:auto"><div class="bar" style="height:6px;margin:4px 0"><i style="width:${a.pct}%"></i></div><small style="font-weight:700">${a.cur} / ${a.g} · kurang ${a.g-a.cur}</small></div>`;
     return `<div class="lw-ach-c ${a.ok?'':'lk'}">${ICO(a.ic,a.ok?'ic-gn':'ic-bl',1)}<b>${a.t}</b><small>${a.d}</small>${foot}</div>`;
-  }).join('')}</div>
-  <h2>Riwayat hadiah (${LW.rewards.length})</h2>
-  ${LW.rewards.length?`<div class="c">${LW.rewards.map(r=>`<div class="bd"><div class="row"><div><b>${e(r.reward_name)}</b><br><small>${dn(r.earned_date)} · target ${r.goal_wins||r.streak_length} Wins</small></div><span class="lw-badge ac">+1</span></div></div>`).join('')}</div>`:`<div class="c empty">${CHIBI('happy',64)}<b>Belum ada hadiah</b>Riwayat hadiahmu akan muncul di sini.</div>`}`;
+  }).join('')}</div>`;
 }
 function lwTabStats(){
   const st_=LW.stats||{},cm_=st_.current_month_performance||{},hist=st_.monthly_history||[];
@@ -889,9 +894,9 @@ function lw(){
   if(!sb)return `<div class="row"><h2 style="margin:12px 0">Little Wins</h2><button class="l" onclick="go('more')">‹ Lainnya</button></div><div class="c empty">${CHIBI('think',72)}<b>Butuh koneksi Supabase</b>Masuk ke akun SakuScope terlebih dahulu untuk memakai Little Wins.</div>`;
   if(!LW.ready&&!LW.loading&&!LW.err)setTimeout(()=>lwLoad(0),0);
   const s=LW.settings||{},totC=+(s.total_checkins||0),totNs=+(s.total_no_spend||0),sr=totC?Math.round(totNs/totC*100):0;
-  const subTabs=[['ci','Check-in'],['wl','Wishlist'],['cal','Kalender'],['rw','Hadiah & Lencana'],['st','Statistik']];
+  const subTabs=[['ci','Check-in'],['wl','Wishlist'],['cal','Kalender'],['bd','Lencana'],['rw','Hadiah'],['st','Statistik']];
   const body=!LW.ready?(LW.loading?`<div class="c empty">${CHIBI('happy',68)}<b>Memuat Little Wins…</b>Mengambil data dari database bersama.</div>`:`<div class="c empty">${CHIBI('sweat',68)}<b>Gagal memuat</b>${e(LW.err||'Cek koneksi lalu coba lagi.')}<br><button class="b" style="margin-top:12px" onclick="lwLoad(0)">Coba lagi</button></div>`)
-    :(LW.tab=='ci'?lwTabCheckin():LW.tab=='wl'?lwTabWishlist():LW.tab=='cal'?lwTabCal():LW.tab=='rw'?lwTabRewards():lwTabStats());
+    :(LW.tab=='ci'?lwTabCheckin():LW.tab=='wl'?lwTabWishlist():LW.tab=='cal'?lwTabCal():LW.tab=='bd'?lwTabBadges():LW.tab=='rw'?lwTabRewards():lwTabStats());
   return `<div class="row" style="margin-bottom:4px"><button class="l" style="padding-left:0" onclick="go('more')">‹ Lainnya</button><button class="l" onclick="lwLoad(0)" aria-label="Segarkan data">${LW.loading?'Memuat…':'Segarkan'}</button></div>
   <div class="mh" style="margin-top:4px"><div class="mh-w"><div><small>Little Wins · No-Spend Tracker</small><div class="big2">${s.wins||0} Wins</div><p class="lw-quote">“${e(lwQuote())}”</p></div>${CHIBI('heart',74)}</div>
   <div class="lw-kpi"><div><b>${s.wins||0}</b><small>Wins</small></div><div><b>${totNs}</b><small>No Spend</small></div><div><b>${s.total_rewards||0}</b><small>Hadiah</small></div><div><b>${sr}%</b><small>Sukses</small></div></div></div>
