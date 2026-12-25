@@ -736,20 +736,18 @@ function lwConfetti(){
 function lwDashCard(){
   if(!sb)return '';
   if(!LW.ready)return `<h2>Little Wins</h2><div class="lst"><button class="li" onclick="go('lw')">${ICO(LWIC,'ic-gn')}<span class="lt"><b>No-Spend Tracker</b><small>${LW.loading?'Memuat data Little Wins…':'Catat No Spend harian & kumpulkan Wins'}</small></span><span class="cv" aria-hidden="true">›</span></button></div>`;
-  const s=LW.settings||{},act=LW.wishlist.find(x=>x.item_type=='recurring'&&x.is_active);
+  const s=LW.settings||{};
   const stBadge=LW.todayLog?(LW.todayLog.status=='no_spend'?'<span class="lw-badge ns">No Spend hari ini</span>':'<span class="lw-badge sp">Spent hari ini</span>'):'<span class="lw-badge ac">Belum check-in</span>';
-  const actHtml=act?`<div style="margin-top:10px"><div class="row"><small>Target rutin: <b>${e(act.name)}</b></small><small><b>${act.progress||0} / ${act.requirement_days} Wins</b></small></div><div class="bar" style="margin-top:5px"><i style="width:${Math.min(100,(act.progress||0)/Math.max(1,act.requirement_days)*100)}%"></i></div></div>`:'';
-  return `<h2>Little Wins</h2><div class="c" onclick="go('lw')" style="cursor:pointer"><div class="row"><div style="display:flex;align-items:center;gap:12px">${ICO(LWIC,'ic-gn',1)}<div><b style="font-size:17px">${s.wins||0} Wins</b><br><small>${s.total_no_spend||0} No Spend · ${s.total_rewards||0} hadiah</small></div></div>${stBadge}</div>${actHtml}</div>`;
+  return `<h2>Little Wins</h2><div class="c" onclick="go('lw')" style="cursor:pointer"><div class="row"><div style="display:flex;align-items:center;gap:12px">${ICO(LWIC,'ic-gn',1)}<div><b style="font-size:17px">${s.wins||0} Wins</b><br><small>${s.total_no_spend||0} No Spend · ${s.total_rewards||0} hadiah</small></div></div>${stBadge}</div></div>`;
 }
 function lwTabCheckin(){
   const s=LW.settings||{},today=td(),isTd=LW.selDate==today,log=LW.selLog;
-  const act=LW.wishlist.find(x=>x.item_type=='recurring'&&x.is_active);
   const dayEx=S.t.filter(t=>t.ty=='ex'&&t.d==LW.selDate),dayExTot=sum(dayEx);
   const hint=dayEx.length?`Catatan SakuScope (${isTd?'hari ini':dn(LW.selDate)}): ada <b>${dayEx.length} pengeluaran</b> (${R(dayExTot)}).`:`Catatan SakuScope (${isTd?'hari ini':dn(LW.selDate)}): belum ada pengeluaran tercatat.`;
   const nsM=LW.monthLogs.filter(x=>x.status=='no_spend').length,spM=LW.monthLogs.filter(x=>x.status=='spent').length,totM=nsM+spM,rtM=totM?Math.round(nsM/totM*100):0;
   const cm_=lwMonthBounds(today.slice(0,7)),rwM=LW.rewards.filter(r=>r.earned_date>=cm_.start&&r.earned_date<=cm_.end).length;
   const badge=!log?'<span class="lw-badge">Belum check-in</span>':log.status=='no_spend'?'<span class="lw-badge ns">No Spend</span>':'<span class="lw-badge sp">Spent</span>';
-  const msg_=!log?(isTd?'Pilih status yang paling jujur menggambarkan harimu.':'Catat status untuk '+dn(LW.selDate)+'.'):log.status=='no_spend'?(isTd?'Keren! Kamu menjaga targetmu hari ini (+1 Win).':dn(LW.selDate)+' sudah tercatat sebagai No Spend.'):(isTd?'Hari belanja tetap check-in jujur — Wins & progresmu tidak berkurang.':dn(LW.selDate)+' sudah tercatat sebagai Spent.');
+  const msg_=!log?(isTd?'Pilih status yang paling jujur menggambarkan harimu.':'Catat status untuk '+dn(LW.selDate)+'.'):log.status=='no_spend'?(isTd?'Keren! Kamu menjaga targetmu hari ini (+1 Win).':dn(LW.selDate)+' sudah tercatat sebagai No Spend.'):(isTd?'Hari belanja tetap check-in jujur — Wins kamu tidak berkurang.':dn(LW.selDate)+' sudah tercatat sebagai Spent.');
   return `<div class="c">
     <div class="row"><div><small>${isTd?'Check-in hari ini':dn(LW.selDate)}</small><div style="margin-top:2px">${badge}</div></div><input type="date" value="${LW.selDate}" max="${today}" onchange="lwPickDate(this.value)" style="min-height:38px;padding:6px 10px;font-size:14px"></div>
     <p style="margin:10px 0 0;font-size:14px">${msg_}</p>
@@ -759,7 +757,6 @@ function lwTabCheckin(){
       <button class="lw-btn-sp" ${log||LW.busy?'disabled':''} onclick="lwCheckIn('spent')">Spent</button>
     </div>
   </div>
-  ${act?`<h2>Target aktif</h2><div class="c"><div class="row"><div><b>${e(act.name)}</b><br><small>Naik +1 tiap No Spend · tidak memotong Wins</small></div><b>${act.progress||0} / ${act.requirement_days}</b></div><div class="bar" style="margin:8px 0 4px"><i style="width:${Math.min(100,(act.progress||0)/Math.max(1,act.requirement_days)*100)}%"></i></div><small>${Math.max(0,act.requirement_days-(act.progress||0))} No Spend lagi untuk hadiah</small></div>`:''}
   <h2>Ringkasan ${ML(today.slice(0,7))}</h2>
   <div class="lw-grid">
     <div class="lw-stat"><small>No Spend</small><b class="gn">${nsM} hari</b><small>Wins didapat: +${nsM}</small></div>
@@ -771,13 +768,10 @@ function lwTabCheckin(){
 function lwTabWishlist(){
   const wins=LW.settings?.wins||0,q_=LW.wlQ.trim().toLowerCase(),prL={1:'Rendah',2:'Sedang',3:'Tinggi'};
   let list=LW.wishlist.filter(it=>{
-    const rec=it.item_type=='recurring';
+    if(it.item_type=='recurring')return false;
     if(q_&&!(`${it.name} ${it.category||''}`).toLowerCase().includes(q_))return false;
-    if(LW.wlF=='active')return rec&&it.is_active;
-    if(LW.wlF=='recurring')return rec;
-    if(LW.wlF=='one_time')return !rec;
-    if(LW.wlF=='pending')return rec||!it.owned;
-    if(LW.wlF=='owned')return !rec&&it.owned;
+    if(LW.wlF=='pending')return !it.owned;
+    if(LW.wlF=='owned')return it.owned;
     return true;
   });
   list.sort((a,b)=>{
