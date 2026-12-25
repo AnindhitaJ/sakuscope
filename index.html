@@ -467,12 +467,24 @@ const LW_QUOTES=[
   'Sisakan ruang untuk kebahagiaan yang tidak butuh struk belanja.'
 ];
 const LW_ACH=[
-  {k:'first_checkin',t:'Check-in Pertama',d:'Catat harimu untuk pertama kalinya.',ic:'<path d="M20 6L9 17l-5-5"/>'},
-  {k:'first_reward',t:'Hadiah Pertama',d:'Dapatkan hadiah pertamamu dari target rutin.',ic:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>'},
-  {k:'seven_wins',t:'7 Wins',d:'Kumpulkan total 7 hari No Spend.',ic:LWIC},
-  {k:'thirty_no_spend',t:'30 Hari No Spend',d:'Kumpulkan 30 hari penuh kesadaran tanpa belanja.',ic:'<path d="M12 21s-7-4.5-9-9.2C1.6 8.3 4.2 5 7.5 5c2 0 3.5 1 4.5 2.5C13 6 14.5 5 16.5 5 19.8 5 22.4 8.3 21 11.8 19 16.5 12 21 12 21z"/>'},
-  {k:'ten_rewards',t:'10 Hadiah',d:'Raih 10 hadiah dari akumulasi progresmu.',ic:'<path d="M6 9H4a2 2 0 0 1 0-4h2m12 4h2a2 2 0 0 0 0-4h-2M6 4h12v6a6 6 0 0 1-12 0V4zM9 20h6m-3-4v4"/>'},
-  {k:'hundred_checkins',t:'100 Check-in',d:'Hadir dan mencatat dengan jujur sebanyak 100 kali.',ic:'<circle cx="12" cy="12" r="9"/><path d="M8 12l2.5 2.5L16 9"/>'}
+  {k:'first_checkin',t:'Check-in Pertama',d:'Catat harimu untuk pertama kalinya.',ic:'<path d="M20 6L9 17l-5-5"/>',m:'ci',g:1},
+  {k:'first_reward',t:'Hadiah Pertama',d:'Dapatkan hadiah pertamamu dari target rutin.',ic:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',m:'rw',g:1},
+  {k:'seven_wins',t:'7 Wins',d:'Kumpulkan total 7 hari No Spend.',ic:LWIC,m:'ns',g:7},
+  {k:'thirty_no_spend',t:'30 Hari No Spend',d:'Kumpulkan 30 hari penuh kesadaran tanpa jajan.',ic:'<path d="M12 21s-7-4.5-9-9.2C1.6 8.3 4.2 5 7.5 5c2 0 3.5 1 4.5 2.5C13 6 14.5 5 16.5 5 19.8 5 22.4 8.3 21 11.8 19 16.5 12 21 12 21z"/>',m:'ns',g:30},
+  {k:'fifty_no_spend',t:'50 Hari No Spend',d:'Setengah jalan menuju 100 hari No Spend!',ic:'<path d="M12 2l2.9 6.2L22 9.2l-5 4.9 1.2 6.9L12 17.8 5.8 21 7 14.1 2 9.2l7.1-1z"/>',m:'ns',g:50},
+  {k:'seventyfive_no_spend',t:'75 Hari No Spend',d:'Hematmu makin konsisten dan keren!',ic:'<path d="M13 2L3 14h7l-1 8 10-12h-7z"/>',m:'ns',g:75},
+  {k:'hundred_no_spend',t:'100 Hari No Spend',d:'Milestone emas: 100 hari No Spend terkumpul!',ic:'<circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L7 22l5-2.5L17 22l-1.5-8.5"/>',m:'ns',g:100},
+  {k:'onefifty_no_spend',t:'150 Hari No Spend',d:'Master mindful spending sejati.',ic:'<path d="M3 18h18l-2-10-4.5 4L12 5l-2.5 7L5 8z"/>',m:'ns',g:150},
+  {k:'hundred_checkins',t:'100 Check-in',d:'Hadir dan mencatat dengan jujur 100 kali.',ic:'<circle cx="12" cy="12" r="9"/><path d="M8 12l2.5 2.5L16 9"/>',m:'ci',g:100},
+  {k:'twohundred_checkins',t:'200 Check-in',d:'Dua ratus hari jujur mencatat kebiasaanmu.',ic:'<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/>',m:'ci',g:200},
+  {k:'year_checkins',t:'365 Check-in',d:'Konsisten check-in setahun penuh!',ic:'<circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',m:'ci',g:365},
+  {k:'ten_rewards',t:'10 Hadiah',d:'Raih 10 hadiah dari akumulasi progresmu.',ic:'<path d="M6 9H4a2 2 0 0 1 0-4h2m12 4h2a2 2 0 0 0 0-4h-2M6 4h12v6a6 6 0 0 1-12 0V4zM9 20h6m-3-4v4"/>',m:'rw',g:10},
+  {k:'twentyfive_rewards',t:'25 Hadiah',d:'Dua puluh lima hadiah sudah kamu raih!',ic:'<path d="M12 3l3 6 6 .9-4.5 4.3 1.1 6.3L12 17.5 6.4 20.5l1.1-6.3L3 9.9 9 9z"/>',m:'rw',g:25},
+  {k:'fifty_rewards',t:'50 Hadiah',d:'Kolektor hadiah sejati: 50 hadiah terkumpul.',ic:'<path d="M12 2l3.5 7 7.5 1-5.5 5.2 1.3 7.3L12 19l-6.8 3.5 1.3-7.3L1 10l7.5-1z"/>',m:'rw',g:50},
+  {k:'wl_one',t:'Kolektor Wishlist',d:'Tukar atau koleksi 1 item wishlist pertamamu.',ic:'<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>',m:'wl',g:1},
+  {k:'wl_five',t:'5 Wishlist Tercapai',d:'Wujudkan 5 item wishlist impianmu.',ic:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',m:'wl',g:5},
+  {k:'save_20_wins',t:'Tabungan 20 Wins',d:'Simpan saldo 20 Wins sekaligus.',ic:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/>',m:'wn',g:20},
+  {k:'save_50_wins',t:'Tabungan 50 Wins',d:'Simpan saldo 50 Wins sekaligus untuk wishlist besar!',ic:'<path d="M12 2L4 7v10l8 5 8-5V7z"/><path d="M12 22V12M20 7l-8 5-8-5"/>',m:'wn',g:50}
 ];
 const LW={ready:0,loading:0,err:'',tab:'ci',settings:null,todayLog:null,selDate:td(),selLog:null,monthLogs:[],calMonth:td().slice(0,7),calLogs:[],rewards:[],achievements:[],wishlist:[],stats:null,wlQ:'',wlF:'all',wlS:'newest',wlEd:null,wlDraft:null,cel:null,busy:0};
 function lwQuote(){const k=+td().replace(/-/g,'');return LW_QUOTES[k%LW_QUOTES.length]}
@@ -824,14 +836,17 @@ function lwTabCal(){
   </div>`;
 }
 function lwTabRewards(){
-  const un=new Map(LW.achievements.map(a=>[a.achievement_key,a.unlocked_at]));
-  return `<h2>Lencana (${LW.achievements.length}/${LW_ACH.length})</h2>
-  <div class="lw-ach">${LW_ACH.map(a=>{
-    const at=un.get(a.k);
-    return `<div class="lw-ach-c ${at?'':'lk'}">${ICO(a.ic,at?'ic-gn':'ic-bl',1)}<b>${a.t}</b><small>${a.d}</small><small style="margin-top:auto;font-weight:700;color:${at?'var(--ac)':'var(--mu)'}">${at?'Terbuka '+dn(at.slice(0,10)):'Terkunci'}</small></div>`;
+  const un=new Map(LW.achievements.map(a=>[a.achievement_key,a.unlocked_at])),s=LW.settings||{};
+  const vals={ci:+(s.total_checkins||0),ns:+(s.total_no_spend||0),rw:+(s.total_rewards||0),wn:+(s.wins||0),wl:LW.wishlist.filter(w=>w.item_type!='recurring'&&w.owned).length};
+  const items=LW_ACH.map(a=>{const at=un.get(a.k),cur=vals[a.m]||0,ok=Boolean(at)||cur>=a.g;return{...a,at,cur,ok,pct:Math.min(100,Math.round(cur/a.g*100))}});
+  const openCnt=items.filter(x=>x.ok).length;
+  return `<div class="c"><div class="row"><div><b>Koleksi lencana</b><br><small>${openCnt} dari ${items.length} lencana sudah terbuka</small></div><b>${Math.round(openCnt/items.length*100)}%</b></div><div class="bar" style="margin-top:8px"><i style="width:${Math.round(openCnt/items.length*100)}%"></i></div></div>
+  <div class="lw-ach">${items.map(a=>{
+    const foot=a.ok?`<small style="margin-top:auto;font-weight:700;color:var(--ac)">${a.at?'Terbuka '+dn(a.at.slice(0,10)):'Tercapai!'}</small>`:`<div style="margin-top:auto"><div class="bar" style="height:6px;margin:4px 0"><i style="width:${a.pct}%"></i></div><small style="font-weight:700">${a.cur} / ${a.g} · kurang ${a.g-a.cur}</small></div>`;
+    return `<div class="lw-ach-c ${a.ok?'':'lk'}">${ICO(a.ic,a.ok?'ic-gn':'ic-bl',1)}<b>${a.t}</b><small>${a.d}</small>${foot}</div>`;
   }).join('')}</div>
   <h2>Riwayat hadiah (${LW.rewards.length})</h2>
-  ${LW.rewards.length?`<div class="c">${LW.rewards.map(r=>`<div class="bd"><div class="row"><div><b>${e(r.reward_name)}</b><br><small>${dn(r.earned_date)} · target ${r.goal_wins||r.streak_length} Wins</small></div><span class="lw-badge ac">+1</span></div></div>`).join('')}</div>`:`<div class="c empty">${CHIBI('happy',64)}<b>Belum ada hadiah</b>Selesaikan target Wishlist Recurring untuk mencatat hadiah pertamamu.</div>`}`;
+  ${LW.rewards.length?`<div class="c">${LW.rewards.map(r=>`<div class="bd"><div class="row"><div><b>${e(r.reward_name)}</b><br><small>${dn(r.earned_date)} · target ${r.goal_wins||r.streak_length} Wins</small></div><span class="lw-badge ac">+1</span></div></div>`).join('')}</div>`:`<div class="c empty">${CHIBI('happy',64)}<b>Belum ada hadiah</b>Riwayat hadiahmu akan muncul di sini.</div>`}`;
 }
 function lwTabStats(){
   const st_=LW.stats||{},cm_=st_.current_month_performance||{},hist=st_.monthly_history||[];
