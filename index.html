@@ -134,7 +134,7 @@ function sv(){const a=nv($('#fa')),n=$('#fn').value.trim(),ty=$('#fy').value,w=+
 if(!(a>0)||!n){msg='Nama dan nominal wajib diisi';return V()}if(ty=='tf'&&w==w2){msg='Dompet asal dan tujuan harus berbeda';return V()}
 const t={id:ed=='new'?Date.now():ed,d:$('#fd').value,n,a,ty,c:ty=='tf'?'Transfer':$('#fc').value,w,w2:ty=='tf'?w2:null,note:$('#fo').value};
 if(ed=='new'){if(!DUP&&S.t.some(x=>x.d==t.d&&x.n==t.n&&x.a==t.a&&x.w==t.w)&&!msg.startsWith('Mirip')){msg='Mirip transaksi yang sudah ada. Tekan Simpan lagi jika memang berbeda.';return V()}S.t.push(t)}else S.t=S.t.map(x=>x.id==t.id?t:x);
-S.lw=w;if(ty=='ex')S.lc=t.c;else if(ty=='in')S.lci=t.c;ed=null;DUP=null;msg='';save();V()}
+S.lw=w;if(ty=='ex')S.lc=t.c;else if(ty=='in')S.lci=t.c;ed=null;DUP=null;msg='';save();V();if(ty=='ex'&&nn(t.c)=='jajan')lwAutoSpent(t.d)}
 function dup(id){const t=S.t.find(x=>x.id==id);if(!t)return;DUP={...t,d:ld()};ed='new';msg='';V()}
 function del(id){const t=S.t.find(x=>x.id==id);S.t=S.t.filter(x=>x.id!=id);save();V();if(t)toast('Transaksi dihapus','Urungkan',()=>{S.t.push(t);save();V()})}
 const dd=(a,b)=>Math.round((new Date(b+'T00:00:00Z')-new Date(a+'T00:00:00Z'))/864e5),bpU=p=>sum(S.t.filter(t=>t.ty=='ex'&&t.d>=p.s&&t.d<=p.e&&(p.c=='_all'||t.c==p.c))),bpSt=p=>{const d=td();return p.e<d?'selesai':p.s>d?'akan datang':'aktif'};
@@ -556,6 +556,19 @@ async function lwPickDate(d){
     if(error)throw error;
     if(LW.selDate==d){LW.selLog=data;V()}
   }catch(err){toast(lwErr(err))}
+}
+async function lwAutoSpent(d){
+  const today=td(),yest=addD(today,-1);
+  if(!sb||!UID||!d||d>today||d<yest)return;
+  if((d==today&&LW.todayLog)||(d==yest&&LW.yestLog))return;
+  try{
+    const{data:ex_}=await sb.from('daily_logs').select('id').eq('user_id',LW_UID).eq('log_date',d).maybeSingle();
+    if(ex_)return;
+    const{error}=await sb.rpc('check_in',{p_status:'spent',p_log_date:d,p_local_today:today});
+    if(error)return;
+    await lwLoad(1);
+    toast(`Little Wins: ${d==today?'hari ini':'kemarin'} otomatis dicatat Spent`);
+  }catch(_){}
 }
 async function lwCheckIn(status,logDate){
   if(LW.busy||!sb)return;
