@@ -488,7 +488,7 @@ const LW_ACH=[
   {k:'save_20_wins',t:'Tabungan 20 Wins',d:'Simpan saldo 20 Wins sekaligus.',ic:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/>',m:'wn',g:20},
   {k:'save_50_wins',t:'Tabungan 50 Wins',d:'Simpan saldo 50 Wins sekaligus untuk wishlist besar!',ic:'<path d="M12 2L4 7v10l8 5 8-5V7z"/><path d="M12 22V12M20 7l-8 5-8-5"/>',m:'wn',g:50}
 ];
-const LW={ready:0,loading:0,err:'',tab:'ci',settings:null,todayLog:null,selDate:td(),selLog:null,monthLogs:[],calMonth:td().slice(0,7),calLogs:[],rewards:[],achievements:[],wishlist:[],stats:null,wlQ:'',wlF:'all',wlS:'newest',wlEd:null,wlDraft:null,cel:null,busy:0};
+const LW={ready:0,loading:0,err:'',tab:'ci',settings:null,todayLog:null,yestLog:null,selDate:td(),selLog:null,monthLogs:[],calMonth:td().slice(0,7),calLogs:[],allLogs:[],rewards:[],achievements:[],wishlist:[],stats:null,wlQ:'',wlF:'all',wlS:'newest',wlEd:null,wlDraft:null,cel:null,busy:0};
 function lwQuote(){const k=+td().replace(/-/g,'');return LW_QUOTES[k%LW_QUOTES.length]}
 function lwMonthBounds(ym){const y=+ym.slice(0,4),m=+ym.slice(5,7),last=new Date(y,m,0).getDate();return{start:ym+'-01',end:ym+'-'+String(last).padStart(2,'0'),y,m,last}}
 function lwErr(err){
@@ -515,25 +515,27 @@ async function lwLoad(silent){
     if(!LW.selDate||LW.selDate>today)LW.selDate=today;
     const cm_=lwMonthBounds(today.slice(0,7)),cal_=lwMonthBounds(LW.calMonth);
     const{error:pe}=await sb.rpc('ensure_user_profile');if(pe)throw pe;
-    const[sR,tR,yR,selR,mR,cR,rwR,acR,wlR,stR]=await Promise.all([
+    const[sR,tR,yR,selR,mR,cR,alR,rwR,acR,wlR,stR]=await Promise.all([
       sb.from('settings').select('*').eq('user_id',LW_UID).single(),
       sb.from('daily_logs').select('*').eq('user_id',LW_UID).eq('log_date',today).maybeSingle(),
       sb.from('daily_logs').select('*').eq('user_id',LW_UID).eq('log_date',yest).maybeSingle(),
       LW.selDate==today||LW.selDate==yest?Promise.resolve(null):sb.from('daily_logs').select('*').eq('user_id',LW_UID).eq('log_date',LW.selDate).maybeSingle(),
       sb.from('daily_logs').select('id,log_date,status,created_at').eq('user_id',LW_UID).gte('log_date',cm_.start).lte('log_date',cm_.end).order('log_date',{ascending:true}),
       LW.calMonth==today.slice(0,7)?Promise.resolve(null):sb.from('daily_logs').select('id,log_date,status,created_at').eq('user_id',LW_UID).gte('log_date',cal_.start).lte('log_date',cal_.end).order('log_date',{ascending:true}),
+      sb.from('daily_logs').select('log_date,status').eq('user_id',LW_UID).order('log_date',{ascending:true}).limit(2000),
       sb.from('rewards').select('*').eq('user_id',LW_UID).order('earned_date',{ascending:false}).order('created_at',{ascending:false}).limit(500),
       sb.from('achievements').select('achievement_key,unlocked_at').eq('user_id',LW_UID).order('unlocked_at',{ascending:true}),
       sb.from('wishlist').select('*').eq('user_id',LW_UID).order('created_at',{ascending:false}),
       sb.rpc('get_statistics',{p_local_date:today})
     ]);
-    for(const r of [sR,tR,yR,selR,mR,cR,rwR,acR,wlR,stR])if(r&&r.error)throw r.error;
+    for(const r of [sR,tR,yR,selR,mR,cR,alR,rwR,acR,wlR,stR])if(r&&r.error)throw r.error;
     LW.settings=sR.data;
     LW.todayLog=tR.data;
     LW.yestLog=yR.data;
     LW.selLog=LW.selDate==today?tR.data:LW.selDate==yest?yR.data:selR.data;
     LW.monthLogs=mR.data||[];
     LW.calLogs=LW.calMonth==today.slice(0,7)?LW.monthLogs:(cR.data||[]);
+    LW.allLogs=alR.data||[];
     LW.rewards=rwR.data||[];
     LW.achievements=acR.data||[];
     LW.wishlist=wlR.data||[];
@@ -860,15 +862,20 @@ function lwTabRewards(){
 }
 function lwTabBadges(){
   const un=new Map(LW.achievements.map(a=>[a.achievement_key,a.unlocked_at])),s=LW.settings||{};
-  const vals={ci:+(s.total_checkins||0),ns:+(s.total_no_spend||0),rw:+(s.total_rewards||0),wn:+(s.wins||0),wl:LW.wishlist.filter(w=>w.item_type!='recurring'&&w.owned).length};
-  const all=LW_ACH.map(a=>{const at=un.get(a.k),cur=vals[a.m]||0,ok=Boolean(at)||cur>=a.g;return{...a,at,cur,ok,pct:Math.min(100,Math.round(cur/a.g*100))}});
+  const wlOwned=LW.wishlist.filter(w=>w.item_type!='recurring'&&w.owned);
+  const vals={ci:+(s.total_checkins||0),ns:+(s.total_no_spend||0),rw:+(s.total_rewards||0),wn:+(s.wins||0),wl:wlOwned.length};
+  const ciDates=LW.allLogs.map(x=>x.log_date),nsDates=LW.allLogs.filter(x=>x.status=='no_spend').map(x=>x.log_date);
+  const rwDates=[...LW.rewards].sort((a,b)=>a.earned_date<b.earned_date?-1:a.earned_date>b.earned_date?1:(a.id-b.id)).map(x=>x.earned_date);
+  const wlDates=wlOwned.filter(x=>x.claimed_at).map(x=>String(x.claimed_at).slice(0,10)).sort();
+  const dateOf=a=>{const dbAt=un.get(a.k);if(dbAt)return String(dbAt).slice(0,10);if(a.m=='ns')return nsDates[a.g-1]||null;if(a.m=='ci')return ciDates[a.g-1]||null;if(a.m=='rw')return rwDates[a.g-1]||null;if(a.m=='wl')return wlDates[a.g-1]||null;return null};
+  const all=LW_ACH.map(a=>{const cur=vals[a.m]||0,ok=Boolean(un.get(a.k))||cur>=a.g,at=ok?dateOf(a):null;return{...a,at,cur,ok,pct:Math.min(100,Math.round(cur/a.g*100))}});
   const openCnt=all.filter(x=>x.ok).length,bf=LW.bdF||'all';
   const items=all.filter(x=>bf=='open'?x.ok:bf=='lock'?!x.ok:true);
   const flts=[['all',`Semua (${all.length})`],['open',`Terbuka (${openCnt})`],['lock',`Terkunci (${all.length-openCnt})`]];
   return `<div class="c"><div class="row"><div><b>Koleksi lencana</b><br><small>${openCnt} dari ${all.length} lencana sudah terbuka</small></div><b>${Math.round(openCnt/all.length*100)}%</b></div><div class="bar" style="margin-top:8px"><i style="width:${Math.round(openCnt/all.length*100)}%"></i></div></div>
   <div class="lw-tabs">${flts.map(x=>`<button class="chip ${bf==x[0]?'on':''}" onclick="LW.bdF='${x[0]}';V()">${x[1]}</button>`).join('')}</div>
   <div class="lw-ach">${items.map(a=>{
-    const foot=a.ok?`<small style="margin-top:auto;font-weight:700;color:var(--ac)">${a.at?'Terbuka '+dn(a.at.slice(0,10)):'Tercapai!'}</small>`:`<div style="margin-top:auto"><div class="bar" style="height:6px;margin:4px 0"><i style="width:${a.pct}%"></i></div><small style="font-weight:700">${a.cur} / ${a.g} · kurang ${a.g-a.cur}</small></div>`;
+    const foot=a.ok?`<small style="margin-top:auto;font-weight:700;color:var(--ac)">${a.at?'Terbuka '+dn(a.at):'Tercapai!'}</small>`:`<div style="margin-top:auto"><div class="bar" style="height:6px;margin:4px 0"><i style="width:${a.pct}%"></i></div><small style="font-weight:700">${a.cur} / ${a.g} · kurang ${a.g-a.cur}</small></div>`;
     return `<div class="lw-ach-c ${a.ok?'':'lk'}">${ICO(a.ic,a.ok?'ic-gn':'ic-bl',1)}<b>${a.t}</b><small>${a.d}</small>${foot}</div>`;
   }).join('')}</div>`;
 }
