@@ -612,37 +612,39 @@ function lwSyncWlDraft(typeChanged){
     else LW.wlDraft.owned=Boolean($('#lwo')?.checked);
   }
 }
-async function lwSaveWl(){
+function lwSaveWl(){
   if(LW.busy||!LW.wlDraft)return;
   lwSyncWlDraft(0);
-  const d=LW.wlDraft,rec=d.item_type=='recurring',nm_=d.name.trim();
+  const d=LW.wlDraft,tp=LW.wlEd=='new'?'one_time':d.item_type,rec=tp=='recurring',nm_=d.name.trim();
   if(!nm_)return toast('Nama wishlist wajib diisi.');
-  if(rec&&d.requirement_days<1)return toast('Target Wins untuk recurring minimal 1.');
+  if(rec&&d.requirement_days<1)return toast('Target Wins minimal 1.');
   const payload={
     name:nm_,
     category:d.category.trim()||null,
     priority:d.priority||2,
     requirement_type:'wins',
     requirement_days:d.requirement_days,
-    item_type:d.item_type,
+    item_type:tp,
     is_active:rec?Boolean(d.is_active):false,
     owned:rec?false:Boolean(d.owned)
   };
   LW.busy=1;V();
-  try{
-    if(LW.wlEd=='new'){
-      const{error}=await sb.from('wishlist').insert({...payload,user_id:LW_UID}).select('*').single();
-      if(error)throw error;
-      toast(rec?'Wishlist berulang ditambahkan':'Wishlist ditambahkan');
-    }else{
-      const{error}=await sb.from('wishlist').update(payload).eq('id',LW.wlEd).eq('user_id',LW_UID).select('*').single();
-      if(error)throw error;
-      toast('Wishlist diperbarui');
-    }
-    LW.wlEd=null;LW.wlDraft=null;
-    await lwLoad(1);
-  }catch(err){toast(lwErr(err))}
-  finally{LW.busy=0;V()}
+  return (async()=>{
+    try{
+      if(LW.wlEd=='new'){
+        const{error}=await sb.from('wishlist').insert({...payload,user_id:LW_UID}).select('*').single();
+        if(error)throw error;
+        toast('Wishlist ditambahkan');
+      }else{
+        const{error}=await sb.from('wishlist').update(payload).eq('id',LW.wlEd).eq('user_id',LW_UID).select('*').single();
+        if(error)throw error;
+        toast('Wishlist diperbarui');
+      }
+      LW.wlEd=null;LW.wlDraft=null;
+      await lwLoad(1);
+    }catch(err){toast(lwErr(err))}
+    finally{LW.busy=0;V()}
+  })();
 }
 async function lwActWl(id){
   if(LW.busy)return;LW.busy=1;
@@ -742,7 +744,7 @@ function lwTabCheckin(){
       <button class="lw-btn-sp" ${log||LW.busy?'disabled':''} onclick="lwCheckIn('spent')">Spent</button>
     </div>
   </div>
-  ${act?`<h2>Target rutin aktif</h2><div class="c"><div class="row"><div><b>${e(act.name)}</b><br><small>Naik +1 tiap No Spend · tidak memotong Wins</small></div><b>${act.progress||0} / ${act.requirement_days}</b></div><div class="bar" style="margin:8px 0 4px"><i style="width:${Math.min(100,(act.progress||0)/Math.max(1,act.requirement_days)*100)}%"></i></div><div class="row"><small>${Math.max(0,act.requirement_days-(act.progress||0))} No Spend lagi untuk hadiah</small><button class="l" style="padding:2px 4px" onclick="LW.tab='wl';V()">Ganti target ›</button></div></div>`:`<div class="c row"><div><b>Belum ada target rutin aktif</b><br><small>Atur wishlist bertipe Recurring agar progres hadiah berjalan otomatis.</small></div><button class="l" onclick="LW.tab='wl';V()">Atur</button></div>`}
+  ${act?`<h2>Target aktif</h2><div class="c"><div class="row"><div><b>${e(act.name)}</b><br><small>Naik +1 tiap No Spend · tidak memotong Wins</small></div><b>${act.progress||0} / ${act.requirement_days}</b></div><div class="bar" style="margin:8px 0 4px"><i style="width:${Math.min(100,(act.progress||0)/Math.max(1,act.requirement_days)*100)}%"></i></div><small>${Math.max(0,act.requirement_days-(act.progress||0))} No Spend lagi untuk hadiah</small></div>`:''}
   <h2>Ringkasan ${ML(today.slice(0,7))}</h2>
   <div class="gs" style="margin-top:0">
     <div><small>No Spend</small><b class="gn">${nsM} hari</b><small>Wins didapat: +${nsM}</small></div>
@@ -770,8 +772,8 @@ function lwTabWishlist(){
     if(Boolean(a.is_active)!=Boolean(b.is_active))return Number(b.is_active)-Number(a.is_active);
     return new Date(b.created_at)-new Date(a.created_at);
   });
-  const flts=[['all','Semua'],['active','Aktif'],['recurring','Recurring'],['one_time','One-time'],['pending','Belum'],['owned','Terkoleksi']];
-  return `<div class="row" style="margin:6px 0 10px"><div><b>Saldo Wins: ${wins}</b><br><small>One-time menukar Wins · Recurring berjalan otomatis</small></div><button class="b" onclick="lwOpenWl()">+ Tambah</button></div>
+  const flts=[['all','Semua'],['pending','Belum'],['owned','Terkoleksi']];
+  return `<div class="row" style="margin:6px 0 10px"><div><b>Saldo Wins: ${wins}</b><br><small>Kumpulkan Wins lalu tukar dengan item wishlist</small></div><button class="b" onclick="lwOpenWl()">+ Tambah</button></div>
   <div class="f" style="margin-bottom:8px"><input placeholder="Cari wishlist…" value="${e(LW.wlQ)}" oninput="LW.wlQ=this.value;V(1)"><select onchange="LW.wlS=this.value;V()"><option value="newest" ${LW.wlS=='newest'?'selected':''}>Terbaru</option><option value="priority" ${LW.wlS=='priority'?'selected':''}>Prioritas</option><option value="name" ${LW.wlS=='name'?'selected':''}>Nama A–Z</option><option value="oldest" ${LW.wlS=='oldest'?'selected':''}>Terlama</option></select></div>
   <div class="lw-tabs">${flts.map(x=>`<button class="chip ${LW.wlF==x[0]?'on':''}" onclick="LW.wlF='${x[0]}';V()">${x[1]}</button>`).join('')}</div>
   ${list.length?`<div class="c">${list.map(it=>{
@@ -780,7 +782,7 @@ function lwTabWishlist(){
     return `<div class="lw-wl-item ${!rec&&it.owned?'owned':''}">
       <div class="row"><b>${e(it.name)}</b>${rec?(it.is_active?'<span class="lw-badge ac">Aktif</span>':'<span class="lw-badge">Dijeda</span>'):(it.owned?'<span class="lw-badge ns">Terkoleksi</span>':'')}</div>
       <div class="lw-wl-pills">
-        <span class="lw-badge">${rec?'Recurring':'One-time'}</span>
+        ${rec?'<span class="lw-badge">Rutin</span>':''}
         ${it.category?`<span class="lw-badge">${e(it.category)}</span>`:''}
         <span class="lw-badge">Prioritas ${prL[it.priority]||'Sedang'}</span>
         ${req?`<span class="lw-badge ac">${rec?`Target ${req} Wins`:`${req} Wins`}</span>`:''}
@@ -794,7 +796,7 @@ function lwTabWishlist(){
         <button class="l rd" onclick="lwDelWl(${it.id})">Hapus</button>
       </div>
     </div>`;
-  }).join('')}</div>`:`<div class="c empty">${CHIBI('heart',68)}<b>Belum ada wishlist</b>Tambahkan item impian One-time atau target hadiah Recurring.</div>`}`;
+  }).join('')}</div>`:`<div class="c empty">${CHIBI('heart',68)}<b>Belum ada wishlist</b>Tambahkan item impian yang ingin kamu tukar dengan Wins.</div>`}`;
 }
 function lwTabCal(){
   const{y,m,last,start,end}=lwMonthBounds(LW.calMonth),lead=new Date(y,m-1,1).getDay(),today=td();
@@ -847,18 +849,17 @@ function lwTabStats(){
 }
 function lwWlSheet(){
   if(!LW.wlEd||!LW.wlDraft)return '';
-  const d=LW.wlDraft,rec=d.item_type=='recurring';
+  const d=LW.wlDraft,rec=LW.wlEd!='new'&&d.item_type=='recurring';
   return `<div class="bk" onclick="LW.wlEd=null;LW.wlDraft=null;V()"></div><div class="sh">
     <div class="row" style="margin-bottom:10px"><b class="sht" style="margin:0">${LW.wlEd=='new'?'Tambah wishlist':'Ubah wishlist'}</b>${CHIBI('heart',50,0)}</div>
     <div class="f">
-      <label style="grid-column:span 2"><small>Tipe</small><select id="lwt" onchange="lwSyncWlDraft(1)"><option value="one_time" ${!rec?'selected':''}>One-time (tukar dengan Wins)</option><option value="recurring" ${rec?'selected':''}>Recurring (target hadiah berulang)</option></select></label>
       <label style="grid-column:span 2"><small>Nama item</small><input id="lwn" value="${e(d.name)}" placeholder="Mis. Blind Pack, Kopi Spesial"></label>
       <label><small>Kategori (opsional)</small><input id="lwc" value="${e(d.category)}" placeholder="Mis. Hobi, Self-care"></label>
       <label><small>Prioritas</small><select id="lwp"><option value="1" ${d.priority==1?'selected':''}>Rendah</option><option value="2" ${d.priority==2?'selected':''}>Sedang</option><option value="3" ${d.priority==3?'selected':''}>Tinggi</option></select></label>
       <label style="grid-column:span 2"><small>${rec?'Target Wins (minimal 1)':'Required Wins (0 jika tanpa syarat)'}</small><input id="lwr" type="number" min="${rec?1:0}" max="3650" value="${d.requirement_days}"></label>
     </div>
-    <small style="display:block;margin:8px 0">${rec?'Setiap No Spend menambah +1 progres tanpa memotong Wins, lalu mengulang setelah tercapai.':'Ditukar sekali dengan memotong saldo Wins.'}</small>
-    ${rec?`<label class="row" style="justify-content:flex-start;gap:8px;margin-top:8px"><input id="lwa" type="checkbox" ${d.is_active?'checked':''} style="min-height:auto;width:18px;height:18px"><span>Jadikan target rutin aktif (hanya 1 aktif)</span></label>`:`<label class="row" style="justify-content:flex-start;gap:8px;margin-top:8px"><input id="lwo" type="checkbox" ${d.owned?'checked':''} style="min-height:auto;width:18px;height:18px"><span>Sudah dikoleksi</span></label>`}
+    <small style="display:block;margin:8px 0">${rec?'Target rutin lama: setiap No Spend menambah +1 progres tanpa memotong Wins.':'Ditukar sekali dengan memotong saldo Wins.'}</small>
+    ${rec?`<label class="row" style="justify-content:flex-start;gap:8px;margin-top:8px"><input id="lwa" type="checkbox" ${d.is_active?'checked':''} style="min-height:auto;width:18px;height:18px"><span>Aktifkan target ini</span></label>`:`<label class="row" style="justify-content:flex-start;gap:8px;margin-top:8px"><input id="lwo" type="checkbox" ${d.owned?'checked':''} style="min-height:auto;width:18px;height:18px"><span>Sudah dikoleksi</span></label>`}
     <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="l" onclick="LW.wlEd=null;LW.wlDraft=null;V()">Batal</button><button class="b" ${LW.busy?'disabled':''} onclick="lwSaveWl()">Simpan</button></div>
   </div>`;
 }
