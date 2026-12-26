@@ -795,10 +795,13 @@ async function lwActWl(id){
 }
 async function lwTogWl(id){
   const it=LW.wishlist.find(x=>x.id==id);if(!it||LW.busy)return;LW.busy=1;
+  const becomingOwned=!it.owned;
   try{
-    const{error}=await sb.from('wishlist').update({owned:!it.owned}).eq('id',id).eq('user_id',LW_UID);
+    const{error}=await sb.from('wishlist').update({owned:becomingOwned}).eq('id',id).eq('user_id',LW_UID);
     if(error)throw error;
-    await lwLoad(1);toast(!it.owned?'Ditandai terkoleksi':'Dikembalikan ke daftar wishlist');
+    await lwLoad(1);
+    if(becomingOwned){lwOpenClaimTx(it);toast('Ditandai terkoleksi — lengkapi data transaksinya ya!')}
+    else toast('Dikembalikan ke daftar wishlist');
   }catch(err){toast(lwErr(err))}
   finally{LW.busy=0;V()}
 }
@@ -809,9 +812,59 @@ async function lwRedeemWl(id){
   try{
     const{error}=await sb.rpc('redeem_wishlist_item',{p_id:id});
     if(error)throw error;
-    await lwLoad(1);toast(`"${it.name}" berhasil ditukar`);
+    await lwLoad(1);
+    lwOpenClaimTx(it);
+    toast(`"${it.name}" berhasil diklaim! Lengkapi catatan transaksinya ya`);
   }catch(err){toast(lwErr(err))}
   finally{LW.busy=0;V()}
+}
+function lwOpenClaimTx(it){
+  const exCats=catsFor('ex');
+  const matchCat=(it.category&&S.c.find(c=>nn(c)==nn(it.category)))||S.c.find(c=>nn(c)=='belanja')||S.lc||exCats[0]||'Others';
+  const w1=S.w.some(w=>w.id==S.lw)?S.lw:(S.w[0]&&S.w[0].id);
+  const w2=(S.w.find(w=>w.id!=w1)||S.w[0]||{}).id;
+  LW.claimTx={
+    ty:'ex',
+    d:td(),
+    n:it.name||'',
+    a:(+it.requirement_days||0)*10000,
+    c:matchCat,
+    w:w1,
+    w2:w2,
+    note:it.requirement_days?`Klaim Little Wins (${it.requirement_days} Wins)`:'Klaim Little Wins'
+  };
+  V();
+  setTimeout(()=>{const el=$('#lwta');el&&el.focus()},60);
+}
+function lwSyncClaimTx(tyChanged){
+  if(!LW.claimTx)return;
+  const ty=$('#lwty')?.value||LW.claimTx.ty;
+  LW.claimTx.ty=ty;
+  LW.claimTx.d=$('#lwtd')?.value||LW.claimTx.d;
+  LW.claimTx.n=$('#lwtn')?.value??LW.claimTx.n;
+  const fa=$('#lwta');if(fa)LW.claimTx.a=nv(fa);
+  const fc=$('#lwtc');if(fc&&ty!='tf')LW.claimTx.c=fc.value;
+  const fw=$('#lwtw');if(fw)LW.claimTx.w=+fw.value;
+  const fw2=$('#lwtw2');if(fw2)LW.claimTx.w2=+fw2.value;
+  LW.claimTx.note=$('#lwto')?.value??LW.claimTx.note;
+  if(tyChanged){
+    if(ty!='tf'){const l=catsFor(ty,LW.claimTx.c);if(!l.includes(LW.claimTx.c))LW.claimTx.c=l[0]}
+    V();
+  }
+}
+function lwSaveClaimTx(){
+  if(!LW.claimTx)return;
+  lwSyncClaimTx(0);
+  const x=LW.claimTx,n=x.n.trim(),a=x.a;
+  if(!(a>0)||!n)return toast('Nama dan nominal wajib diisi.');
+  if(x.ty=='tf'&&x.w==x.w2)return toast('Dompet asal dan tujuan harus berbeda.');
+  const t={id:Date.now(),d:x.d||td(),n,a,ty:x.ty,c:x.ty=='tf'?'Transfer':x.c,w:x.w,w2:x.ty=='tf'?x.w2:null,note:x.note||''};
+  S.t.push(t);
+  S.lw=t.w;if(t.ty=='ex')S.lc=t.c;else if(t.ty=='in')S.lci=t.c;
+  LW.claimTx=null;
+  save();V();
+  if(t.ty=='ex'&&nn(t.c)=='jajan')lwAutoSpent(t.d);
+  toast(`"${n}" otomatis masuk ke pencatatan SakuScope`);
 }
 async function lwDelWl(id){
   const it=LW.wishlist.find(x=>x.id==id);if(!it||LW.busy)return;
@@ -1029,6 +1082,26 @@ function lwWlSheet(){
     <div class="row" style="margin-top:16px;gap:10px"><button class="l" style="flex:1;min-height:44px;border:1.5px solid var(--bd);border-radius:14px;color:var(--tx)" onclick="LW.wlEd=null;LW.wlDraft=null;V()">Batal</button><button class="b" style="flex:1.4" ${LW.busy?'disabled':''} onclick="lwSaveWl()">Simpan</button></div>
   </div>`;
 }
+function lwClaimSheet(){
+  const x=LW.claimTx;if(!x)return '';
+  const cats=x.ty=='tf'?[]:catsFor(x.ty,x.c);
+  const wo=v=>S.w.map(w=>`<option value="${w.id}" ${w.id==v?'selected':''}>${e(w.n)}</option>`).join('');
+  return `<div class="bk" onclick="LW.claimTx=null;V()"></div><div class="sh">
+    <div style="width:40px;height:4px;border-radius:99px;background:var(--bd);margin:-4px auto 12px"></div>
+    <div class="row" style="margin-bottom:14px"><div><b class="sht" style="margin:0">Catat ke SakuScope?</b><small>Klaim berhasil! Pilih tipe &amp; lengkapi detailnya biar otomatis tercatat.</small></div>${CHIBI('note',46,0)}</div>
+    <div class="f" style="gap:12px">
+      <label><small>Tipe transaksi</small><select id="lwty" onchange="lwSyncClaimTx(1)"><option value="ex" ${x.ty=='ex'?'selected':''}>Pengeluaran</option><option value="in" ${x.ty=='in'?'selected':''}>Pemasukan</option><option value="tf" ${x.ty=='tf'?'selected':''}>Transfer</option></select></label>
+      <label><small>Tanggal</small><input id="lwtd" type="date" value="${x.d}"></label>
+      <label style="grid-column:span 2"><small>Nama transaksi</small><input id="lwtn" value="${e(x.n)}" placeholder="Nama item"></label>
+      <label style="grid-column:span 2"><small>Nominal asli</small><input id="lwta" type="text" inputmode="numeric" class="rp" value="${x.a||''}" placeholder="Rp 0"></label>
+      ${x.ty=='tf'?'':`<label><small>Kategori</small><select id="lwtc">${cats.map(c=>`<option ${c==x.c?'selected':''}>${e(c)}</option>`).join('')}</select></label>`}
+      <label ${x.ty=='tf'?'':'style="min-width:0"'}><small>${x.ty=='tf'?'Dari dompet':'Dompet'}</small><select id="lwtw">${wo(x.w)}</select></label>
+      ${x.ty=='tf'?`<label><small>Ke dompet</small><select id="lwtw2">${wo(x.w2)}</select></label>`:''}
+      <label style="grid-column:span 2"><small>Catatan</small><input id="lwto" value="${e(x.note)}" placeholder="Opsional"></label>
+    </div>
+    <div class="row" style="margin-top:16px;gap:10px"><button class="l" style="flex:1;min-height:44px;border:1.5px solid var(--bd);border-radius:14px;color:var(--tx)" onclick="LW.claimTx=null;V()">Lewati</button><button class="b" style="flex:1.4" onclick="lwSaveClaimTx()">Simpan transaksi</button></div>
+  </div>`;
+}
 function lwCelSheet(){
   if(!LW.cel)return '';
   return `<div class="bk" onclick="LW.cel=null;V()"></div><div class="sh" style="text-align:center;position:fixed;overflow:hidden"><canvas id="lwCf" class="lw-cf"></canvas><div style="position:relative;z-index:1">${SCENE('squad',100)}<b class="sht" style="margin:8px 0 4px">Yeay! Hadiah tercapai</b><div class="big2" style="margin:4px 0 8px;color:var(--ac)">${e(LW.cel)}</div><small style="display:block;margin-bottom:16px">Sudah masuk ke Riwayat Hadiah dan progres siklus baru dimulai lagi.</small><button class="b" style="width:100%" onclick="LW.cel=null;V()">Klaim &amp; lanjut</button></div></div>`;
@@ -1044,7 +1117,7 @@ function lw(){
   <div class="mh" style="margin-top:4px"><div class="mh-w"><div><small>Little Wins · No-Spend Tracker</small><div class="big2">${s.wins||0} Wins</div><p class="lw-quote">“${e(lwQuote())}”</p></div>${CHIBI('heart',74)}</div>
   <div class="lw-kpi"><div><b>${s.wins||0}</b><small>Wins</small></div><div><b>${totNs}</b><small>No Spend</small></div><div><b>${s.total_rewards||0}</b><small>Hadiah</small></div><div><b>${sr}%</b><small>Sukses</small></div></div></div>
   <div class="lw-tabs">${subTabs.map(x=>`<button class="chip ${LW.tab==x[0]?'on':''}" onclick="LW.tab='${x[0]}';V()">${x[1]}</button>`).join('')}</div>
-  ${body}${lwWlSheet()}${lwCelSheet()}`;
+  ${body}${lwWlSheet()}${lwClaimSheet()}${lwCelSheet()}`;
 }
 boot();
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
