@@ -55,6 +55,7 @@ details summary{color:var(--ac);font-weight:600;cursor:pointer;font-size:13px;pa
 .lw-tog{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--bg);border:1.5px solid var(--bd);cursor:pointer}.lw-tog input{width:20px;height:20px;min-height:auto;accent-color:var(--ac);flex:none}.lw-pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lw-pre button{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;min-height:32px}.lw-pre button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .lw-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}.lw-stat{background:var(--cd);border:1.5px solid var(--bd);border-radius:18px;padding:14px;box-shadow:inset 0 -2px 6px rgba(175,115,195,.07),0 6px 18px rgba(175,115,195,.09)}.lw-stat small{display:block;font-size:12px;color:var(--mu)}.lw-stat b{display:block;font-family:"Nunito",system-ui,sans-serif;font-size:21px;font-weight:800;line-height:1.25;margin:3px 0 2px}
 .lw-donut{display:flex;align-items:center;gap:16px}.lw-ring{position:relative;width:82px;height:82px;flex:none}.lw-ring svg{width:82px;height:82px;transform:rotate(-90deg)}.lw-ring span{position:absolute;inset:0;display:grid;place-items:center;font-family:"Nunito",system-ui,sans-serif;font-weight:900;font-size:18px}
+.dq{background:linear-gradient(135deg,#fff5fb 0%,#f7f2ff 100%);border:1.5px solid var(--bd);border-radius:20px;padding:14px 16px;margin:12px 0;box-shadow:inset 0 -2px 6px rgba(175,115,195,.07),0 6px 18px rgba(175,115,195,.09)}.dq-t{font-size:14.5px;font-weight:600;line-height:1.5;margin:8px 0 6px;color:var(--tx)}.dq-m{font-size:12px;color:var(--mu);display:block}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .dq{background:linear-gradient(135deg,#281a34 0%,#231b36 100%)}}
 .lw-cf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:22px 22px 0 0}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .lw-kpi>div{background:rgba(255,255,255,.09)}:root:not([data-theme="light"]) .lw-badge.ns,:root:not([data-theme="light"]) .lw-day.ns{background:rgba(98,219,182,.16);border-color:rgba(98,219,182,.38);color:#62dbb6}:root:not([data-theme="light"]) .lw-badge.sp,:root:not([data-theme="light"]) .lw-day.sp{background:rgba(255,133,168,.16);border-color:rgba(255,133,168,.38);color:#ff85a8}:root:not([data-theme="light"]) .lw-badge.ac{background:rgba(242,142,198,.2);border-color:rgba(242,142,198,.4);color:#f28ec6}:root:not([data-theme="light"]) .lw-btn-sp{background:rgba(255,133,168,.12);border-color:rgba(255,133,168,.35) !important;color:#ff85a8}}</style></head><body><div id="app"></div>
 <nav id="nv"></nav><div id="ts"></div>
@@ -115,7 +116,7 @@ function gajiCard(){if(M.length!=7)return '';const g=gajiLast(M);if(!g)return ''
 function gajiTxt(){const g=gajiLast(M.length==7?M:null);if(!g)return 'Belum ada pemasukan dengan kategori Gaji pada periode ini.';return `<b>Sisa dari gaji${g.done?'':' terakhir'}</b><br>Gajian ${dn(g.s)}${g.done?' – '+dn(g.end):''}: <b>${R(g.tot)}</b>${g.n>1?` (${g.n} pemasukan)`:''}<br>Terpakai (${g.days} hari): ${R(g.spent)} (${Math.round(g.spent/g.tot*100)}%) · ${g.rem>=0?`<b>Sisa ${R(g.rem)}</b>`:`<span class="rd"><b>Lebih ${R(-g.rem)}</b></span>`}<br>${gajiTip(g)}`}
 function dash(){const i=sum(inc(M)),x=sum(ex(M)),px=sum(ex(pm(M))),b=M.length==7?(S.bud._all||0):0,ms=cm();
 const f_=M.length==7?(z=>z):(z=>z.filter(t=>has(t,M))),d=ms.map(m=>[m,sum(f_(inc(m))),sum(f_(ex(m)))]),mx=Math.max(1,...d.map(a=>Math.max(a[1],a[2])));
-return mp()+`<div class="hero"><div class="mh-w"><div><small>Selisih ${ML(M)}</small><div class="big" style="margin-bottom:10px">${R(i-x)}</div></div>${SCENE('car')}</div><div class="hr"><div><small>Masuk</small><b>${R(i)}</b></div><div><small>Keluar</small><b>${R(x)}</b></div><div><small>vs ${PL()}</small><b>${px?(pc(x,px)>0?'+':'')+pc(x,px)+'%':'–'}</b></div></div>${b?`<div class="bar"><i class="${x>b?'o':x>b*.8?'w':''}" style="width:${Math.min(100,x/b*100)}%"></i></div><small>Anggaran ${R(b)} · ${x>b?'lebih '+R(x-b):'sisa '+R(b-x)}</small>`:(M.length==7?'<small>Anggaran total belum diatur (Lainnya › Anggaran).</small>':'')}</div>${lwDashCard()}${due(3)}${gajiCard()}${bpCard()}${ins()}${SH('Pemasukan vs pengeluaran '+(M.length==7?'(6 bulan terakhir)':'(per bulan)'),'chart')}<div class="c"><div class="ch">${d.map(a=>`<div><span><i style="height:${a[1]/mx*100}%;background:var(--gn)"></i><i style="height:${a[2]/mx*100}%;background:var(--rd)"></i></span>${a[0].slice(2)}</div>`).join('')}</div><div class="tw"><table><tr><th>Bulan</th><th>Masuk</th><th>Keluar</th></tr>${d.map(a=>`<tr><td>${a[0]}</td><td>${R(a[1])}</td><td>${R(a[2])}</td></tr>`).join('')}</table></div></div>
+return mp()+`<div class="hero"><div class="mh-w"><div><small>Selisih ${ML(M)}</small><div class="big" style="margin-bottom:10px">${R(i-x)}</div></div>${SCENE('car')}</div><div class="hr"><div><small>Masuk</small><b>${R(i)}</b></div><div><small>Keluar</small><b>${R(x)}</b></div><div><small>vs ${PL()}</small><b>${px?(pc(x,px)>0?'+':'')+pc(x,px)+'%':'–'}</b></div></div>${b?`<div class="bar"><i class="${x>b?'o':x>b*.8?'w':''}" style="width:${Math.min(100,x/b*100)}%"></i></div><small>Anggaran ${R(b)} · ${x>b?'lebih '+R(x-b):'sisa '+R(b-x)}</small>`:(M.length==7?'<small>Anggaran total belum diatur (Lainnya › Anggaran).</small>':'')}</div>${dashQuoteCard()}${lwDashCard()}${due(3)}${gajiCard()}${bpCard()}${ins()}${SH('Pemasukan vs pengeluaran '+(M.length==7?'(6 bulan terakhir)':'(per bulan)'),'chart')}<div class="c"><div class="ch">${d.map(a=>`<div><span><i style="height:${a[1]/mx*100}%;background:var(--gn)"></i><i style="height:${a[2]/mx*100}%;background:var(--rd)"></i></span>${a[0].slice(2)}</div>`).join('')}</div><div class="tw"><table><tr><th>Bulan</th><th>Masuk</th><th>Keluar</th></tr>${d.map(a=>`<tr><td>${a[0]}</td><td>${R(a[1])}</td><td>${R(a[2])}</td></tr>`).join('')}</table></div></div>
 <h2>Dompet</h2><div class="lst"><button class="li" onclick="go('wal')">${ICO(WIC,'ic-bl')}<span class="lt"><b>${R(S.w.reduce((s,w)=>s+wb(w),0))}</b><small>Total saldo · ${S.w.length} dompet · ${S.t.length.toLocaleString('id-ID')} transaksi</small></span><span class="cv" aria-hidden="true">›</span></button></div>${S.t.length?'':'<div class="c">Belum ada transaksi. Tambah di tab Transaksi, atau coba <button class="l" onclick="demo()">isi data contoh</button>.</div>'}`}
 const IN_C=new Set(['gaji','bonus & thr','sampingan','gifts','award','bonus','thr','hadiah','pemasukan']);
 const isInC=c=>IN_C.has(nn(c));
@@ -916,6 +917,138 @@ function lwYestCard(){
   const mainSt=hasJ?'spent':'no_spend',altSt=hasJ?'no_spend':'spent';
   const mainLbl=hasJ?'Konfirmasi Spent':'Konfirmasi No Spend (+1 Win)',altLbl=hasJ?'Ubah ke No Spend':'Ubah ke Spent';
   return `<h2>Konfirmasi Little Wins kemarin</h2><div class="c"><div class="row" style="align-items:flex-start"><div><b>${dn(yest)} belum di-check-in</b><br><small>${sub}</small></div><span class="lw-badge ${hasJ?'sp':'ns'}">${hasJ?'Ada Jajan':'No Jajan'}</span></div><div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap"><button class="b" style="flex:1;min-height:42px" ${LW.busy?'disabled':''} onclick="lwCheckIn('${mainSt}','${yest}')">${mainLbl}</button><button class="l" style="padding:8px 10px" ${LW.busy?'disabled':''} onclick="lwCheckIn('${altSt}','${yest}')">${altLbl}</button></div></div>`;
+}
+let DQ_OFF=0;
+const DASH_QUOTES={
+  over:[
+    'Nggak apa-apa bulan ini agak jebol, yang penting kamu tetap jujur nyatet dan mulai rem pelan-pelan ya.',
+    'Satu bulan yang boros nggak menghapus semua progres baikmu—besok selalu jadi awal yang manis buat reset.',
+    'Baddie yang pinter itu bukan yang nggak pernah kebablasan, tapi yang sadar cepat dan langsung atur ulang ritme.',
+    'Tarik napas dulu bestie, lihat angka hari ini sebagai kompas, bukan hukuman buat dirimu sendiri.',
+    'Dompet lagi butuh dipeluk nih—yuk tahan dulu checkout yang belum mendesak sampai gajian berikutnya.',
+    'Kamu tetap hebat kok meski anggaran lagi lewat; kesadaranmu hari ini udah jauh lebih maju dari dulu.',
+    'Nggak perlu panik lihat total bulan ini, fokus aja bikin sisa hari ke depan jadi lebih tenang dan terarah.',
+    'Kalau lagi pengen jajan, coba tunda 10 menit—sering kali rasa pengennya lewat duluan sebelum sempat beli.',
+    'Uang yang udah keluar biarlah lewat, sekarang kita jagain sisa yang ada dengan penuh kasih sayang ya.',
+    'Soft girl juga tahu kapan harus bilang "cukup dulu ya bulan ini" biar bulan depan bisa bernapas lega.',
+    'Setiap keputusan kecil buat nahan belanja hari ini adalah kado paling manis buat dirimu di akhir bulan.',
+    'Anggaran lewat bukan tanda gagal, tapi sinyal lembut kalau kamu lagi butuh jeda dari godaan promo.',
+    'Yuk challenge diri sendiri: sisa minggu ini kita bikin super adem tanpa jajan impulsif!',
+    'Kamu nggak harus beli sesuatu buat bikin hari terasa lebih baik—istirahat dan minum air juga self-care.',
+    'Tutup keranjang belanjaan dulu ya cantik, wishlist-nya nggak bakal lari ke mana-mana kok.',
+    'Hari ini kita pakai mode hemat elegan: tetap happy, tetap glowing, tapi dompet aman terkendali.',
+    'Pelan-pelan aja benerinnya, satu hari tanpa belanja yang nggak perlu udah cukup bikin beda banget.',
+    'Masa depanmu bakal senyum lebar lihat kamu berani ngerem di saat paling tepat kayak sekarang.',
+    'Nggak apa-apa kok belajar dari bulan ini—bulan depan pasti jauh lebih rapi dan ringan!',
+    'Jaga diri, jaga hati, jaga sisa saldo—kamu pasti bisa lewatin sisa bulan ini dengan cantik.'
+  ],
+  safe:[
+    'Keren banget sih kamu! Pengeluaranmu lagi rapi banget, beneran aura cewek pinter atur uang.',
+    'Dompet aman, hati tenang—begini nih rasanya hidup di era finansial yang makin glowing!',
+    'Bangga banget sama kamu bulan ini, ritme belanjamu adem dan terkendali banget.',
+    'Main character energy: tetap bisa nikmatin hidup tanpa bikin saldo deg-degan di akhir bulan.',
+    'Pelan tapi pasti, kebiasaan hematmu mulai kelihatan hasilnya—pertahankan ya bestie!',
+    'Lihat deh progresmu, makin ke sini kamu makin jago bedain mana yang butuh dan mana yang cuma lucu sesaat.',
+    'Uang yang tersisa hari ini adalah rasa aman dan kebebasan buat pilihan besarmu nanti.',
+    'Soft saving era kamu lagi bersinar banget—tenang, anggun, tapi tabungan jalan terus!',
+    'Kamu buktiin kalau hemat itu nggak harus menyiksa, justru bikin pikiran jauh lebih lega.',
+    'Dikit-dikit jadi bukit, dan bukitmu lagi cakep banget bentuknya bulan ini!',
+    'Self-love paling nyata itu pas kamu bisa tidur nyenyak karena keuanganmu aman terkendali.',
+    'Makin pinter atur uang, makin bebas juga wujudin mimpi-mimpi manis di wishlist-mu.',
+    'Kerja bagus hari ini! Jangan lupa apresiasi diri sendiri karena udah konsisten jaga anggaran.',
+    'Ritme keuanganmu lagi cakep banget—terusin pelan-pelan sampai garis finis akhir bulan ya!',
+    'Dompetmu pasti lagi tepuk tangan lihat cara kamu milih pengeluaran dengan super mindful.',
+    'Cantik, mandiri, dan anggarannya masih aman—definisi paket lengkap banget sih!',
+    'Konsistensi kecilmu hari demi hari lagi membentuk versi dirimu yang jauh lebih tenang dan kuat.',
+    'Nabung sambil tetap happy? Kamu lagi jago banget jalaninnya bulan ini!',
+    'Anggaran aman bukan kebetulan, itu hasil dari puluhan keputusan bijak yang kamu buat sendiri.',
+    'Terus jaga vibe baik ini ya—dirimu di masa depan pasti bangga banget sama kamu hari ini!'
+  ],
+  nospend:[
+    'Hari tanpa jajan adalah satu suara manis buat versi dirimu yang lebih bebas dan tenang.',
+    'Yeay, satu lagi hari No Spend! Godaan promo lewat doang di depan cewek sekuat kamu.',
+    'Kemenangan kecil kayak gini nih yang pelan-pelan bikin saldo dan kepercayaan dirimu naik bareng.',
+    'Kamu bisa pengen sesuatu tanpa harus membelinya hari ini—dan kamu baru aja buktiin itu!',
+    'Anti impulsif club! Rasanya lega banget kan pas sadar kita nggak selalu butuh checkout?',
+    'Satu hari lagi tanpa jajan impulsif, satu langkah lebih dekat ke wishlist impianmu!',
+    'Setiap kali kamu bilang "nanti dulu", kamu lagi melatih otot disiplin yang bikin hidup makin ringan.',
+    'Nggak perlu struk belanja buat bikin hari ini terasa penuh dan menyenangkan.',
+    'Wins kamu nambah, dompet ikut senyum—kombinasi paling manis sedunia!',
+    'Godaan jajan boleh banyak, tapi tekadmu buat nabung jauh lebih cantik dan kuat.',
+    'Hari ini kamu pilih ketenangan jangka panjang daripada kesenangan lima menit. Keren banget!',
+    'Little wins yang kelihatannya sederhana ini diam-diam lagi mengubah kebiasaanmu jadi luar biasa.',
+    'Bukti kalau kamu pegang kendali penuh atas uangmu, bukan sebaliknya. Slay!',
+    'Pause sebelum beli itu superpower—dan kamu lagi makin ahli memakainya.',
+    'Makin sering No Spend, makin kerasa betapa manisnya pas akhirnya klaim wishlist yang beneran diidamkan.',
+    'Bangga banget sama kamu hari ini, pilihan sadarmu selalu layak dirayakan!',
+    'Tanpa jajan hari ini bukan berarti pelit ke diri sendiri, justru lagi sayang banget sama masa depanmu.',
+    'Satu hari tenang tanpa checkout random, satu poin besar untuk kedamaian pikiranmu.',
+    'Pelan-pelan tapi pasti, kebiasaan No Spend-mu udah jadi gaya hidup yang super elegan.',
+    'Good job bestie! Terus kumpulin kemenangan kecilmu dengan lembut dan tanpa tekanan.'
+  ],
+  jajan:[
+    'Jajan kecil-kecil emang kelihatannya receh, tapi pas dikumpul bisa jadi satu wishlist cantik lho!',
+    'Sebelum beli camilan atau minuman lagi, tanya pelan ke diri sendiri: ini beneran pengen atau cuma bosen?',
+    'Boleh banget kok jajan buat nemenin hari, asal tetap sadar dan nggak kebablasan ya manis.',
+    'Coba deh ganti satu jajan random hari ini jadi +1 Win—nanti bisa ditukar barang yang lebih awet!',
+    'Kopi dan snack emang menggoda, tapi lihat saldo utuh di akhir bulan rasanya jauh lebih nikmat.',
+    'Nggak harus langsung nol jajan kok, kurangi 1–2 kali aja minggu ini efeknya udah terasa banget.',
+    'Sering kali yang kita butuhin pas pengen jajan cuma minum air dingin dan istirahat 5 menit.',
+    'Bayangin total jajan minggu ini berubah jadi wishlist kesayanganmu—auto makin semangat nahan kan?',
+    'Jajan sadar itu boleh, jajan otomatis karena capek yang pelan-pelan kita kurangin bareng ya.',
+    'Kamu jauh lebih kuat dari notifikasi promo makanan jam 3 sore, percaya deh!',
+    'Satu kali skip jajan hari ini = satu langkah lebih dekat buat klaim hadiah tanpa rasa bersalah.',
+    'Cek dulu stok camilan atau minuman di rumah/kantor sebelum pesan baru—lumayan banget hematnya!',
+    'Nggak apa-apa kemarin sempat jajan, hari ini kita mulai lagi dengan pilihan yang lebih mindful.',
+    'Jajan kecil yang dikurangi pelan-pelan bisa jadi tabungan besar tanpa kamu sadar lho.',
+    'Kalau lagi pengen manis-manis, inget juga manisnya perasaan pas saldo gaji masih awet sampai akhir bulan.',
+    'Beri jeda 5 menit sebelum klik bayar—sering kali itu cukup buat nyelamatin puluhan ribu!',
+    'Self-reward itu paling enak kalau jarang dan spesial, bukan tiap hari sampai lupa rasanya.',
+    'Yuk pilah mana jajan yang beneran bikin happy, dan mana yang cuma kebiasaan lewat.',
+    'Setiap kali kamu lolos dari godaan jajan kecil, kamu lagi naik level jadi versi dirimu yang lebih bijak.',
+    'Pelan-pelan aja bestie, yang penting makin sadar ke mana perginya uang-uang kecilmu.'
+  ],
+  general:[
+    'Uang yang dikelola dengan lembut dan sadar selalu membawa rasa tenang ke seluruh harimu.',
+    'Kamu nggak perlu sempurna buat jadi pinter atur uang—cukup konsisten hadir dan jujur nyatet.',
+    'Setiap catatan kecil yang kamu tulis hari ini adalah bentuk cinta buat dirimu di masa depan.',
+    'Cewek pinter tahu ke mana uangnya pergi, dan tahu juga kapan waktunya memanjakan diri dengan layak.',
+    'Kebiasaan finansial yang sehat nggak dibangun dalam semalam, tapi dari langkah-langkah kecil setiap hari.',
+    'Prioritaskan hal yang beneran bikin hidupmu nyaman dan bahagia dalam jangka panjang ya.',
+    'Ketenangan finansial itu bukan soal nggak pernah belanja, tapi soal belanja sesuai rencana.',
+    'Kamu berhak punya hidup yang cantik, nyaman, dan tabungan yang tetap aman bertumbuh.',
+    'Ingat ya: tren cepat lewat, tapi rasa aman punya tabungan bakal nemenin kamu lama banget.',
+    'Atur uang dengan kasih sayang, bukan rasa bersalah—biar kamu betah jalaninnya terus.',
+    'Hari baru, kesempatan baru buat bikin keputusan finansial yang bikin kamu tersenyum nanti.',
+    'Mimpi besarmu layak dilindungi dari pengeluaran impulsif kecil hari ini.',
+    'Kamu sedang membangun kepercayaan sama diri sendiri, satu transaksi sadar demi satu transaksi.',
+    'Biar pelan yang penting jalan—progres kecil yang konsisten selalu menang di akhir.',
+    'Jadilah bestie terbaik buat dirimu di masa depan dengan jaga dompetmu hari ini.',
+    'Belanja paling memuaskan adalah saat kamu beli barang impian dengan uang yang memang sudah disiapkan.',
+    'Nggak usah bandingin ritme keuanganmu dengan orang lain, fokus aja bikin hidupmu makin tenang.',
+    'Setiap rupiah yang kamu jaga hari ini adalah ruang bernapas untuk pilihanmu besok.',
+    'Tetap lembut sama diri sendiri, tetap cerdas sama uangmu—kamu lagi melakukan hal hebat!',
+    'Semoga harimu manis, rezekimu lancar, dan pengeluaranmu selalu membawa kebaikan.'
+  ]
+};
+function dashQuoteCtx(){
+  const cur=ex(M),tot=sum(cur),px=sum(ex(pm(M))),b=M.length==7?(S.bud._all||0):0,g=M.length==7?gajiLast(M):null;
+  const s=M.length==7?st(M):null,uDays=new Set(cur.map(t=>t.d)).size,noSp=s?Math.max(0,s.day-uDays):0;
+  const jj=cur.filter(t=>nn(t.c)=='jajan'),sm=cur.filter(t=>t.a<(S.th||25000));
+  if(LW.todayLog&&LW.todayLog.status=='no_spend')return{pool:'nospend',tag:'No Spend hari ini',note:`Keren! Hari ini tercatat No Spend (${LW.settings?.wins||0} Wins di saldo).`};
+  if(b>0&&tot>b)return{pool:'over',tag:'Mode rem lembut',note:`Anggaran ${ML(M)} lewat ${R(tot-b)} — pelan-pelan jaga sisa bulan ini ya.`};
+  if(g&&!g.done&&(g.rem<=0||(g.left>0&&g.avg>(g.rem/g.left)*1.12)))return{pool:'over',tag:'Jaga sisa gaji',note:g.rem<=0?'Sisa gaji periode ini sudah habis — tahan dulu yang nggak mendesak ya.':`Sisa gaji ${R(g.rem)} · jaga di bawah ${Rk(g.rem/g.left)}/hari ya.`};
+  if(jj.length>=5)return{pool:'jajan',tag:`Pola Jajan · ${jj.length}x`,note:`Bulan ini ada ${jj.length} transaksi Jajan (${R(sum(jj))}).`};
+  if(sm.length>=6)return{pool:'jajan',tag:`Pengeluaran kecil · ${sm.length}x`,note:`Ada ${sm.length} transaksi kecil total ${R(sum(sm))} di ${ML(M)}.`};
+  if(b>0&&tot>0&&tot<=b*.8)return{pool:'safe',tag:'Anggaran aman',note:`Baru terpakai ${Math.round(tot/b*100)}% dari anggaran (sisa ${R(b-tot)}).`};
+  if(px>0&&tot>0&&tot<px)return{pool:'safe',tag:'Lebih hemat',note:`Pengeluaranmu ${Math.abs(pc(tot,px))}% lebih hemat dibanding ${PL()}!`};
+  if(noSp>=5)return{pool:'nospend',tag:`${noSp} hari tanpa keluar uang`,note:`Sudah ${noSp} dari ${s.day} hari tanpa pengeluaran di ${ML(M)}.`};
+  return{pool:'general',tag:'Semangat hari ini',note:cur.length?`${cur.length} pengeluaran tercatat di ${ML(M)} — terus jaga ritmemu ya.`:'Siap memulai catatan keuangan yang rapi dan tenang.'};
+}
+function dashQuoteCard(){
+  const ctx=dashQuoteCtx(),list=DASH_QUOTES[ctx.pool]||DASH_QUOTES.general;
+  const seed=+td().replace(/-/g,'')+DQ_OFF,q_=list[Math.abs(seed)%list.length];
+  return `<div class="dq"><div class="row"><span class="lw-badge ac">${e(ctx.tag)}</span><button class="l" style="padding:2px 6px;font-size:12.5px" onclick="DQ_OFF++;V()" aria-label="Ganti quote">Quote lain ↻</button></div><p class="dq-t">“${e(q_)}”</p><small class="dq-m">${e(ctx.note)}</small></div>`;
 }
 function lwDashCard(){
   if(!sb)return '';
