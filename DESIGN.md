@@ -12,12 +12,12 @@
    - `chibis/britney.png` (USA) — *high pigtails* pirang + *pink scrunchies*, *sparkly pink halter crop top*, *low-rise distressed flared jeans* dengan glitter ombre pink-lavender.
    - `chibis/amara.png` (Afrika Barat) — *curly afro puffs* + *butterfly clips* pink-ungu, *metallic lilac star halter top*, *white low-rise cargo pants* + sabuk pink, *chunky lilac sneakers*.
    - `chibis/sofia.png` (Brasil / Latina) — gelombang *honey-caramel* + bandana putih, *hot-pink velour tracksuit* berbandul hati perak + *chunky white sneakers*.
-   - `chibis/nadia.png` (Southeast Asian / Y2K Baddie) — gelombang *dark-chestnut* + *butterfly clips* pink-lilac, *sparkly pink-purple butterfly halter top*, *black contrast-stitch baggy cargo pants* + rantai perak, tas *rhinestone* Y2K + *chunky pink platform flip-flops*.
+   - `chibis/chloe.png` (Southeast Asian / Y2K Baddie) — gelombang *dark-chestnut* + *butterfly clips* pink-lilac, *sparkly pink-purple butterfly halter top*, *black contrast-stitch baggy cargo pants* + rantai perak, tas *rhinestone* Y2K + *chunky pink platform flip-flops*.
    - **Scene Grup Ikonik Film 2000-an (aktif di aplikasi)**:
      - **Naik Mobil Convertible Pink (`SCENE('car')`)** — *Mean Girls* vibe: Britney & Amara naik mobil *pink convertible* `Y2K·00` bareng *(Beranda)*.
      - **Abis Shopping Bareng (`SCENE('shop')`)** — *Clueless / Shopaholic* vibe: Sofia & Britney jalan bareng bawa *shopping bags* pink & lavender *(Transaksi)*.
      - **Besties Squad (`SCENE('squad')`)** — Sofia, Britney & Amara berdempetan bareng *(Lainnya & Login)*.
-     - **Cafe Date Besties (`SCENE('cafe')`)** — Chloe & Nadia nongkrong di meja bistro pink sambil minum *strawberry matcha* & *iced latte* + HP flip pink *(Little Wins & Tanya)*.
+     - **Cafe Date Besties (`SCENE('cafe')`)** — Chloe & bestie nongkrong di meja bistro pink sambil minum *strawberry matcha* & *iced latte* + HP flip pink *(Little Wins & Tanya)*.
    - **Referensi Fashion & Scene Batch Berikutnya (siap di-generate setelah kuota gambar reset)**:
      - *Beaded teal/pastel corset top* + *rhinestone-swirl low-rise flared jeans* + tas bahu denim + sandal platform denim + *choker* berlian.
      - *Magenta lace tie-front cardigan* + *white crop tank* + *floral-patch flared jeans* + kacamata oval *tinted pink*.
