@@ -1037,14 +1037,14 @@ function dashQuoteCtx(){
   const s=M.length==7?st(M):null,uDays=new Set(cur.map(t=>t.d)).size,noSp=s?Math.max(0,s.day-uDays):0;
   const jj=cur.filter(t=>nn(t.c)=='jajan'),sm=cur.filter(t=>t.a<(S.th||25000));
   if(LW.todayLog&&LW.todayLog.status=='no_spend')return{pool:'nospend',tag:'No Spend hari ini',note:`Keren! Hari ini tercatat No Spend (${LW.settings?.wins||0} Wins di saldo).`};
-  if(b>0&&tot>b)return{pool:'over',tag:'Mode rem lembut',note:`Anggaran ${ML(M)} lewat ${R(tot-b)} — pelan-pelan jaga sisa bulan ini ya.`};
+  if(b>0&&tot>b)return{pool:'over',tag:'Mode hemat',note:`Anggaran ${ML(M)} lewat ${R(tot-b)} — pelan-pelan jaga sisa bulan ini ya.`};
   if(g&&!g.done&&(g.rem<=0||(g.left>0&&g.avg>(g.rem/g.left)*1.12)))return{pool:'over',tag:'Jaga sisa gaji',note:g.rem<=0?'Sisa gaji periode ini sudah habis — tahan dulu yang nggak mendesak ya.':`Sisa gaji ${R(g.rem)} · jaga di bawah ${Rk(g.rem/g.left)}/hari ya.`};
-  if(jj.length>=5)return{pool:'jajan',tag:`Pola Jajan · ${jj.length}x`,note:`Bulan ini ada ${jj.length} transaksi Jajan (${R(sum(jj))}).`};
-  if(sm.length>=6)return{pool:'jajan',tag:`Pengeluaran kecil · ${sm.length}x`,note:`Ada ${sm.length} transaksi kecil total ${R(sum(sm))} di ${ML(M)}.`};
+  if(jj.length>=5)return{pool:'jajan',tag:'Lagi sering jajan',note:`Bulan ini ada ${jj.length} transaksi Jajan (${R(sum(jj))}).`};
+  if(sm.length>=6)return{pool:'jajan',tag:`Jajan kecil · ${sm.length}x`,note:`Ada ${sm.length} transaksi kecil total ${R(sum(sm))} di ${ML(M)}.`};
   if(b>0&&tot>0&&tot<=b*.8)return{pool:'safe',tag:'Anggaran aman',note:`Baru terpakai ${Math.round(tot/b*100)}% dari anggaran (sisa ${R(b-tot)}).`};
-  if(px>0&&tot>0&&tot<px)return{pool:'safe',tag:'Lebih hemat',note:`Pengeluaranmu ${Math.abs(pc(tot,px))}% lebih hemat dibanding ${PL()}!`};
-  if(noSp>=5)return{pool:'nospend',tag:`${noSp} hari tanpa keluar uang`,note:`Sudah ${noSp} dari ${s.day} hari tanpa pengeluaran di ${ML(M)}.`};
-  return{pool:'general',tag:'Semangat hari ini',note:cur.length?`${cur.length} pengeluaran tercatat di ${ML(M)} — terus jaga ritmemu ya.`:'Siap memulai catatan keuangan yang rapi dan tenang.'};
+  if(px>0&&tot>0&&tot<px)return{pool:'safe',tag:'Lagi hemat nih',note:`Pengeluaranmu ${Math.abs(pc(tot,px))}% lebih hemat dibanding ${PL()}!`};
+  if(noSp>=5)return{pool:'nospend',tag:`${noSp} hari tanpa belanja`,note:`Sudah ${noSp} dari ${s.day} hari tanpa pengeluaran di ${ML(M)}.`};
+  return{pool:'general',tag:'Note hari ini',note:cur.length?`${cur.length} pengeluaran tercatat di ${ML(M)} — terus jaga ritmemu ya.`:'Siap memulai catatan keuangan yang rapi dan tenang.'};
 }
 function dashQuoteCard(){
   const ctx=dashQuoteCtx(),list=DASH_QUOTES[ctx.pool]||DASH_QUOTES.general;
