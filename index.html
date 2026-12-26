@@ -1082,9 +1082,23 @@ const DQ_CAST=[
   {n:'Amara',src:'chibis/amara.png?v=2'},
   {n:'Sofia',src:'chibis/sofia.png?v=2'}
 ];
+function dashQuotePick(ctx){
+  const today=td(),half=new Date().getHours()<12?'0':'1',slot=today+'-'+half,cut=addD(today,-30),DK='saku_dq_v1';
+  let st={slot:'',q:'',ch:-1,hist:{}};
+  try{const raw=JSON.parse(localStorage.getItem(DK));if(raw&&typeof raw=='object')st={slot:raw.slot||'',q:raw.q||'',ch:Number.isInteger(raw.ch)?raw.ch:-1,hist:raw.hist&&typeof raw.hist=='object'?raw.hist:{}}}catch(_){}
+  for(const k in st.hist)if(st.hist[k]<cut)delete st.hist[k];
+  if(st.slot==slot&&st.q&&st.ch>=0)return{q:st.q,ch:DQ_CAST[st.ch%DQ_CAST.length]};
+  const primary=(DASH_QUOTES[ctx.pool]||DASH_QUOTES.general).filter(q=>!st.hist[q]);
+  const allFresh=primary.length?primary:Object.values(DASH_QUOTES).flat().filter(q=>!st.hist[q]);
+  const pool=allFresh.length?allFresh:(DASH_QUOTES[ctx.pool]||DASH_QUOTES.general);
+  const seed=(+today.replace(/-/g,'')*2+(+half))+Object.keys(st.hist).length;
+  const q_=pool[Math.abs(seed)%pool.length],chIdx=(st.ch+1+Math.abs(seed)%3)%DQ_CAST.length;
+  st.slot=slot;st.q=q_;st.ch=chIdx;st.hist[q_]=today;
+  try{localStorage.setItem(DK,JSON.stringify(st))}catch(_){}
+  return{q:q_,ch:DQ_CAST[chIdx]};
+}
 function dashQuoteCard(){
-  const ctx=dashQuoteCtx(),list=DASH_QUOTES[ctx.pool]||DASH_QUOTES.general;
-  const seed=+td().replace(/-/g,''),q_=list[Math.abs(seed)%list.length],ch=DQ_CAST[Math.abs(seed)%DQ_CAST.length];
+  const ctx=dashQuoteCtx(),{q:q_,ch}=dashQuotePick(ctx);
   const tone=ctx.pool=='nospend'||ctx.pool=='safe'?'ns':ctx.pool=='over'?'sp':'ac';
   return `<div class="dq"><div class="dq-ch" aria-hidden="true"><img src="${ch.src}" alt=""><span>${ch.n}</span></div><div class="dq-bub"><div class="dq-hd"><span class="lw-badge ${tone}">${e(ctx.tag)}</span><small style="font-size:11.5px">kata ${ch.n}</small></div><p class="dq-t">“${e(q_)}”</p><div class="dq-ft"><span class="dq-m">${e(ctx.note)}</span></div></div></div>`;
 }
