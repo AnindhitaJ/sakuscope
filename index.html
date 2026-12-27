@@ -84,9 +84,10 @@ details summary{color:var(--ac);font-weight:600;cursor:pointer;font-size:13px;pa
   .lw-cal,.lw-cal-hd{max-width:440px;margin-left:auto;margin-right:auto}
   .lw-cf{border-radius:24px}
 }
+@media(max-width:520px){.hero .scn img{height:76px !important;max-width:118px !important}.hero .big{font-size:28px}}
 @media(min-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button.on{background:rgba(242,142,198,.16)}}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .lw-kpi>div{background:rgba(255,255,255,.09)}:root:not([data-theme="light"]) .lw-badge.ns,:root:not([data-theme="light"]) .lw-day.ns{background:rgba(98,219,182,.16);border-color:rgba(98,219,182,.38);color:#62dbb6}:root:not([data-theme="light"]) .lw-badge.sp,:root:not([data-theme="light"]) .lw-day.sp{background:rgba(255,133,168,.16);border-color:rgba(255,133,168,.38);color:#ff85a8}:root:not([data-theme="light"]) .lw-badge.ac{background:rgba(242,142,198,.2);border-color:rgba(242,142,198,.4);color:#f28ec6}:root:not([data-theme="light"]) .lw-btn-sp{background:rgba(255,133,168,.12);border-color:rgba(255,133,168,.35) !important;color:#ff85a8}}</style></head><body><div id="app"></div>
-<nav id="nv"></nav><div id="ts"></div>
+<nav id="nv"></nav><div id="ts"></div><div id="dqm"></div>
 <script>
 const _er=m=>{const d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;right:0;background:#c2410c;color:#fff;padding:8px;font-size:12px;z-index:99';d.textContent='Error: '+m;document.body.appendChild(d)};
 addEventListener('error',v=>_er(v.message+' @'+(v.lineno||'')+' '+String(v.error&&v.error.stack||'').split('\n').slice(1,3).join(' | ')));addEventListener('unhandledrejection',v=>_er(String(v.reason&&v.reason.message||v.reason)));
@@ -145,7 +146,7 @@ function gajiCard(){if(M.length!=7)return '';const g=gajiLast(M);if(!g)return ''
 function gajiTxt(){const g=gajiLast(M.length==7?M:null);if(!g)return 'Belum ada pemasukan dengan kategori Gaji pada periode ini.';return `<b>Sisa dari gaji${g.done?'':' terakhir'}</b><br>Gajian ${dn(g.s)}${g.done?' – '+dn(g.end):''}: <b>${R(g.tot)}</b>${g.n>1?` (${g.n} pemasukan)`:''}<br>Terpakai (${g.days} hari): ${R(g.spent)} (${Math.round(g.spent/g.tot*100)}%) · ${g.rem>=0?`<b>Sisa ${R(g.rem)}</b>`:`<span class="rd"><b>Lebih ${R(-g.rem)}</b></span>`}<br>${gajiTip(g)}`}
 function dash(){const i=sum(inc(M)),x=sum(ex(M)),px=sum(ex(pm(M))),b=M.length==7?(S.bud._all||0):0,ms=cm();
 const f_=M.length==7?(z=>z):(z=>z.filter(t=>has(t,M))),d=ms.map(m=>[m,sum(f_(inc(m))),sum(f_(ex(m)))]),mx=Math.max(1,...d.map(a=>Math.max(a[1],a[2])));
-return mp()+`<div class="d-top"><div class="hero"><div class="mh-w"><div><small>Selisih ${ML(M)}</small><div class="big" style="margin-bottom:10px">${R(i-x)}</div></div>${SCENE('car')}</div><div class="hr"><div><small>Masuk</small><b>${R(i)}</b></div><div><small>Keluar</small><b>${R(x)}</b></div><div><small>vs ${PL()}</small><b>${px?(pc(x,px)>0?'+':'')+pc(x,px)+'%':'–'}</b></div></div>${b?`<div class="bar"><i class="${x>b?'o':x>b*.8?'w':''}" style="width:${Math.min(100,x/b*100)}%"></i></div><small>Anggaran ${R(b)} · ${x>b?'lebih '+R(x-b):'sisa '+R(b-x)}</small>`:(M.length==7?'<small>Anggaran total belum diatur (Lainnya › Anggaran).</small>':'')}</div><div class="d-top-r"><div>${lwDashCard()}</div><div>${due(3)}</div></div></div><div class="d-mid"><div>${gajiCard()}${bpCard()}<h2>Dompet</h2><div class="lst"><button class="li" onclick="go('wal')">${ICO(WIC,'ic-bl')}<span class="lt"><b>${R(S.w.reduce((s,w)=>s+wb(w),0))}</b><small>Total saldo · ${S.w.length} dompet · ${S.t.length.toLocaleString('id-ID')} transaksi</small></span><span class="cv" aria-hidden="true">›</span></button></div>${S.t.length?'':'<div class="c">Belum ada transaksi. Tambah di tab Transaksi, atau coba <button class="l" onclick="demo()">isi data contoh</button>.</div>'}</div><div>${SH('Pemasukan vs pengeluaran '+(M.length==7?'(6 bulan terakhir)':'(per bulan)'),'chart')}<div class="c"><div class="ch">${d.map(a=>`<div><span><i style="height:${a[1]/mx*100}%;background:var(--gn)"></i><i style="height:${a[2]/mx*100}%;background:var(--rd)"></i></span>${a[0].slice(2)}</div>`).join('')}</div><div class="tw"><table><tr><th>Bulan</th><th>Masuk</th><th>Keluar</th></tr>${d.map(a=>`<tr><td>${a[0]}</td><td>${R(a[1])}</td><td>${R(a[2])}</td></tr>`).join('')}</table></div></div>${ins()}</div></div>`+dashQuoteModal()}
+return mp()+`<div class="d-top"><div class="hero"><div class="mh-w"><div><small>Selisih ${ML(M)}</small><div class="big" style="margin-bottom:10px">${R(i-x)}</div></div>${SCENE('car')}</div><div class="hr"><div><small>Masuk</small><b>${R(i)}</b></div><div><small>Keluar</small><b>${R(x)}</b></div><div><small>vs ${PL()}</small><b>${px?(pc(x,px)>0?'+':'')+pc(x,px)+'%':'–'}</b></div></div>${b?`<div class="bar"><i class="${x>b?'o':x>b*.8?'w':''}" style="width:${Math.min(100,x/b*100)}%"></i></div><small>Anggaran ${R(b)} · ${x>b?'lebih '+R(x-b):'sisa '+R(b-x)}</small>`:(M.length==7?'<small>Anggaran total belum diatur (Lainnya › Anggaran).</small>':'')}</div><div class="d-top-r"><div>${lwDashCard()}</div><div>${due(3)}</div></div></div><div class="d-mid"><div>${gajiCard()}${bpCard()}<h2>Dompet</h2><div class="lst"><button class="li" onclick="go('wal')">${ICO(WIC,'ic-bl')}<span class="lt"><b>${R(S.w.reduce((s,w)=>s+wb(w),0))}</b><small>Total saldo · ${S.w.length} dompet · ${S.t.length.toLocaleString('id-ID')} transaksi</small></span><span class="cv" aria-hidden="true">›</span></button></div>${S.t.length?'':'<div class="c">Belum ada transaksi. Tambah di tab Transaksi, atau coba <button class="l" onclick="demo()">isi data contoh</button>.</div>'}</div><div>${SH('Pemasukan vs pengeluaran '+(M.length==7?'(6 bulan terakhir)':'(per bulan)'),'chart')}<div class="c"><div class="ch">${d.map(a=>`<div><span><i style="height:${a[1]/mx*100}%;background:var(--gn)"></i><i style="height:${a[2]/mx*100}%;background:var(--rd)"></i></span>${a[0].slice(2)}</div>`).join('')}</div><div class="tw"><table><tr><th>Bulan</th><th>Masuk</th><th>Keluar</th></tr>${d.map(a=>`<tr><td>${a[0]}</td><td>${R(a[1])}</td><td>${R(a[2])}</td></tr>`).join('')}</table></div></div>${ins()}</div></div>`}
 const IN_C=new Set(['gaji','bonus & thr','sampingan','gifts','award','bonus','thr','hadiah','pemasukan']);
 const isInC=c=>IN_C.has(nn(c));
 function catsFor(ty,cur){let l=ty=='in'?S.c.filter(c=>isInC(c)||S.t.some(t=>t.ty=='in'&&t.c==c)):S.c.filter(c=>!isInC(c));if(!l.length)l=[...S.c];if(cur&&S.c.includes(cur)&&!l.includes(cur))l=[cur,...l];return l}
@@ -389,11 +390,11 @@ S.rc=r.map(x=>({id:n++,u:x.id,n:x.name,a:+x.amount,c:x.category,w:wm[x.wallet_id
 S.th=s?+s.small_tx_threshold:25000;
 const RW=rows();for(const k of ORD)H[k]=Object.fromEntries(RW[k].map(x=>[x[KEY[k]],JSON.stringify(x)]));H.th=S.th;
 try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}syncMsg='Tersinkron'}
-async function start(){try{await pull()}catch(x){syncMsg='Offline / gagal sinkron: '+(x.message||x)}V();lwLoad(1)}
+async function start(){try{await pull()}catch(x){syncMsg='Offline / gagal sinkron: '+(x.message||x)}V();await lwLoad(1);dqShow()}
 function login(m){$('#nv').innerHTML='';$('#app').innerHTML=`<div style="text-align:center;margin-top:32px">${SCENE('squad',108)}<h2 style="margin:6px 0 12px">SakuScope</h2></div><div class="c"><div class="f" style="grid-template-columns:1fr"><input id="le" type="email" placeholder="Email" autocomplete="username"><input id="lp" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key=='Enter')doLogin()"></div><div class="row" style="margin-top:8px"><span class="rd">${e(m||'')}</span><button class="b" onclick="doLogin()">Masuk</button></div></div>`}
 async function doLogin(){const{data,error}=await sb.auth.signInWithPassword({email:$('#le').value.trim(),password:$('#lp').value});if(error)return login('Email atau password salah');UID=data.user.id;await start()}
 async function out(){try{await sb.auth.signOut()}catch(x){}try{localStorage.removeItem(K)}catch(x){}location.reload()}
-async function boot(){if(!SB_URL.startsWith('https://')||SB_KEY.startsWith('GANTI')||typeof supabase=='undefined')return V();
+async function boot(){if(!SB_URL.startsWith('https://')||SB_KEY.startsWith('GANTI')||typeof supabase=='undefined'){V();dqShow();return}
 sb=supabase.createClient(SB_URL,SB_KEY);let ss=null;try{ss=(await sb.auth.getSession()).data.session}catch(x){}
 if(!ss)return login();UID=ss.user.id;V();await start()}
 const cc=n=>{let x=0;for(const c of String(n))x=(x*31+c.charCodeAt(0))%360;return `hsl(${x} 55% 45%)`},dn=d=>new Date(d+'T00:00:00').toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'});
@@ -1102,13 +1103,17 @@ function dashQuotePick(ctx){
   try{localStorage.setItem(DK,JSON.stringify(st))}catch(_){}
   return{q:q_,ch:DQ_CAST[chIdx]};
 }
-function dqClose(){try{sessionStorage.setItem('saku_dq_seen','1')}catch(_){}V()}
-function dashQuoteModal(){
-  try{if(sessionStorage.getItem('saku_dq_seen'))return ''}catch(_){}
-  if(PS||ed||BPE||RF||KC!=null||LW.wlEd||LW.claimTx||LW.cel)return '';
+let DQ_DONE=0;
+function dqClose(){DQ_DONE=1;try{sessionStorage.setItem('saku_dq_seen','1')}catch(_){}const el=$('#dqm');if(el)el.innerHTML=''}
+function dqShow(){
+  if(DQ_DONE)return;
+  try{if(sessionStorage.getItem('saku_dq_seen')){DQ_DONE=1;return}}catch(_){}
+  if(PS||ed||BPE||RF||KC!=null||LW.wlEd||LW.claimTx||LW.cel)return;
+  const el=$('#dqm');if(!el)return;
+  DQ_DONE=1;
   const ctx=dashQuoteCtx(),{q:q_,ch}=dashQuotePick(ctx);
   const tone=ctx.pool=='nospend'||ctx.pool=='safe'?'ns':ctx.pool=='over'?'sp':'ac';
-  return `<div class="bk" onclick="dqClose()"></div><div class="sh dq-pop"><div class="dq-pop-ch" aria-hidden="true"><img src="${ch.src}" alt=""><span>${ch.n}</span></div><div><span class="lw-badge ${tone}">${e(ctx.tag)}</span></div><p class="dq-pop-t">“${e(q_)}”</p><small class="dq-pop-m">${e(ctx.note)}</small><button class="b" style="width:100%" onclick="dqClose()">Oke, semangat!</button></div>`;
+  el.innerHTML=`<div class="bk" onclick="dqClose()"></div><div class="sh dq-pop"><div class="dq-pop-ch" aria-hidden="true"><img src="${ch.src}" alt=""><span>${ch.n}</span></div><div><span class="lw-badge ${tone}">${e(ctx.tag)}</span></div><p class="dq-pop-t">“${e(q_)}”</p><small class="dq-pop-m">${e(ctx.note)}</small><button class="b" style="width:100%" onclick="dqClose()">Oke, semangat!</button></div>`;
 }
 function lwDashCard(){
   if(!sb)return '';
