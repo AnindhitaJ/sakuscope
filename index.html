@@ -439,7 +439,7 @@ return Object.keys(gs).sort().reverse().map(d=>`<div class="dh"><span>${dn(d)}</
 function addTx(){tab='tx';ed='new';msg='';V();setTimeout(()=>{const n=$('#fn');n&&n.focus()},60)}
 function more(){const k=BM(),B=S.bud._all||0,u=sum(ex(k)),ap=bpG(S.bp).filter(g=>bpSt(g)=='aktif').length,nx=[...S.rc].sort((a,b)=>a.nx<b.nx?-1:1)[0],tb=S.w.reduce((x,w)=>x+wb(w),0),
 lwSub=LW.ready?`${LW.settings?.wins||0} Wins · ${LW.todayLog?(LW.todayLog.status=='no_spend'?'No Spend hari ini':'Spent hari ini'):'Belum check-in hari ini'}`:'No-spend tracker, wishlist, hadiah & lencana',
-ms=msaSummary(),msaSub=MSA.ready?`Saldo ${R(ms.avail)} · ${ms.passed} berhasil · ${ms.failed} gugur`:'Komitmen diet mingguan, reward Rp35rb & tarik tunai FIFO',
+ms=msaSummary(),msaSub=MSA.ready?`Saldo ${R(ms.avail)} · ${ms.passed} berhasil · ${ms.failed} gugur`:'Komitmen diet mingguan & reward Rp35rb',
 ds=dbStat(),dbSub=ds.openCnt?`${ds.piu?`<span class="gn">Piutang ${R(ds.piu)}</span>`:''}${ds.piu&&ds.hut?' · ':''}${ds.hut?`<span class="rd">Hutang ${R(ds.hut)}</span>`:''}`:'Catat hutang orang ke aku & sebaliknya',
 it=[['lw','Little Wins',lwSub,'ic-gn',LWIC],
 ['msa','Misi Sehat Adek',msaSub,'ic-gn',MSAIC],
@@ -1737,19 +1737,19 @@ async function msaSaveWithdraw(){
     if(error)throw error;
     MSA.wdOpen=0;MSA.wdDraft=null;
     await msaLoad(1);
-    toast(`Tarik tunai ${R(x.a)} berhasil dicatat (FIFO)`);
+    toast(`Tarik tunai ${R(x.a)} berhasil dicatat`);
   }catch(err){toast(String(err&&err.message||err))}
   finally{MSA.busy=0;V()}
 }
 async function msaCancelWithdraw(wid){
   if(MSA.busy)return;
-  if(!confirm('Batalkan penarikan ini dan kembalikan saldo ke batch reward asal?'))return;
+  if(!confirm('Batalkan penarikan ini dan kembalikan saldonya?'))return;
   MSA.busy=1;V();
   try{
     const{error}=await sb.rpc('saku_msa_cancel_withdrawal',{p_withdrawal_id:wid});
     if(error)throw error;
     await msaLoad(1);
-    toast('Penarikan dibatalkan — saldo dikembalikan ke batch reward asal');
+    toast('Penarikan dibatalkan — saldo sudah dikembalikan');
   }catch(err){toast(String(err&&err.message||err))}
   finally{MSA.busy=0;V()}
 }
@@ -1761,7 +1761,7 @@ function msaReminderCard(){
 }
 function msaDashCard(){
   if(!sb)return '';
-  if(!MSA.ready)return `<h2>Misi Sehat Adek</h2><div class="lst"><button class="li" onclick="go('msa')">${ICO(MSAIC,'ic-gn')}<span class="lt"><b>Program Komitmen Diet Adek</b><small>${MSA.loading?'Memuat data Misi Sehat Adek…':'Evaluasi mingguan, reward Rp35.000 & saldo FIFO'}</small></span><span class="cv" aria-hidden="true">›</span></button></div>`;
+  if(!MSA.ready)return `<h2>Misi Sehat Adek</h2><div class="lst"><button class="li" onclick="go('msa')">${ICO(MSAIC,'ic-gn')}<span class="lt"><b>Program Komitmen Diet Adek</b><small>${MSA.loading?'Memuat data Misi Sehat Adek…':'Evaluasi mingguan & reward Rp35.000'}</small></span><span class="cv" aria-hidden="true">›</span></button></div>`;
   const s=msaSummary();
   return `<h2>Misi Sehat Adek</h2><div class="c" onclick="go('msa')" style="cursor:pointer"><div class="row" style="margin-bottom:8px"><div style="display:flex;align-items:center;gap:10px">${ICO(MSAIC,'ic-gn',1)}<div><small>Saldo uang diet tersedia</small><b style="display:block;font-size:19px" class="${s.avail<0?'rd':'gn'}">${R(s.avail)}</b></div></div><span class="lw-badge ns">${s.passed} berhasil · ${s.failed} gugur</span></div><div class="gs" style="margin-top:0;grid-template-columns:repeat(3,1fr)"><div><small>Total reward</small><b>${R(s.totReward)}</b></div><div><small>Terpakai</small><b>${R(s.totExpense)}</b></div><div><small>Ditarik</small><b>${R(s.totWithdraw)}</b></div></div></div>`;
 }
@@ -1807,7 +1807,7 @@ function msaTabOverview(){
         <div class="c" style="margin:0;padding:12px"><small>Gugur</small><b class="rd" style="font-size:22px">${s.failed}</b><small>minggu</small></div>
         <div class="c" style="margin:0;padding:12px"><small>Belum</small><b style="font-size:22px">${s.pending}</b><small>check-in</small></div>
       </div>
-      <div class="c" style="margin-top:12px;margin-bottom:0"><div class="row"><div><b>${actB.length} batch reward aktif</b><br><small>Tersimpan otomatis dengan urutan FIFO</small></div><button class="db-pill" onclick="MSA.tab='sal';V()">Lihat batch ›</button></div></div>
+      <div class="c" style="margin-top:12px;margin-bottom:0"><div class="row"><div><b>${actB.length} reward tersisa</b><br><small>Otomatis dipakai dari reward paling lama dulu</small></div><button class="db-pill" onclick="MSA.tab='sal';V()">Lihat rincian ›</button></div></div>
     </div>
   </div>`;
 }
@@ -1883,14 +1883,14 @@ function msaTabLedger(){
             <div style="flex:1;min-width:0"><span class="lw-badge ${bCls}" style="font-size:11px;padding:2px 8px">${bLbl}</span><b style="display:block;margin-top:4px">${e(x.lbl)}</b><small>${dn(x.d)}${x.note?' · '+e(x.note):''}</small></div>
             <div style="text-align:right;white-space:nowrap"><div class="am ${x.dir>0?'gn':'rd'}">${x.dir>0?'+':'−'}${R(x.amt)}</div><small>Saldo ${R(x.after)}</small></div>
           </div>
-          ${x.allocs&&x.allocs.length?`<details class="db-acc"><summary><span>Rincian batch FIFO <span class="lw-badge ac" style="font-size:11px;padding:1px 7px">${x.allocs.length}</span></span></summary><div class="db-hist">${x.allocs.map(a=>{const bb=bMap.get(a.batch_id);return `<div class="db-hrow"><span>Reward ${bb?dn(bb.earned_date):'–'}</span><b>${R(a.amount)}</b></div>`}).join('')}</div></details>`:''}
+          ${x.allocs&&x.allocs.length?`<details class="db-acc"><summary><span>Sumber reward yang dipakai <span class="lw-badge ac" style="font-size:11px;padding:1px 7px">${x.allocs.length}</span></span></summary><div class="db-hist">${x.allocs.map(a=>{const bb=bMap.get(a.batch_id);return `<div class="db-hrow"><span>Reward ${bb?dn(bb.earned_date):'–'}</span><b>${R(a.amount)}</b></div>`}).join('')}</div></details>`:''}
           ${x.cat=='withdrawal'?`<div class="db-foot"><button class="db-pill rd" ${MSA.busy?'disabled':''} onclick="msaCancelWithdraw('${x.id}')">Batalkan penarikan</button></div>`:''}
         </div>`;
       }).join('')}</div>`:`<div class="c empty">${CHIBI('note',64)}<b>Belum ada riwayat saldo</b>Reward masuk, pengeluaran Uang Diet Adek, dan tarik tunai akan muncul di sini.</div>`}
     </div>
     <div>
-      <h2 style="margin-top:4px">Batch Reward FIFO (${actB.length})</h2>
-      <div class="c tw">${actB.length?`<table><tr><th>Tanggal</th><th>Reward</th><th>Terpakai</th><th>Sisa</th></tr>${actB.map(b=>`<tr><td>${dn(b.earned_date)}<br><small>${b.source=='opening_balance'?'Saldo awal':'Mingguan'}</small></td><td>${R(b.amount)}</td><td>${R(b.used_amount)}</td><td><b class="${+b.remaining_amount>0?'gn':''}">${R(b.remaining_amount)}</b></td></tr>`).join('')}</table>`:'<small>Belum ada batch reward aktif.</small>'}</div>
+      <h2 style="margin-top:4px">Sisa Reward per Minggu (${actB.length})</h2>
+      <div class="c tw">${actB.length?`<table><tr><th>Tanggal</th><th>Reward</th><th>Terpakai</th><th>Sisa</th></tr>${actB.map(b=>`<tr><td>${dn(b.earned_date)}<br><small>${b.source=='opening_balance'?'Saldo awal':'Mingguan'}</small></td><td>${R(b.amount)}</td><td>${R(b.used_amount)}</td><td><b class="${+b.remaining_amount>0?'gn':''}">${R(b.remaining_amount)}</b></td></tr>`).join('')}</table>`:'<small>Belum ada reward tersisa.</small>'}</div>
     </div>
   </div>`;
 }
@@ -1927,9 +1927,9 @@ function msaWithdrawSheet(){
 }
 function msaFifoHtml(amt){
   const s=msaSummary(),pv=msaPreviewFifo(amt);
-  if(!(amt>0))return '<div class="msa-fifo"><small>Masukkan nominal untuk melihat rincian batch reward (FIFO).</small></div>';
+  if(!(amt>0))return '<div class="msa-fifo"><small>Masukkan nominal untuk melihat reward mana saja yang akan diambil.</small></div>';
   if(amt>s.avail)return `<div class="msa-fifo"><span class="rd"><b>Nominal melebihi saldo tersedia (${R(s.avail)}).</b></span></div>`;
-  return `<div class="msa-fifo"><b>Rincian batch reward yang akan diambil (FIFO):</b><div class="tw" style="margin-top:6px"><table><tr><th>Sumber Reward</th><th>Diambil</th><th>Sisa</th></tr>${pv.rows.map(r=>`<tr><td>${dn(r.date)}</td><td><b>${R(r.take)}</b></td><td>${R(r.after)}</td></tr>`).join('')}<tr><td><b>Total</b></td><td><b>${R(amt)}</b></td><td><b>${R(s.avail-amt)}</b></td></tr></table></div></div>`;
+  return `<div class="msa-fifo"><b>Diambil otomatis dari reward paling lama:</b><div class="tw" style="margin-top:6px"><table><tr><th>Sumber Reward</th><th>Diambil</th><th>Sisa</th></tr>${pv.rows.map(r=>`<tr><td>${dn(r.date)}</td><td><b>${R(r.take)}</b></td><td>${R(r.after)}</td></tr>`).join('')}<tr><td><b>Total</b></td><td><b>${R(amt)}</b></td><td><b>${R(s.avail-amt)}</b></td></tr></table></div></div>`;
 }
 function msa(){
   if(!sb)return `<div class="row"><h2 style="margin:12px 0">Misi Sehat Adek</h2><button class="l" onclick="go('more')">‹ Lainnya</button></div><div class="c empty">${CHIBI('think',72)}<b>Butuh koneksi Supabase</b>Masuk ke akun SakuScope untuk mengelola Misi Sehat Adek.</div>`;
@@ -1938,8 +1938,8 @@ function msa(){
   const subTabs=[['ov','Ringkasan'],['per','Kalender'],['sal','Riwayat Saldo']];
   const body=!MSA.ready?(MSA.loading?`<div class="c empty">${CHIBI('happy',68)}<b>Memuat Misi Sehat Adek…</b>Menyinkronkan periode &amp; saldo dari database.</div>`:`<div class="c empty">${CHIBI('sweat',68)}<b>Gagal memuat</b>${e(MSA.err||'Cek koneksi lalu coba lagi.')}<br><button class="b" style="margin-top:12px" onclick="msaLoad(0)">Coba lagi</button></div>`)
     :(MSA.tab=='ov'?msaTabOverview():MSA.tab=='per'?msaTabPeriods():msaTabLedger());
-  return `<div class="pg-hd"><div class="pg-hd-l"><button class="l m-only" style="padding:6px 4px 6px 0" onclick="go('more')">‹</button><h1 class="pg-t">Misi Sehat Adek</h1></div><div style="display:flex;align-items:center;gap:6px"><button class="l" onclick="msaLoad(0)">${MSA.loading?'Memuat…':'Segarkan'}</button><button class="b" style="min-height:40px;padding:8px 14px;font-size:13.5px" onclick="msaOpenWithdraw()">Tarik Tunai</button></div></div>
-  <div class="mh" style="margin-top:4px"><div class="mh-w"><div><small>Saldo uang diet tersedia</small><div class="big2 ${s.avail<0?'rd':''}">${R(s.avail)}</div><small>Komitmen mingguan Rp35.000 · alokasi FIFO otomatis</small></div>${CHIBI(s.avail>0?'rich':'happy',72)}</div>
+  return `<div class="pg-hd"><div class="pg-hd-l"><button class="l m-only" style="padding:6px 4px 6px 0" onclick="go('more')">‹</button><h1 class="pg-t">Misi Sehat Adek</h1></div><div style="display:flex;align-items:center;gap:6px"><button class="l" onclick="msaLoad(0)">${MSA.loading?'Memuat…':'Perbarui'}</button><button class="b" style="min-height:40px;padding:8px 14px;font-size:13.5px" onclick="msaOpenWithdraw()">Tarik Tunai</button></div></div>
+  <div class="mh" style="margin-top:4px"><div class="mh-w"><div><small>Saldo uang diet tersedia</small><div class="big2 ${s.avail<0?'rd':''}">${R(s.avail)}</div><small>Reward Rp35.000 tiap minggu berhasil · dipakai mulai yang terlama</small></div>${CHIBI(s.avail>0?'rich':'happy',72)}</div>
   <div class="msa-kpi"><div><small>Total reward</small><b>${R(s.totReward)}</b></div><div><small>Terpakai</small><b>${R(s.totExpense)}</b></div><div><small>Ditarik</small><b>${R(s.totWithdraw)}</b></div><div><small>Minggu berhasil</small><b class="gn">${s.passed} minggu</b></div></div></div>
   <div class="msa-nav" role="tablist">${subTabs.map(x=>`<button type="button" role="tab" aria-selected="${MSA.tab==x[0]}" class="${MSA.tab==x[0]?'on':''}" onclick="MSA.tab='${x[0]}';V()">${x[1]}</button>`).join('')}</div>
   ${body}${msaCheckinSheet()}${msaWithdrawSheet()}`;
