@@ -1486,7 +1486,6 @@ function dbFormSheet(){
       <label><small>Jatuh tempo (opsional)</small><input id="dbdue" type="date" value="${d.due||''}"></label>
       <label style="grid-column:span 2"><small>Catatan (opsional)</small><input id="dbnt" value="${e(d.note)}" placeholder="Mis. Talangin makan, patungan kado"></label>
     </div>
-    ${isNew&&S.w.length?`<label class="lw-tog"><span><b>Catat juga ke Transaksi &amp; dompet</b><br><small style="margin:0">${d.dir=='piutang'?'Otomatis kurangi saldo dompet (uang dipinjamkan)':'Otomatis tambah saldo dompet (uang diterima)'}</small></span><input id="dblt" type="checkbox" ${d.logTx?'checked':''} onchange="dbSyncDraft();V()"></label>${d.logTx?`<label style="display:block;margin-top:8px"><small>Pilih dompet</small><select id="dbw" style="width:100%">${wo(d.w)}</select></label>`:''}`:''}
     ${msg?`<div class="rd" style="margin-top:8px;font-size:13px">${e(msg)}</div>`:''}
     <div class="row" style="margin-top:14px;gap:10px"><button class="l" style="flex:1;min-height:44px;border:1.5px solid var(--bd);border-radius:14px;color:var(--tx)" onclick="DB.ed=null;DB.draft=null;msg='';V()">Batal</button><button class="b" style="flex:1.4" onclick="dbSave()">Simpan</button></div>
   </div>`;
@@ -1506,7 +1505,6 @@ function dbPaySheet(){
       <label><small>Tanggal bayar</small><input id="dbpd" type="date" value="${x.d||td()}"></label>
       <label><small>Catatan (opsional)</small><input id="dbpnt" value="${e(x.note)}" placeholder="Mis. Transfer BCA"></label>
     </div>
-    ${S.w.length?`<label class="lw-tog"><span><b>Catat juga ke Transaksi &amp; dompet</b><br><small style="margin:0">${it.dir=='piutang'?'Otomatis tambah saldo dompet (uang masuk)':'Otomatis kurangi saldo dompet (uang keluar)'}</small></span><input id="dbplt" type="checkbox" ${x.logTx?'checked':''} onchange="dbSyncPay();V()"></label>${x.logTx?`<label style="display:block;margin-top:8px"><small>Pilih dompet</small><select id="dbpw" style="width:100%">${wo(x.w)}</select></label>`:''}`:''}
     ${msg?`<div class="rd" style="margin-top:8px;font-size:13px">${e(msg)}</div>`:''}
     <div class="row" style="margin-top:14px;gap:10px"><button class="l" style="flex:1;min-height:44px;border:1.5px solid var(--bd);border-radius:14px;color:var(--tx)" onclick="DB.pay=null;DB.payDraft=null;msg='';V()">Batal</button><button class="b" style="flex:1.4" onclick="dbPaySave()">Simpan bayaran</button></div>
   </div>`;
