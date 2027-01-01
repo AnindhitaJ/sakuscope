@@ -158,7 +158,7 @@ function updTy(ty,cur){const fc=$('#fc'),fw2=$('#fw2'),fdb=$('#fdb');if(fw2)fw2.
 function tx(){let l=S.t.filter(t=>(F.all||has(t,M))&&(!F.ty||t.ty==F.ty)&&(!F.c||t.c==F.c)&&(!F.n||nn(t.n)==F.n)&&(!F.q||nn(t.n+' '+(t.note||'')).includes(nn(F.q)))).sort((a,b)=>b.d<a.d?-1:1);
 const o=(a,v)=>a.map(x=>`<option ${x==v?'selected':''}>${e(x)}</option>`).join(''),E=ed&&ed!='new'?S.t.find(t=>t.id==ed):(ed=='new'&&DUP)||{},
 wo=v=>S.w.map(w=>`<option value="${w.id}" ${w.id==v?'selected':''}>${e(w.n)}</option>`).join('');
-const form=ed?`<div class="bk" onclick="ed=null;DUP=null;msg='';V()"></div><div class="sh"><div class="row" style="margin-bottom:10px"><b class="sht" style="margin:0">${ed=='new'?'Tambah transaksi':'Ubah transaksi'}</b>${CHIBI('note',52,0)}</div><div class="f"><select id="fy" onchange="updTy(this.value)"><option value="ex" ${E.ty=='ex'?'selected':''}>Pengeluaran</option><option value="in" ${E.ty=='in'?'selected':''}>Pemasukan</option><option value="tf" ${E.ty=='tf'?'selected':''}>Transfer</option></select><input id="fd" type="date" value="${E.d||ld()}"><input id="fn" list="nl" autocomplete="off" placeholder="Nama (mis. GrabFood)" value="${e(E.n)}" oninput="af(this.value)"><datalist id="nl">${nms()}</datalist><input id="fa" type="text" inputmode="numeric" class="rp" min="0" placeholder="Nominal" value="${E.a||''}"><select id="fc" style="display:${E.ty=='tf'?'none':''}">${o(catsFor(E.ty||'ex',E.c),E.c||((E.ty||'ex')=='in'?(S.lci||'Gaji'):S.lc))}</select><select id="fw">${wo(E.w||S.lw)}</select><select id="fw2" style="display:${E.ty=='tf'?'':'none'}">${wo(E.w2)}</select><input id="fo" placeholder="Catatan" value="${e(E.note)}">${(()=>{const L=dbLinkOf(ed!='new'?E.u:null),h=dbOpts(E.ty||'ex',L?L.d.u:'',ed!='new'?E.u:null);return `<select id="fdb" aria-label="Kaitkan ke hutang atau piutang" style="display:${h?'':'none'}" onchange="dbAf()">${h}</select>`})()}</div><div class="row" style="margin-top:8px"><span class="rd">${msg}</span><span>${ed!='new'?`<button class="l" onclick="dup(${ed})">Duplikat</button><button class="l rd" onclick="ed=null;DUP=null;del(${ed})">Hapus</button>`:''}<button class="l" onclick="ed=null;DUP=null;msg='';V()">Batal</button> <button class="b" onclick="sv()">Simpan</button></span></div></div>`:'';
+const form=ed?`<div class="bk" onclick="ed=null;DUP=null;msg='';V()"></div><div class="sh"><div class="row" style="margin-bottom:10px"><b class="sht" style="margin:0">${ed=='new'?'Tambah transaksi':'Ubah transaksi'}</b>${CHIBI('note',52,0)}</div><div class="f"><select id="fy" onchange="updTy(this.value)"><option value="ex" ${E.ty=='ex'?'selected':''}>Pengeluaran</option><option value="in" ${E.ty=='in'?'selected':''}>Pemasukan</option><option value="tf" ${E.ty=='tf'?'selected':''}>Transfer</option></select><input id="fd" type="date" value="${E.d||ld()}"><input id="fn" list="nl" autocomplete="off" placeholder="Nama (mis. GrabFood)" value="${e(E.n)}" oninput="af(this.value)"><datalist id="nl">${nms()}</datalist><input id="fa" type="text" inputmode="numeric" class="rp" min="0" placeholder="Nominal" value="${E.a||''}"><select id="fc" style="display:${E.ty=='tf'?'none':''}">${o(catsFor(E.ty||'ex',E.c),E.c||((E.ty||'ex')=='in'?(S.lci||'Gaji'):S.lc))}</select><select id="fw">${wo(E.w||S.lw)}</select><select id="fw2" style="display:${E.ty=='tf'?'':'none'}">${wo(E.w2)}</select><input id="fo" placeholder="Catatan" value="${e(E.note)}">${(()=>{const L=dbLinkOf(ed!='new'?E.u:null),h=dbOpts(E.ty||'ex',L?dbKey(L.d.p):'',ed!='new'?E.u:null);return `<select id="fdb" aria-label="Kaitkan ke hutang atau piutang" style="display:${h?'':'none'}" onchange="dbAf()">${h}</select>`})()}</div><div class="row" style="margin-top:8px"><span class="rd">${msg}</span><span>${ed!='new'?`<button class="l" onclick="dup(${ed})">Duplikat</button><button class="l rd" onclick="ed=null;DUP=null;del(${ed})">Hapus</button>`:''}<button class="l" onclick="ed=null;DUP=null;msg='';V()">Batal</button> <button class="b" onclick="sv()">Simpan</button></span></div></div>`:'';
 const lx=sum(l.filter(t=>t.ty=='ex')),li=sum(l.filter(t=>t.ty=='in'));
 return mp()+`<div class="row" style="margin:10px 0"><h2 style="margin:0">Transaksi</h2><button class="b" onclick="ed='new';V()">+ Tambah</button></div><div class="mh" style="margin-top:6px"><div class="mh-w"><div><small>${F.all?'Semua bulan':ML(M)}${F.c?' · '+e(F.c):''}${F.n?' · '+e(F.n):''}</small><div class="big2">${R(lx)}</div><small>${l.length} transaksi${li?' · masuk '+R(li):''}</small></div>${SCENE('shop',96)}</div></div>${form}
 <div class="f"><input placeholder="Cari…" value="${e(F.q)}" oninput="F.q=this.value;V(1)" style="grid-column:span 2"><select onchange="F.ty=this.value;if(F.ty=='tf')F.c='';V()"><option value="">Semua tipe</option><option value="ex" ${F.ty=='ex'?'selected':''}>Pengeluaran</option><option value="in" ${F.ty=='in'?'selected':''}>Pemasukan</option><option value="tf" ${F.ty=='tf'?'selected':''}>Transfer</option></select><select onchange="F.c=this.value;V()"><option value="">Semua kategori</option>${(F.ty=='in'||F.ty=='ex'?catsFor(F.ty,F.c):S.c).slice().sort((a,b)=>nct(b)-nct(a)).map(c=>`<option value="${e(c)}" ${F.c==c?'selected':''}>${e(c)}</option>`).join('')}</select></div>
@@ -169,10 +169,10 @@ if(!(a>0)||!n){msg='Nama dan nominal wajib diisi';return V()}if(ty=='tf'&&w==w2)
 const old=ed!='new'?S.t.find(x=>x.id==ed):null,fdb=$('#fdb'),dbu=fdb&&fdb.style.display!='none'&&ty!='tf'?fdb.value:'';
 const t={id:ed=='new'?Date.now():ed,u:(old&&old.u)||ID(),d:$('#fd').value,n,a,ty,c:ty=='tf'?'Transfer':$('#fc').value,w,w2:ty=='tf'?w2:null,note:$('#fo').value};
 if(ed=='new'){if(!DUP&&S.t.some(x=>x.d==t.d&&x.n==t.n&&x.a==t.a&&x.w==t.w)&&!msg.startsWith('Mirip')){msg='Mirip transaksi yang sudah ada. Tekan Simpan lagi jika memang berbeda.';return V()}S.t.push(t)}else S.t=S.t.map(x=>x.id==t.id?t:x);
-dbUnlink(t.u);const lk=dbu?dbLink(t,dbu):0,dl=lk?S.db.find(x=>x.u==dbu):null;
-S.lw=w;if(ty=='ex')S.lc=t.c;else if(ty=='in')S.lci=t.c;ed=null;DUP=null;msg='';save();V();if(dl)toast(`${dl.dir=='hutang'?'Hutang ke ':'Piutang '}${dl.p} berkurang ${R(lk)}${dbRem(dl)?' · sisa '+R(dbRem(dl)):' · LUNAS!'}${lk<t.a?' (dihitung sebatas sisa)':''}`);if(ty=='ex'&&nn(t.c)=='jajan')lwAutoSpent(t.d)}
+dbUnlink(t.u);const dl=dbu?dbLink(t,dbu):null;
+S.lw=w;if(ty=='ex')S.lc=t.c;else if(ty=='in')S.lci=t.c;ed=null;DUP=null;msg='';save();V();if(dl)toast(`${dl.dir=='hutang'?'Hutang ke ':'Piutang '}${dl.p} berkurang ${R(dl.a)}${dl.rem?' · sisa '+R(dl.rem):' · LUNAS!'}${dl.a<t.a?' (dihitung sebatas sisa)':''}`);if(ty=='ex'&&nn(t.c)=='jajan')lwAutoSpent(t.d)}
 function dup(id){const t=S.t.find(x=>x.id==id);if(!t)return;DUP={...t,d:ld()};ed='new';msg='';V()}
-function del(id){const t=S.t.find(x=>x.id==id),L=t?dbUnlink(t.u):null;S.t=S.t.filter(x=>x.id!=id);save();V();if(t)toast(L?`Transaksi dihapus · pembayaran ${L.d.p} dibatalkan`:'Transaksi dihapus','Urungkan',()=>{S.t.push(t);if(L){L.d.hist.push(L.h);dbFix(L.d)}save();V()})}
+function del(id){const t=S.t.find(x=>x.id==id),L=t?dbUnlink(t.u):null;S.t=S.t.filter(x=>x.id!=id);save();V();if(t)toast(L?`Transaksi dihapus · pembayaran ${L.p} dibatalkan`:'Transaksi dihapus','Urungkan',()=>{S.t.push(t);if(L){L.rs.forEach(r=>r.d.hist.push(r.h));L.rs.forEach(r=>dbFix(r.d))}save();V()})}
 const dd=(a,b)=>Math.round((new Date(b+'T00:00:00Z')-new Date(a+'T00:00:00Z'))/864e5),bpU=p=>sum(S.t.filter(t=>t.ty=='ex'&&t.d>=p.s&&t.d<=p.e&&(p.c=='_all'||t.c==p.c))),bpSt=p=>{const d=td();return p.e<d?'selesai':p.s>d?'akan datang':'aktif'};
 const bpG=l=>{const m={};l.forEach(p=>{const k=p.n+'|'+p.s+'|'+p.e;(m[k]=m[k]||{n:p.n,s:p.s,e:p.e,it:[]}).it.push(p)});return Object.values(m).map(g=>(g.it.sort((a,b)=>(a.c=='_all'?-1:b.c=='_all'?1:0)),g))};
 function bpLn(p){const u=bpU(p),pr=p.a?u/p.a*100:0,cl=pr>=100?'o':pr>=80?'w':'';return `<div style="margin-top:10px"><div class="row"><small><b>${p.c=='_all'?'Total pengeluaran':e(p.c)}</b></small><small>${R(u)} / ${R(p.a)}</small></div><div class="bar" style="margin:4px 0"><i class="${cl}" style="width:${Math.min(100,pr)}%"></i></div><small>${p.a>=u?'sisa '+R(p.a-u):'<span class="rd">lebih '+R(u-p.a)+'</span>'}</small></div>`}
@@ -1326,14 +1326,18 @@ function lw(){
   <div class="lw-tabs">${subTabs.map(x=>`<button class="chip ${LW.tab==x[0]?'on':''}" onclick="LW.tab='${x[0]}';V()">${x[1]}</button>`).join('')}</div>
   ${body}${lwWlSheet()}${lwClaimSheet()}${lwCelSheet()}`;
 }
-const DB={dir:'all',st:'open',q:'',ed:null,draft:null,pay:null,payDraft:null};
+const DB={person:null,q:'',ed:null,draft:null,pay:null,payDraft:null};
 const dbRem=d=>Math.max(0,(+d.a||0)-(+d.pd||0));
 function dbFix(d){d.hist=Array.isArray(d.hist)?d.hist:[];d.pd=Math.min(+d.a||0,d.hist.reduce((s,h)=>s+(+h.a||0),0));if(d.pd>=d.a){d.st='paid';d.pdt=d.pdt||(d.hist[d.hist.length-1]||{}).d||td()}else{d.st='open';d.pdt=''}}
+const dbKey=p=>nn(p||'');
+function dbOpenItems(key,dir){return (S.db||[]).filter(d=>dbKey(d.p)==key&&(!dir||d.dir==dir)&&d.st!='paid'&&dbRem(d)>0).sort((a,b)=>a.dt<b.dt?-1:a.dt>b.dt?1:a.id-b.id)}
+function dbTotRem(key,dir){return dbOpenItems(key,dir).reduce((s,d)=>s+dbRem(d),0)}
 function dbLinkOf(u){if(!u)return null;for(const d of S.db||[]){const h=(d.hist||[]).find(x=>x.tx==u);if(h)return{d,h}}return null}
-function dbUnlink(u){const L=dbLinkOf(u);if(!L)return null;L.d.hist=L.d.hist.filter(x=>x.tx!=u);dbFix(L.d);return L}
-function dbLink(t,dbu){const d=(S.db||[]).find(x=>x.u==dbu);if(!d)return 0;const a=Math.min(+t.a||0,dbRem(d));if(a<=0)return 0;d.hist=Array.isArray(d.hist)?d.hist:[];d.hist.push({d:t.d||td(),a,note:t.n,tx:t.u});dbFix(d);return a}
-function dbOpts(ty,cur,txu){const dir=ty=='ex'?'hutang':ty=='in'?'piutang':null;if(!dir)return '';const L=(S.db||[]).filter(d=>d.dir==dir&&(d.u==cur||(txu&&(d.hist||[]).some(h=>h.tx==txu))||(d.st!='paid'&&dbRem(d)>0)));if(!L.length)return '';return `<option value="">${ty=='ex'?'Bukan bayar hutang':'Bukan bayaran piutang'}</option>`+L.map(d=>{const back=txu?(d.hist||[]).filter(h=>h.tx==txu).reduce((s,h)=>s+(+h.a||0),0):0;return `<option value="${d.u}" ${d.u==cur?'selected':''}>${ty=='ex'?'Bayar hutang ke ':'Bayaran dari '}${e(d.p)}${d.note?' ('+e(d.note)+')':''} · sisa ${R(dbRem(d)+back)}</option>`}).join('')}
-function dbAf(){const v=$('#fdb').value,d=(S.db||[]).find(x=>x.u==v);if(!d)return;const n=$('#fn'),a=$('#fa');if(!n.value.trim())n.value=(d.dir=='hutang'?'Bayar hutang ke ':'Bayaran dari ')+d.p;if(!(nv(a)>0))a.value=rpf(String(dbRem(d)))}
+function dbUnlink(u){if(!u)return null;const rs=[];let p='';(S.db||[]).forEach(d=>{const hs=(d.hist||[]).filter(x=>x.tx==u);if(hs.length){hs.forEach(h=>rs.push({d,h}));p=d.p;d.hist=d.hist.filter(x=>x.tx!=u);dbFix(d)}});return rs.length?{p,rs}:null}
+function dbAlloc(key,dir,amt,date,note,txu){let left=amt,used=0;dbOpenItems(key,dir).forEach(d=>{if(left<=0)return;const a=Math.min(left,dbRem(d));d.hist=Array.isArray(d.hist)?d.hist:[];const h={d:date||td(),a,note:note||''};if(txu)h.tx=txu;d.hist.push(h);dbFix(d);if(d.st=='paid')d.pdt=h.d;left-=a;used+=a});return used}
+function dbLink(t,key){const dir=t.ty=='ex'?'hutang':'piutang',it=(S.db||[]).find(x=>dbKey(x.p)==key&&x.dir==dir);if(!it)return null;const used=dbAlloc(key,dir,+t.a||0,t.d,t.n,t.u);return used?{a:used,p:it.p,dir,rem:dbTotRem(key,dir)}:null}
+function dbOpts(ty,cur,txu){const dir=ty=='ex'?'hutang':ty=='in'?'piutang':null;if(!dir)return '';const m={};(S.db||[]).forEach(d=>{if(d.dir!=dir)return;const k=dbKey(d.p),g=m[k]||(m[k]={n:d.p,rem:0,on:0});const back=txu?(d.hist||[]).filter(h=>h.tx==txu).reduce((s,h)=>s+(+h.a||0),0):0;g.rem+=(d.st!='paid'?dbRem(d):0)+back;if(back)g.on=1});const L=Object.entries(m).filter(([k,g])=>g.rem>0||k==cur);if(!L.length)return '';return `<option value="">${ty=='ex'?'Bukan bayar hutang':'Bukan bayaran piutang'}</option>`+L.map(([k,g])=>`<option value="${e(k)}" ${k==cur?'selected':''}>${ty=='ex'?'Bayar hutang ke ':'Bayaran dari '}${e(g.n)} · sisa ${R(g.rem)}</option>`).join('')}
+function dbAf(){const v=$('#fdb').value;if(!v)return;const dir=$('#fy').value=='ex'?'hutang':'piutang',it=(S.db||[]).find(x=>dbKey(x.p)==v&&x.dir==dir);if(!it)return;const n=$('#fn'),a=$('#fa');if(!n.value.trim())n.value=(dir=='hutang'?'Bayar hutang ke ':'Bayaran dari ')+it.p;if(!(nv(a)>0))a.value=rpf(String(dbTotRem(v,dir)))}
 function dbStat(){
   let piu=0,hut=0,piuN=0,hutN=0,late=0,openCnt=0;const today=td();
   (S.db||[]).forEach(d=>{
@@ -1346,31 +1350,36 @@ function dbStat(){
   return{piu,hut,piuN,hutN,net:piu-hut,late,openCnt};
 }
 function dbDashCard(){
-  const s=dbStat();if(!s.openCnt)return '';
-  const lateB=s.late?`<span class="lw-badge sp">${s.late} terlambat</span>`:`<span class="lw-badge">${s.openCnt} aktif</span>`;
-  return `<h2>Hutang &amp; Piutang</h2><div class="c" onclick="go('db')" style="cursor:pointer"><div class="row" style="margin-bottom:8px"><div style="display:flex;align-items:center;gap:10px">${ICO(DBIC,'ic-rd',1)}<div><b>${s.net>=0?'Net piutang '+R(s.net):'Net hutang '+R(-s.net)}</b><br><small>Ketuk untuk kelola catatan hutang</small></div></div>${lateB}</div><div class="gs" style="margin-top:0"><div><small>Orang hutang ke aku</small><b class="gn">${R(s.piu)}</b><small>${s.piuN} catatan aktif</small></div><div><small>Aku hutang ke orang</small><b class="rd">${R(s.hut)}</b><small>${s.hutN} catatan aktif</small></div></div></div>`;
+  const s=dbStat(),P=dbPersons().filter(g=>g.open>0);if(!P.length)return '';
+  const piuP=P.filter(g=>g.piu>0).length,hutP=P.filter(g=>g.hut>0).length;
+  const lateB=s.late?`<span class="lw-badge sp">${s.late} terlambat</span>`:`<span class="lw-badge">${P.length} orang</span>`;
+  return `<h2>Hutang &amp; Piutang</h2><div class="c" onclick="go('db')" style="cursor:pointer"><div class="row" style="margin-bottom:8px"><div style="display:flex;align-items:center;gap:10px">${ICO(DBIC,'ic-rd',1)}<div><b>${s.net>=0?'Net piutang '+R(s.net):'Net hutang '+R(-s.net)}</b><br><small>Ketuk untuk lihat daftar per orang</small></div></div>${lateB}</div><div class="gs" style="margin-top:0"><div><small>Orang hutang ke aku</small><b class="gn">${R(s.piu)}</b><small>${piuP} orang</small></div><div><small>Aku hutang ke orang</small><b class="rd">${R(s.hut)}</b><small>${hutP} orang</small></div></div></div>`;
 }
 function dbTxt(){
-  const s=dbStat(),open=(S.db||[]).filter(d=>d.st!='paid'&&dbRem(d)>0);
-  if(!open.length)return 'Belum ada catatan hutang atau piutang yang aktif. Kamu bisa mencatatnya di <b>Lainnya › Hutang &amp; Piutang</b>.';
-  const piuL=open.filter(d=>d.dir=='piutang').sort((a,b)=>dbRem(b)-dbRem(a));
-  const hutL=open.filter(d=>d.dir=='hutang').sort((a,b)=>dbRem(b)-dbRem(a));
-  let out=`<b>Ringkasan Hutang &amp; Piutang aktif</b><br>• Orang hutang ke aku (piutang): <b class="gn">${R(s.piu)}</b> (${s.piuN} catatan)<br>• Aku hutang ke orang: <b class="rd">${R(s.hut)}</b> (${s.hutN} catatan)`;
-  if(piuL.length)out+=`<br><br><b>Piutang aktif:</b><br>${piuL.slice(0,5).map(d=>`• ${e(d.p)}: sisa ${R(dbRem(d))}${d.note?' ('+e(d.note)+')':''}`).join('<br>')}`;
-  if(hutL.length)out+=`<br><br><b>Hutang aktif:</b><br>${hutL.slice(0,5).map(d=>`• ${e(d.p)}: sisa ${R(dbRem(d))}${d.note?' ('+e(d.note)+')':''}`).join('<br>')}`;
+  const P=dbPersons().filter(g=>g.open>0);
+  if(!P.length)return 'Belum ada catatan hutang atau piutang yang aktif. Kamu bisa mencatatnya di <b>Lainnya › Hutang &amp; Piutang</b>.';
+  const s=dbStat(),piu=P.filter(g=>g.net>0),hut=P.filter(g=>g.net<0);
+  let out=`<b>Ringkasan per orang</b><br>• Total orang hutang ke aku: <b class="gn">${R(s.piu)}</b><br>• Total aku hutang ke orang: <b class="rd">${R(s.hut)}</b>`;
+  if(piu.length)out+=`<br><br><b>Yang hutang ke kamu:</b><br>${piu.slice(0,6).map(g=>`• ${e(g.n)}: ${R(g.net)}`).join('<br>')}`;
+  if(hut.length)out+=`<br><br><b>Kamu hutang ke:</b><br>${hut.slice(0,6).map(g=>`• ${e(g.n)}: ${R(-g.net)}`).join('<br>')}`;
   return out+`<br><button class="l" style="padding:6px 0 0" onclick="go('db')">Buka Hutang &amp; Piutang →</button>`;
+}
+function dbPersons(){
+  const m={},today=td();
+  (S.db||[]).forEach(d=>{const k=dbKey(d.p);if(!k)return;const g=m[k]||(m[k]={k,n:d.p,piu:0,hut:0,open:0,total:0,late:0});g.total++;if(d.st!='paid'&&dbRem(d)>0){g.open++;if(d.dir=='piutang')g.piu+=dbRem(d);else g.hut+=dbRem(d);if(d.due&&d.due<today)g.late++}});
+  return Object.values(m).map(g=>({...g,net:g.piu-g.hut})).sort((a,b)=>(b.open>0)-(a.open>0)||Math.abs(b.net)-Math.abs(a.net)||a.n.localeCompare(b.n));
 }
 function dbPeople(){
   const m={};
   (S.db||[]).forEach(d=>{const k=nn(d.p);if(!k)return;if(!m[k])m[k]={n:d.p,net:0,cnt:0};if(d.st!='paid'&&dbRem(d)>0){m[k].net+=d.dir=='piutang'?dbRem(d):-dbRem(d);m[k].cnt++}});
   return Object.values(m).sort((a,b)=>Math.abs(b.net)-Math.abs(a.net)||a.n.localeCompare(b.n));
 }
-function dbOpen(id,defDir){
+function dbOpen(id,defDir,person){
   const it=id?(S.db||[]).find(x=>x.id==id):null;
   const w1=S.w.some(w=>w.id==S.lw)?S.lw:(S.w[0]&&S.w[0].id)||1;
   DB.ed=id||'new';
   DB.draft=it?{dir:it.dir,p:it.p,a:it.a,dt:it.dt||td(),due:it.due||'',note:it.note||'',logTx:false,w:w1}
-    :{dir:defDir||(DB.dir=='hutang'?'hutang':'piutang'),p:'',a:0,dt:td(),due:'',note:'',logTx:false,w:w1};
+    :{dir:defDir||'piutang',p:person||'',a:0,dt:td(),due:'',note:'',logTx:false,w:w1};
   msg='';V();
   setTimeout(()=>{const el=$('#dbp');el&&el.focus()},50);
 }
@@ -1410,43 +1419,28 @@ function dbSave(){
   }
   DB.ed=null;DB.draft=null;msg='';save();V();
 }
-function dbPayOpen(id){
-  const it=(S.db||[]).find(x=>x.id==id);if(!it)return;
-  const rem=dbRem(it),w1=S.w.some(w=>w.id==S.lw)?S.lw:(S.w[0]&&S.w[0].id)||1;
-  DB.pay=id;
-  DB.payDraft={a:rem,d:td(),note:'',logTx:false,w:w1};
-  msg='';V();
+function dbPayOpen(k,dir){
+  const rem=dbTotRem(k,dir);if(rem<=0)return;
+  DB.pay={k,dir};DB.payDraft={a:rem,d:td(),note:''};msg='';V();
   setTimeout(()=>{const el=$('#dbpa');el&&el.focus()},50);
 }
 function dbSyncPay(){
   if(!DB.payDraft)return;
-  const a=$('#dbpa'),d=$('#dbpd'),nt=$('#dbpnt'),lt=$('#dbplt'),w=$('#dbpw');
+  const a=$('#dbpa'),d=$('#dbpd'),nt=$('#dbpnt');
   if(a)DB.payDraft.a=nv(a);
   if(d)DB.payDraft.d=d.value||td();
   if(nt)DB.payDraft.note=nt.value;
-  if(lt)DB.payDraft.logTx=lt.checked;
-  if(w)DB.payDraft.w=+w.value;
 }
 function dbPaySave(){
-  const it=(S.db||[]).find(x=>x.id==DB.pay);if(!it||!DB.payDraft)return;
+  if(!DB.pay||!DB.payDraft)return;
   dbSyncPay();
-  const x=DB.payDraft,rem=dbRem(it),a=x.a;
-  if(!(a>0)){msg='Nominal bayar wajib diisi';return V()}
-  const payAmt=Math.min(a,rem);
-  it.pd=(+it.pd||0)+payAmt;
-  it.hist=Array.isArray(it.hist)?it.hist:[];
-  const txu=x.logTx&&S.w.length?ID():null;
-  it.hist.push(txu?{d:x.d||td(),a:payAmt,note:x.note.trim(),tx:txu}:{d:x.d||td(),a:payAmt,note:x.note.trim()});
-  const lunas=it.pd>=it.a;
-  if(lunas){it.pd=it.a;it.st='paid';it.pdt=x.d||td()}
-  if(x.logTx&&S.w.length){
-    const ty=it.dir=='piutang'?'in':'ex';
-    const cat=it.dir=='piutang'?(S.c.find(c=>/piutang|pemasukan|other/i.test(c))||S.lci||S.c[0]||'Others'):(S.c.find(c=>/hutang|tagihan|other/i.test(c))||S.lc||S.c[0]||'Others');
-    S.t.push({id:Date.now()+1,u:txu,d:x.d||td(),n:(it.dir=='piutang'?'Bayar piutang: ':'Bayar hutang: ')+it.p,a:payAmt,ty,c:cat,w:x.w,w2:null,note:x.note.trim()||it.note||'Pelunasan Hutang & Piutang'});
-    S.lw=x.w;
-  }
+  const {k,dir}=DB.pay,x=DB.payDraft,rem=dbTotRem(k,dir);
+  if(!(x.a>0)){msg='Nominal wajib diisi';return V()}
+  const snap=JSON.stringify(S.db),it=(S.db||[]).find(d=>dbKey(d.p)==k),nm=it?it.p:'';
+  const used=dbAlloc(k,dir,Math.min(x.a,rem),x.d,x.note.trim());
   DB.pay=null;DB.payDraft=null;msg='';save();V();
-  toast(lunas?`${it.p} sudah lunas!`:`Cicilan ${R(payAmt)} dicatat`);
+  const left=dbTotRem(k,dir);
+  toast(left>0?`${dir=='piutang'?'Terima':'Bayar'} ${R(used)} · sisa ${R(left)}`:`${nm} ${dir=='piutang'?'sudah lunas ke kamu':'— hutangmu lunas'}!`,'Urungkan',()=>{S.db=JSON.parse(snap);save();V()});
 }
 function dbQuickPay(id){
   const it=(S.db||[]).find(x=>x.id==id);if(!it)return;
@@ -1491,73 +1485,65 @@ function dbFormSheet(){
   </div>`;
 }
 function dbPaySheet(){
-  const it=(S.db||[]).find(x=>x.id==DB.pay);if(!it||!DB.payDraft)return '';
-  const x=DB.payDraft,rem=dbRem(it),half=Math.round(rem/2),wo=v=>S.w.map(w=>`<option value="${w.id}" ${w.id==v?'selected':''}>${e(w.n)}</option>`).join('');
+  if(!DB.pay||!DB.payDraft)return '';
+  const {k,dir}=DB.pay,x=DB.payDraft,rem=dbTotRem(k,dir),half=Math.round(rem/2),it=(S.db||[]).find(d=>dbKey(d.p)==k),nm=it?it.p:'',n=dbOpenItems(k,dir).length;
   return `<div class="bk" onclick="DB.pay=null;DB.payDraft=null;msg='';V()"></div><div class="sh">
     <div style="width:40px;height:4px;border-radius:99px;background:var(--bd);margin:-4px auto 12px"></div>
-    <div class="row" style="margin-bottom:12px"><div><b class="sht" style="margin:0">${it.dir=='piutang'?'Terima bayaran':'Catat pembayaran'}</b><small>${e(it.p)} · sisa ${R(rem)}</small></div>${CHIBI('rich',46,0)}</div>
+    <div class="row" style="margin-bottom:12px"><div><b class="sht" style="margin:0">${dir=='piutang'?'Terima bayaran dari '+e(nm):'Bayar hutang ke '+e(nm)}</b><small>Total sisa ${R(rem)}${n>1?` · dari ${n} catatan, dibayar mulai yang terlama`:''}</small></div>${CHIBI('rich',46,0)}</div>
     <div class="lw-pre" style="margin:0 0 10px">
       <button type="button" class="${x.a==rem?'on':''}" onclick="dbSyncPay();DB.payDraft.a=${rem};V()">Lunasi semua (${R(rem)})</button>
       ${half>=1000?`<button type="button" class="${x.a==half?'on':''}" onclick="dbSyncPay();DB.payDraft.a=${half};V()">50% (${R(half)})</button>`:''}
     </div>
     <div class="f" style="gap:10px">
-      <label style="grid-column:span 2"><small>Nominal dibayar</small><input id="dbpa" type="text" inputmode="numeric" class="rp" value="${x.a||''}" placeholder="Rp 0"></label>
-      <label><small>Tanggal bayar</small><input id="dbpd" type="date" value="${x.d||td()}"></label>
+      <label style="grid-column:span 2"><small>Nominal</small><input id="dbpa" type="text" inputmode="numeric" class="rp" value="${x.a||''}" placeholder="Rp 0"></label>
+      <label><small>Tanggal</small><input id="dbpd" type="date" value="${x.d||td()}"></label>
       <label><small>Catatan (opsional)</small><input id="dbpnt" value="${e(x.note)}" placeholder="Mis. Transfer BCA"></label>
     </div>
     ${msg?`<div class="rd" style="margin-top:8px;font-size:13px">${e(msg)}</div>`:''}
-    <div class="row" style="margin-top:14px;gap:10px"><button class="l" style="flex:1;min-height:44px;border:1.5px solid var(--bd);border-radius:14px;color:var(--tx)" onclick="DB.pay=null;DB.payDraft=null;msg='';V()">Batal</button><button class="b" style="flex:1.4" onclick="dbPaySave()">Simpan bayaran</button></div>
+    <div class="row" style="margin-top:14px;gap:10px"><button class="l" style="flex:1;min-height:44px;border:1.5px solid var(--bd);border-radius:14px;color:var(--tx)" onclick="DB.pay=null;DB.payDraft=null;msg='';V()">Batal</button><button class="b" style="flex:1.4" onclick="dbPaySave()">Simpan</button></div>
   </div>`;
 }
-function db(){
-  const s=dbStat(),today=td(),q_=nn(DB.q||'');
-  const ppl=dbPeople().filter(x=>x.cnt>0);
-  const list=(S.db||[]).filter(d=>{
-    const paid=d.st=='paid'||dbRem(d)<=0;
-    if(DB.dir!='all'&&d.dir!=DB.dir)return false;
-    if(DB.st=='open'&&paid)return false;
-    if(DB.st=='paid'&&!paid)return false;
-    if(q_&&!nn(d.p+' '+(d.note||'')).includes(q_))return false;
-    return true;
-  }).sort((a,b)=>{
-    const ap=a.st=='paid'||dbRem(a)<=0,bp=b.st=='paid'||dbRem(b)<=0;
-    if(ap!=bp)return ap?1:-1;
-    if(!ap&&(a.due||b.due)){if(a.due&&!b.due)return -1;if(!a.due&&b.due)return 1;if(a.due!=b.due)return a.due<b.due?-1:1}
-    return a.dt<b.dt?1:-1;
-  });
-  const dirF=[['all','Semua'],['piutang',`Orang hutang ke aku (${s.piuN})`],['hutang',`Aku hutang (${s.hutN})`]];
-  const stF=[['open','Belum lunas'],['paid','Lunas'],['all','Semua status']];
-  return `<div class="row" style="margin-bottom:4px"><button class="l m-only" style="padding-left:0" onclick="go('more')">‹ Lainnya</button><h1 class="d-pgt">Hutang &amp; Piutang</h1><button class="b" onclick="dbOpen()">+ Catat</button></div>
-  <div class="mh" style="margin-top:6px"><div class="mh-w"><div><small>Posisi bersih aktif</small><div class="big2">${s.net>=0?'+'+R(s.net):R(s.net)}</div><small>${s.openCnt?`${s.openCnt} catatan belum lunas${s.late?' · '+s.late+' lewat jatuh tempo':''}`:'Semua beres! Belum ada hutang/piutang aktif'}</small></div>${CHIBI(s.net>=0?'rich':'think',72)}</div>
-  <div class="db-sum"><div><small>Orang hutang ke aku</small><b class="gn">${R(s.piu)}</b><small>${s.piuN} catatan piutang</small></div><div><small>Aku hutang ke orang</small><b class="rd">${R(s.hut)}</b><small>${s.hutN} catatan hutang</small></div></div></div>
-  ${ppl.length>1?`<div class="db-ppl">${ppl.map(x=>`<button class="chip ${nn(DB.q)==nn(x.n)?'on':''}" onclick="DB.q=nn(DB.q)==nn(${e(JSON.stringify(x.n))})?'':${e(JSON.stringify(x.n))};V()">${e(x.n)} <small>${x.net>=0?'+'+R(x.net):R(x.net)}</small></button>`).join('')}</div>`:''}
-  <div class="f" style="margin:6px 0 8px"><input placeholder="Cari nama atau catatan…" value="${e(DB.q)}" oninput="DB.q=this.value;V(1)" style="grid-column:span 2"></div>
-  <div class="lw-tabs">${dirF.map(x=>`<button class="chip ${DB.dir==x[0]?'on':''}" onclick="DB.dir='${x[0]}';V()">${x[1]}</button>`).join('')}</div>
-  <div class="lw-tabs" style="padding-top:0">${stF.map(x=>`<button class="chip ${DB.st==x[0]?'on':''}" onclick="DB.st='${x[0]}';V()">${x[1]}</button>`).join('')}</div>
-  ${list.length?`<div class="c">${list.map(d=>{
-    const rem=dbRem(d),paid=d.st=='paid'||rem<=0,late=!paid&&d.due&&d.due<today,pct=d.a?Math.min(100,Math.round((d.pd||0)/d.a*100)):0;
-    const hist=Array.isArray(d.hist)?d.hist:[];
-    return `<div class="db-it ${paid?'paid':''}">
-      <div class="row" style="align-items:flex-start">
-        <div style="min-width:0;flex:1"><b>${e(d.p)}</b>${d.note?`<div style="font-size:13.5px;margin-top:1px">${e(d.note)}</div>`:''}<small>${dn(d.dt)}${d.due?` · jatuh tempo ${dn(d.due)}`:''}${paid&&d.pdt?` · lunas ${dn(d.pdt)}`:''}</small></div>
-        <div style="text-align:right;white-space:nowrap"><div class="am ${d.dir=='piutang'?'gn':'rd'}">${paid?R(d.a):R(rem)}</div>${!paid&&d.pd>0?`<small>dari ${R(d.a)}</small>`:''}</div>
-      </div>
-      <div class="db-meta">
-        <span class="lw-badge ${d.dir=='piutang'?'ns':'sp'}">${d.dir=='piutang'?'Orang hutang ke aku':'Aku hutang'}</span>
-        ${paid?'<span class="lw-badge ac">Lunas</span>':''}
-        ${late?'<span class="lw-badge sp">Terlambat</span>':''}
-      </div>
-      ${!paid&&d.pd>0?`<div style="margin-top:8px"><div class="bar"><i style="width:${pct}%"></i></div><small>Sudah dibayar ${R(d.pd)} (${pct}%) · sisa ${R(rem)}</small></div>`:''}
-      ${hist.length?`<details style="margin-top:6px"><summary>Riwayat bayar (${hist.length})</summary>${hist.map(h=>`<small>• ${dn(h.d)}: <b>${R(h.a)}</b>${h.note?' · '+e(h.note):''}${h.tx?' · <span style="color:var(--ac)">via transaksi</span>':''}</small>`).join('')}</details>`:''}
-      <div class="db-act">
-        ${!paid?`<button class="b" onclick="dbPayOpen(${d.id})">Bayar / Cicil</button><button class="l" onclick="dbQuickPay(${d.id})">Lunas</button>`:`<button class="l" onclick="dbReopen(${d.id})">Buka lagi</button>`}
-        <button class="l" onclick="dbOpen(${d.id})">Ubah</button>
-        <button class="l rd" onclick="dbDel(${d.id})">Hapus</button>
-      </div>
-    </div>`;
-  }).join('')}</div>`:`<div class="c empty">${CHIBI('note',68)}<b>${DB.st=='paid'?'Belum ada yang lunas':'Belum ada catatan'}</b>${DB.q||DB.dir!='all'?'Tidak ada catatan yang cocok dengan filter ini.':'Catat orang yang hutang ke kamu atau sebaliknya biar nggak lupa.'}<div style="margin-top:12px"><button class="b" onclick="dbOpen()">+ Catat sekarang</button></div></div>`}
+function dbItem(d){
+  const today=td(),rem=dbRem(d),paid=d.st=='paid'||rem<=0,late=!paid&&d.due&&d.due<today,pct=d.a?Math.min(100,Math.round((d.pd||0)/d.a*100)):0,hist=Array.isArray(d.hist)?d.hist:[];
+  return `<div class="db-it ${paid?'paid':''}">
+    <div class="row" style="align-items:flex-start">
+      <div style="min-width:0;flex:1"><span class="lw-badge ${d.dir=='piutang'?'ns':'sp'}">${d.dir=='piutang'?'Hutang ke aku':'Aku hutang'}</span>${late?' <span class="lw-badge sp">Terlambat</span>':''}${paid?' <span class="lw-badge ac">Lunas</span>':''}${d.note?`<div style="font-size:14px;margin-top:6px">${e(d.note)}</div>`:''}<small style="display:block;margin-top:2px">${dn(d.dt)}${d.due?` · jatuh tempo ${dn(d.due)}`:''}${paid&&d.pdt?` · lunas ${dn(d.pdt)}`:''}</small></div>
+      <div style="text-align:right;white-space:nowrap"><div class="am ${d.dir=='piutang'?'gn':'rd'}">${paid?R(d.a):R(rem)}</div>${!paid&&d.pd>0?`<small>dari ${R(d.a)}</small>`:''}</div>
+    </div>
+    ${!paid&&d.pd>0?`<div style="margin-top:8px"><div class="bar"><i style="width:${pct}%"></i></div><small>Sudah dibayar ${R(d.pd)} (${pct}%)</small></div>`:''}
+    ${hist.length?`<details style="margin-top:6px"><summary>Riwayat bayar (${hist.length})</summary>${hist.map(h=>`<small>• ${dn(h.d)}: <b>${R(h.a)}</b>${h.note?' · '+e(h.note):''}${h.tx?' · <span style="color:var(--ac)">via transaksi</span>':''}</small>`).join('')}</details>`:''}
+    <div class="db-act">${!paid?`<button class="l" onclick="dbQuickPay(${d.id})">Tandai lunas</button>`:`<button class="l" onclick="dbReopen(${d.id})">Buka lagi</button>`}<button class="l" onclick="dbOpen(${d.id})">Ubah</button><button class="l rd" onclick="dbDel(${d.id})">Hapus</button></div>
+  </div>`;
+}
+function dbPersonView(g){
+  const items=(S.db||[]).filter(d=>dbKey(d.p)==g.k),isDone=d=>d.st=='paid'||dbRem(d)<=0;
+  const open=items.filter(d=>!isDone(d)).sort((a,b)=>(a.due||'9999')<(b.due||'9999')?-1:(a.due||'9999')>(b.due||'9999')?1:a.dt<b.dt?1:-1),done=items.filter(isDone).sort((a,b)=>(b.pdt||b.dt)<(a.pdt||a.dt)?-1:1);
+  const both=g.piu>0&&g.hut>0,nm=JSON.stringify(g.n);
+  const title=g.open==0?'Semua sudah lunas':g.net>0?(both?'Net: dia hutang ke kamu':'Dia hutang ke kamu'):g.net<0?(both?'Net: kamu hutang ke dia':'Kamu hutang ke dia'):'Impas';
+  return `<div class="row" style="margin-bottom:4px"><button class="l" style="padding-left:0" onclick="DB.person=null;V()">‹ Semua orang</button><button class="b" onclick="dbOpen(null,'${g.net<0?'hutang':'piutang'}',${e(nm)})">+ Catat lagi</button></div>
+  <div class="mh" style="margin-top:6px"><div class="mh-w"><div><small>${e(title)}</small><div class="big2" style="font-size:26px">${e(g.n)}</div><div class="big2 ${g.net>0?'gn':g.net<0?'rd':''}" style="margin:0">${g.open?(g.net>0?'+':g.net<0?'-':'')+R(Math.abs(g.net)):R(0)}</div></div>${CHIBI(g.net>=0?'rich':'think',68)}</div>
+  ${both?`<div class="db-sum"><div><small>Dia hutang ke aku</small><b class="gn">${R(g.piu)}</b></div><div><small>Aku hutang ke dia</small><b class="rd">${R(g.hut)}</b></div></div>`:''}
+  <div class="db-act" style="margin-top:12px">${g.piu>0?`<button class="b" onclick="dbPayOpen(${e(JSON.stringify(g.k))},'piutang')">Terima bayaran (${R(g.piu)})</button>`:''}${g.hut>0?`<button class="b" onclick="dbPayOpen(${e(JSON.stringify(g.k))},'hutang')">Bayar hutang (${R(g.hut)})</button>`:''}</div></div>
+  ${open.length?`${SH('Catatan aktif')}<div class="c">${open.map(dbItem).join('')}</div>`:''}
+  ${done.length?`<details ${open.length?'':'open'}><summary>Sudah lunas (${done.length})</summary><div class="c" style="margin-top:8px">${done.map(dbItem).join('')}</div></details>`:''}
   ${dbFormSheet()}${dbPaySheet()}`;
 }
+function db(){
+  const s=dbStat(),q_=nn(DB.q||''),P=dbPersons();
+  if(DB.person){const g=P.find(x=>x.k==DB.person);if(g)return dbPersonView(g);DB.person=null}
+  const match=g=>!q_||nn(g.n).includes(q_)||(S.db||[]).some(d=>dbKey(d.p)==g.k&&nn(d.note||'').includes(q_));
+  const act=P.filter(g=>g.open>0&&match(g)),done=P.filter(g=>g.open==0&&match(g));
+  const row=g=>{const both=g.piu>0&&g.hut>0,sub=g.open==0?'Lunas semua':both?`Saling hutang · dia ${R(g.piu)} / kamu ${R(g.hut)}`:g.net>0?'Hutang ke kamu':'Kamu hutang ke dia';
+    return `<button class="li" onclick="DB.person=${e(JSON.stringify(g.k))};scrollTo(0,0);V()"><span class="ic ${g.open==0?'ic-bl':g.net>=0?'ic-gn':'ic-rd'}" aria-hidden="true" style="font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:18px">${e((g.n.trim()[0]||'?').toUpperCase())}</span><span class="lt"><b>${e(g.n)}</b><small>${sub}${g.open>1?` · ${g.open} catatan`:''}</small>${g.late?` <span class="lw-badge sp" style="margin-top:4px">${g.late} terlambat</span>`:''}</span>${g.open?`<span class="am ${g.net>=0?'gn':'rd'}">${g.net>0?'+':g.net<0?'-':''}${R(Math.abs(g.net))}</span>`:''}<span class="cv" aria-hidden="true">›</span></button>`};
+  return `<div class="row" style="margin-bottom:4px"><button class="l m-only" style="padding-left:0" onclick="go('more')">‹ Lainnya</button><h1 class="d-pgt">Hutang &amp; Piutang</h1><button class="b" onclick="dbOpen()">+ Catat</button></div>
+  <div class="mh" style="margin-top:6px"><div class="mh-w"><div><small>Posisi bersih aktif</small><div class="big2">${s.net>=0?'+'+R(s.net):R(s.net)}</div><small>${act.length||s.openCnt?`${P.filter(g=>g.open>0).length} orang belum lunas${s.late?' · '+s.late+' lewat jatuh tempo':''}`:'Semua beres! Belum ada hutang/piutang aktif'}</small></div>${CHIBI(s.net>=0?'rich':'think',72)}</div>
+  <div class="db-sum"><div><small>Orang hutang ke aku</small><b class="gn">${R(s.piu)}</b><small>${P.filter(g=>g.piu>0).length} orang</small></div><div><small>Aku hutang ke orang</small><b class="rd">${R(s.hut)}</b><small>${P.filter(g=>g.hut>0).length} orang</small></div></div></div>
+  ${P.length>3?`<div class="f" style="margin:6px 0 8px"><input placeholder="Cari nama atau catatan…" value="${e(DB.q)}" oninput="DB.q=this.value;V(1)" style="grid-column:span 2"></div>`:''}
+  ${act.length?`<div class="lst">${act.map(row).join('')}</div>`:(P.length?`<div class="c empty"><b>${q_?'Tidak ada yang cocok':'Semua sudah lunas'}</b>${q_?'Coba kata kunci lain.':'Tidak ada hutang atau piutang aktif.'}</div>`:`<div class="c empty">${CHIBI('note',68)}<b>Belum ada catatan</b>Catat orang yang hutang ke kamu atau sebaliknya biar nggak lupa.<div style="margin-top:12px"><button class="b" onclick="dbOpen()">+ Catat sekarang</button></div></div>`)}
+  ${done.length?`<details style="margin-top:14px"><summary>Sudah lunas (${done.length} orang)</summary><div class="lst" style="margin-top:8px">${done.map(row).join('')}</div></details>`:''}
+  ${dbFormSheet()}${dbPaySheet()}`;
+}
+
 boot();
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script></body></html>
