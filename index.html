@@ -1573,7 +1573,7 @@ function doaShow(){
 async function doaTrigger(){
   if(!sb||!UID)return;
   try{
-    const{data,error}=await sb.rpc('claim_expense_doa');
+    const{data,error}=await sb.rpc('saku_claim_expense_doa');
     if(!error&&data===true)doaShow();
   }catch(_){}
 }
@@ -1613,13 +1613,13 @@ async function msaLoad(silent){
   MSA.loading=1;MSA.err='';
   if(!silent&&tab=='msa')V();
   try{
-    const{error:se}=await sb.rpc('msa_sync_periods');if(se)throw se;
+    const{error:se}=await sb.rpc('saku_msa_sync_periods');if(se)throw se;
     const[pR,cR,bR,wR,aR]=await Promise.all([
-      sb.from('msa_periods').select('*').order('start_date',{ascending:false}),
-      sb.from('msa_checkins').select('*').order('checked_at',{ascending:false}).limit(500),
-      sb.from('msa_reward_batches').select('*').order('earned_date',{ascending:true}).order('created_at',{ascending:true}),
-      sb.from('msa_withdrawals').select('*').order('withdraw_date',{ascending:false}).order('created_at',{ascending:false}),
-      sb.from('msa_allocations').select('*').order('usage_date',{ascending:true}).order('created_at',{ascending:true})
+      sb.from('saku_msa_periods').select('*').order('start_date',{ascending:false}),
+      sb.from('saku_msa_checkins').select('*').order('checked_at',{ascending:false}).limit(500),
+      sb.from('saku_msa_reward_batches').select('*').order('earned_date',{ascending:true}).order('created_at',{ascending:true}),
+      sb.from('saku_msa_withdrawals').select('*').order('withdraw_date',{ascending:false}).order('created_at',{ascending:false}),
+      sb.from('saku_msa_allocations').select('*').order('usage_date',{ascending:true}).order('created_at',{ascending:true})
     ]);
     for(const r of [pR,cR,bR,wR,aR])if(r&&r.error)throw r.error;
     MSA.periods=pR.data||[];
@@ -1642,7 +1642,7 @@ async function msaSyncAfterTx(){
     clearTimeout(window._p);
     let tries=0;while(busy&&tries<20){await new Promise(r=>setTimeout(r,150));tries++}
     await push();
-    const{error}=await sb.rpc('msa_recalculate_fifo');
+    const{error}=await sb.rpc('saku_msa_recalculate_fifo');
     if(error)toast('Gagal rekalkulasi Uang Diet: '+(error.message||error));
     await msaLoad(1);
   }catch(err){toast('Gagal sinkron Uang Diet: '+(err.message||err))}
@@ -1668,7 +1668,7 @@ async function msaSaveCheckin(){
   const d=MSA.ciDraft;
   MSA.busy=1;V();
   try{
-    const{error}=await sb.rpc('msa_checkin',{p_period_id:d.pid,p_result:d.res,p_note:d.note.trim()||null,p_is_correction:Boolean(d.corr)});
+    const{error}=await sb.rpc('saku_msa_checkin',{p_period_id:d.pid,p_result:d.res,p_note:d.note.trim()||null,p_is_correction:Boolean(d.corr)});
     if(error)throw error;
     MSA.ciEd=null;MSA.ciDraft=null;msg='';
     await msaLoad(1);
@@ -1681,7 +1681,7 @@ async function msaConfirmOpening(bid,act){
   if(act=='void'&&!confirm('Abaikan catatan saldo awal ini sehingga tidak masuk ke saldo aktif?'))return;
   MSA.busy=1;V();
   try{
-    const{error}=await sb.rpc('msa_confirm_opening_balance',{p_batch_id:bid,p_action:act});
+    const{error}=await sb.rpc('saku_msa_confirm_opening_balance',{p_batch_id:bid,p_action:act});
     if(error)throw error;
     await msaLoad(1);
     toast(act=='confirm'?'Saldo awal Rp33.000 dikonfirmasi masuk saldo aktif':'Saldo awal diabaikan');
@@ -1711,7 +1711,7 @@ async function msaSaveWithdraw(){
   if(x.a>s.avail)return toast('Nominal melebihi saldo tersedia ('+R(s.avail)+').');
   MSA.busy=1;V();
   try{
-    const{error}=await sb.rpc('msa_withdraw',{p_amount:x.a,p_date:x.d||msaToday(),p_note:x.note.trim()||null});
+    const{error}=await sb.rpc('saku_msa_withdraw',{p_amount:x.a,p_date:x.d||msaToday(),p_note:x.note.trim()||null});
     if(error)throw error;
     MSA.wdOpen=0;MSA.wdDraft=null;
     await msaLoad(1);
@@ -1724,7 +1724,7 @@ async function msaCancelWithdraw(wid){
   if(!confirm('Batalkan penarikan ini dan kembalikan saldo ke batch reward asal?'))return;
   MSA.busy=1;V();
   try{
-    const{error}=await sb.rpc('msa_cancel_withdrawal',{p_withdrawal_id:wid});
+    const{error}=await sb.rpc('saku_msa_cancel_withdrawal',{p_withdrawal_id:wid});
     if(error)throw error;
     await msaLoad(1);
     toast('Penarikan dibatalkan — saldo dikembalikan ke batch reward asal');
