@@ -66,6 +66,11 @@ details summary{color:var(--ac);font-weight:600;cursor:pointer;font-size:13px;pa
 .db-ppl{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.db-ppl::-webkit-scrollbar{display:none}.db-ppl .chip{flex:none;font-size:13px}
 .doa-pop{text-align:center;padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px))}.doa-ar{font-size:24px;line-height:1.95;font-weight:700;color:var(--tx);background:linear-gradient(135deg,#ffd6eb 0%,#ecd8ff 100%);border:1.5px solid #f0d2ee;border-radius:18px;padding:14px 16px;margin:10px 0 10px;direction:rtl}.doa-tr{font-family:"Nunito",system-ui,sans-serif;font-size:14.5px;font-weight:800;font-style:italic;color:var(--ac);margin:0 0 12px}.doa-id{font-size:14px;line-height:1.65;color:var(--tx);text-align:left;background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:14px 15px;margin:0 0 16px}
 .msa-rem{background:linear-gradient(135deg,#fff0de,#ffe6f2);border:1.5px solid #f5c99b;border-radius:20px;padding:14px 16px;margin-bottom:12px;color:#3b254a}.msa-rem small{color:#6a4c80}.msa-fifo{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin-top:10px;font-size:13px}.msa-fifo table{font-size:12.5px}
+.pg-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.pg-hd-l{display:flex;align-items:center;gap:6px;min-width:0}.pg-t{font-family:"Nunito",system-ui,sans-serif;font-size:20px;font-weight:900;letter-spacing:-.02em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-grid,.msa-cards,.pg-2col,.pg-split{display:grid;grid-template-columns:1fr;gap:12px}
+.db-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--cd);border:1.5px solid var(--bd);border-radius:20px;padding:15px 16px;color:var(--tx);font:inherit;cursor:pointer;box-shadow:inset 0 -2px 6px rgba(175,115,195,.07),0 6px 18px rgba(175,115,195,.09);transition:border-color .18s ease-out,transform .18s ease-out}.db-card:hover{border-color:rgba(181,69,134,.42)}.db-card:active{transform:scale(.99)}
+.msa-pcard{background:var(--cd);border:1.5px solid var(--bd);border-radius:20px;padding:14px 16px;box-shadow:inset 0 -2px 6px rgba(175,115,195,.07),0 6px 18px rgba(175,115,195,.09);display:flex;flex-direction:column;justify-content:space-between}
+.msa-kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.msa-kpi>div{background:rgba(255,255,255,.62);border-radius:14px;padding:9px 11px}.msa-kpi b{display:block;font-family:"Nunito",system-ui,sans-serif;font-size:16px;line-height:1.25;margin-top:1px}.msa-kpi small{display:block;font-size:11.5px}
 .nv-hd,.fab-lb,.d-only,.d-pgt{display:none}
 @media(min-width:900px){
   body{padding-left:236px}
@@ -92,10 +97,16 @@ details summary{color:var(--ac);font-weight:600;cursor:pointer;font-size:13px;pa
   .lw-ach{grid-template-columns:repeat(3,1fr);gap:12px}
   .lw-cal,.lw-cal-hd{max-width:440px;margin-left:auto;margin-right:auto}
   .lw-cf{border-radius:24px}
+  .pg-t{font-size:24px}
+  .db-grid,.msa-cards{grid-template-columns:repeat(2,1fr);gap:14px}
+  .pg-2col{grid-template-columns:minmax(320px,380px) 1fr;gap:20px;align-items:start}
+  .pg-2col>.pg-side{position:sticky;top:24px}
+  .pg-split{grid-template-columns:1.2fr 1fr;gap:18px;align-items:start}
+  .msa-kpi{grid-template-columns:repeat(4,1fr);gap:10px}
 }
 @media(max-width:520px){.hero .scn img{height:76px !important;max-width:118px !important}.hero .big{font-size:28px}}
 @media(min-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button.on{background:rgba(242,142,198,.16)}}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .db-av{background:rgba(255,255,255,.12);color:#f8effc}:root:not([data-theme="light"]) .msa-rem{background:linear-gradient(135deg,#3f2a1d,#3d2342);border-color:#6b4a33;color:#f8effc}:root:not([data-theme="light"]) .msa-rem small{color:#d3bfe4}:root:not([data-theme="light"]) .doa-ar{background:linear-gradient(135deg,#3d2342,#2f244a);border-color:#4b335c;color:#f8effc}:root:not([data-theme="light"]) .lw-kpi>div,:root:not([data-theme="light"]) .db-sum>div{background:rgba(255,255,255,.09)}:root:not([data-theme="light"]) .db-seg button.on-p{background:rgba(98,219,182,.16);border-color:rgba(98,219,182,.42);color:#62dbb6}:root:not([data-theme="light"]) .db-seg button.on-h{background:rgba(255,133,168,.16);border-color:rgba(255,133,168,.42);color:#ff85a8}:root:not([data-theme="light"]) .lw-badge.ns,:root:not([data-theme="light"]) .lw-day.ns{background:rgba(98,219,182,.16);border-color:rgba(98,219,182,.38);color:#62dbb6}:root:not([data-theme="light"]) .lw-badge.sp,:root:not([data-theme="light"]) .lw-day.sp{background:rgba(255,133,168,.16);border-color:rgba(255,133,168,.38);color:#ff85a8}:root:not([data-theme="light"]) .lw-badge.ac{background:rgba(242,142,198,.2);border-color:rgba(242,142,198,.4);color:#f28ec6}:root:not([data-theme="light"]) .lw-btn-sp{background:rgba(255,133,168,.12);border-color:rgba(255,133,168,.35) !important;color:#ff85a8}}</style></head><body><div id="app"></div>
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .msa-kpi>div{background:rgba(255,255,255,.09)}:root:not([data-theme="light"]) .db-av{background:rgba(255,255,255,.12);color:#f8effc}:root:not([data-theme="light"]) .msa-rem{background:linear-gradient(135deg,#3f2a1d,#3d2342);border-color:#6b4a33;color:#f8effc}:root:not([data-theme="light"]) .msa-rem small{color:#d3bfe4}:root:not([data-theme="light"]) .doa-ar{background:linear-gradient(135deg,#3d2342,#2f244a);border-color:#4b335c;color:#f8effc}:root:not([data-theme="light"]) .lw-kpi>div,:root:not([data-theme="light"]) .db-sum>div{background:rgba(255,255,255,.09)}:root:not([data-theme="light"]) .db-seg button.on-p{background:rgba(98,219,182,.16);border-color:rgba(98,219,182,.42);color:#62dbb6}:root:not([data-theme="light"]) .db-seg button.on-h{background:rgba(255,133,168,.16);border-color:rgba(255,133,168,.42);color:#ff85a8}:root:not([data-theme="light"]) .lw-badge.ns,:root:not([data-theme="light"]) .lw-day.ns{background:rgba(98,219,182,.16);border-color:rgba(98,219,182,.38);color:#62dbb6}:root:not([data-theme="light"]) .lw-badge.sp,:root:not([data-theme="light"]) .lw-day.sp{background:rgba(255,133,168,.16);border-color:rgba(255,133,168,.38);color:#ff85a8}:root:not([data-theme="light"]) .lw-badge.ac{background:rgba(242,142,198,.2);border-color:rgba(242,142,198,.4);color:#f28ec6}:root:not([data-theme="light"]) .lw-btn-sp{background:rgba(255,133,168,.12);border-color:rgba(255,133,168,.35) !important;color:#ff85a8}}</style></head><body><div id="app"></div>
 <nav id="nv"></nav><div id="ts"></div><div id="dqm"></div><div id="doam"></div>
 <script>
 const _er=m=>{const d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;right:0;background:#c2410c;color:#fff;padding:8px;font-size:12px;z-index:99';d.textContent='Error: '+m;document.body.appendChild(d)};
@@ -1539,12 +1550,18 @@ function dbPersonView(g){
   const open=items.filter(d=>!isDone(d)).sort((a,b)=>(a.due||'9999')<(b.due||'9999')?-1:(a.due||'9999')>(b.due||'9999')?1:a.dt<b.dt?1:-1),done=items.filter(isDone).sort((a,b)=>(b.pdt||b.dt)<(a.pdt||a.dt)?-1:1);
   const both=g.piu>0&&g.hut>0,nm=JSON.stringify(g.n),totOrig=open.reduce((s,d)=>s+(+d.a||0),0),totPaid=open.reduce((s,d)=>s+(+d.pd||0),0);
   const title=g.open==0?'Semua sudah lunas':g.net>0?(both?'Net: dia hutang ke kamu':'Dia hutang ke kamu'):g.net<0?(both?'Net: kamu hutang ke dia':'Kamu hutang ke dia'):'Impas';
-  return `<div class="row" style="margin-bottom:6px"><button class="l" style="padding-left:0" onclick="DB.person=null;V()">‹ Semua orang</button><button class="b" onclick="dbOpen(null,'${g.net<0?'hutang':'piutang'}',${e(nm)})">+ Catat lagi</button></div>
-  <div class="mh" style="margin-top:4px"><div class="mh-w"><div><div class="db-hd"><span class="db-av" aria-hidden="true">${e((g.n.trim()[0]||'?').toUpperCase())}</span><div><b style="font-family:Nunito,system-ui,sans-serif;font-size:20px;display:block;line-height:1.2">${e(g.n)}</b><small>${e(title)}</small></div></div><div class="big2" style="font-size:32px;margin:2px 0 4px">${g.open?R(Math.abs(g.net)):R(0)}</div>${totPaid>0&&!both?`<small>Awal ${R(totOrig)} · sudah terbayar ${R(totPaid)}</small>`:''}</div>${CHIBI(g.net>=0?'rich':'think',70)}</div>
-  ${both?`<div class="db-sum"><div><small>Dia hutang ke aku</small><b class="gn">${R(g.piu)}</b></div><div><small>Aku hutang ke dia</small><b class="rd">${R(g.hut)}</b></div></div>`:''}
-  ${g.piu>0||g.hut>0?`<div class="db-act" style="margin-top:14px">${g.piu>0?`<button class="b" onclick="dbPayOpen(${e(JSON.stringify(g.k))},'piutang')">Terima bayaran</button>`:''}${g.hut>0?`<button class="b" onclick="dbPayOpen(${e(JSON.stringify(g.k))},'hutang')">Bayar hutang</button>`:''}</div>`:''}</div>
-  ${open.length?`${SH('Catatan aktif')}<div class="c">${open.map(dbItem).join('')}</div>`:''}
-  ${done.length?`<details ${open.length?'':'open'} style="margin-top:12px"><summary>Sudah lunas (${done.length})</summary><div class="c" style="margin-top:8px">${done.map(dbItem).join('')}</div></details>`:''}
+  return `<div class="pg-hd"><div class="pg-hd-l"><button class="l" style="padding:6px 6px 6px 0" onclick="DB.person=null;V()">‹ Semua orang</button></div><button class="b" onclick="dbOpen(null,'${g.net<0?'hutang':'piutang'}',${e(nm)})">+ Catat lagi</button></div>
+  <div class="pg-2col">
+    <div class="pg-side">
+      <div class="mh" style="margin:0"><div class="mh-w"><div><div class="db-hd"><span class="db-av" aria-hidden="true">${e((g.n.trim()[0]||'?').toUpperCase())}</span><div><b style="font-family:Nunito,system-ui,sans-serif;font-size:20px;display:block;line-height:1.2">${e(g.n)}</b><small>${e(title)}</small></div></div><div class="big2" style="font-size:30px;margin:2px 0 4px">${g.open?R(Math.abs(g.net)):R(0)}</div>${totPaid>0&&!both?`<small>Awal ${R(totOrig)} · terbayar ${R(totPaid)}</small>`:''}</div>${CHIBI(g.net>=0?'rich':'think',64)}</div>
+      ${both?`<div class="db-sum"><div><small>Dia hutang ke aku</small><b class="gn">${R(g.piu)}</b></div><div><small>Aku hutang ke dia</small><b class="rd">${R(g.hut)}</b></div></div>`:''}
+      ${g.piu>0||g.hut>0?`<div class="db-act" style="margin-top:14px">${g.piu>0?`<button class="b" style="flex:1" onclick="dbPayOpen(${e(JSON.stringify(g.k))},'piutang')">Terima bayaran</button>`:''}${g.hut>0?`<button class="b" style="flex:1" onclick="dbPayOpen(${e(JSON.stringify(g.k))},'hutang')">Bayar hutang</button>`:''}</div>`:''}</div>
+    </div>
+    <div>
+      ${open.length?`<h2 style="margin-top:4px">Catatan aktif (${open.length})</h2><div class="c">${open.map(dbItem).join('')}</div>`:''}
+      ${done.length?`<details ${open.length?'':'open'} style="margin-top:${open.length?'12px':'4px'}"><summary>Sudah lunas (${done.length})</summary><div class="c" style="margin-top:8px">${done.map(dbItem).join('')}</div></details>`:''}
+    </div>
+  </div>
   ${dbFormSheet()}${dbPaySheet()}`;
 }
 function db(){
@@ -1552,14 +1569,14 @@ function db(){
   if(DB.person){const g=P.find(x=>x.k==DB.person);if(g)return dbPersonView(g);DB.person=null}
   const match=g=>!q_||nn(g.n).includes(q_)||(S.db||[]).some(d=>dbKey(d.p)==g.k&&nn(d.note||'').includes(q_));
   const act=P.filter(g=>g.open>0&&match(g)),done=P.filter(g=>g.open==0&&match(g));
-  const row=g=>{const both=g.piu>0&&g.hut>0,sub=g.open==0?'Lunas semua':both?`Saling hutang · dia ${R(g.piu)} / kamu ${R(g.hut)}`:g.net>0?'Hutang ke kamu':'Kamu hutang ke dia';
-    return `<button class="li" onclick="DB.person=${e(JSON.stringify(g.k))};scrollTo(0,0);V()"><span class="ic ${g.open==0?'ic-bl':g.net>=0?'ic-gn':'ic-rd'}" aria-hidden="true" style="font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:18px">${e((g.n.trim()[0]||'?').toUpperCase())}</span><span class="lt"><b>${e(g.n)}</b><small>${sub}${g.open>1?` · ${g.open} catatan`:''}</small>${g.late?` <span class="lw-badge sp" style="margin-top:4px">${g.late} terlambat</span>`:''}</span>${g.open?`<span class="am ${g.net>=0?'gn':'rd'}">${g.net>0?'+':g.net<0?'-':''}${R(Math.abs(g.net))}</span>`:''}<span class="cv" aria-hidden="true">›</span></button>`};
-  return `<div class="row" style="margin-bottom:4px"><button class="l m-only" style="padding-left:0" onclick="go('more')">‹ Lainnya</button><h1 class="d-pgt">Hutang &amp; Piutang</h1><button class="b" onclick="dbOpen()">+ Catat</button></div>
-  <div class="mh" style="margin-top:6px"><div class="mh-w"><div><small>Posisi bersih aktif</small><div class="big2">${s.net>=0?'+'+R(s.net):R(s.net)}</div><small>${act.length||s.openCnt?`${P.filter(g=>g.open>0).length} orang belum lunas${s.late?' · '+s.late+' lewat jatuh tempo':''}`:'Semua beres! Belum ada hutang/piutang aktif'}</small></div>${CHIBI(s.net>=0?'rich':'think',72)}</div>
+  const card=g=>{const both=g.piu>0&&g.hut>0,sub=g.open==0?'Lunas semua':both?`Saling hutang · dia ${R(g.piu)} / kamu ${R(g.hut)}`:g.net>0?'Hutang ke kamu':'Kamu hutang ke dia';
+    return `<button class="db-card" onclick="DB.person=${e(JSON.stringify(g.k))};scrollTo(0,0);V()"><span class="ic ${g.open==0?'ic-bl':g.net>=0?'ic-gn':'ic-rd'}" aria-hidden="true" style="font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:18px">${e((g.n.trim()[0]||'?').toUpperCase())}</span><span class="lt"><b>${e(g.n)}</b><small>${sub}${g.open>1?` · ${g.open} catatan`:''}</small>${g.late?` <span class="lw-badge sp" style="margin-top:4px">${g.late} terlambat</span>`:''}</span>${g.open?`<span class="am ${g.net>=0?'gn':'rd'}">${g.net>0?'+':g.net<0?'-':''}${R(Math.abs(g.net))}</span>`:''}<span class="cv" aria-hidden="true">›</span></button>`};
+  return `<div class="pg-hd"><div class="pg-hd-l"><button class="l m-only" style="padding:6px 4px 6px 0" onclick="go('more')">‹</button><h1 class="pg-t">Hutang &amp; Piutang</h1></div><button class="b" onclick="dbOpen()">+ Catat</button></div>
+  <div class="mh" style="margin-top:4px"><div class="mh-w"><div><small>Posisi bersih aktif</small><div class="big2">${s.net>=0?'+'+R(s.net):R(s.net)}</div><small>${act.length||s.openCnt?`${P.filter(g=>g.open>0).length} orang belum lunas${s.late?' · '+s.late+' lewat jatuh tempo':''}`:'Semua beres! Belum ada hutang/piutang aktif'}</small></div>${CHIBI(s.net>=0?'rich':'think',72)}</div>
   <div class="db-sum"><div><small>Orang hutang ke aku</small><b class="gn">${R(s.piu)}</b><small>${P.filter(g=>g.piu>0).length} orang</small></div><div><small>Aku hutang ke orang</small><b class="rd">${R(s.hut)}</b><small>${P.filter(g=>g.hut>0).length} orang</small></div></div></div>
-  ${P.length>3?`<div class="f" style="margin:6px 0 8px"><input placeholder="Cari nama atau catatan…" value="${e(DB.q)}" oninput="DB.q=this.value;V(1)" style="grid-column:span 2"></div>`:''}
-  ${act.length?`<div class="lst">${act.map(row).join('')}</div>`:(P.length?`<div class="c empty"><b>${q_?'Tidak ada yang cocok':'Semua sudah lunas'}</b>${q_?'Coba kata kunci lain.':'Tidak ada hutang atau piutang aktif.'}</div>`:`<div class="c empty">${CHIBI('note',68)}<b>Belum ada catatan</b>Catat orang yang hutang ke kamu atau sebaliknya biar nggak lupa.<div style="margin-top:12px"><button class="b" onclick="dbOpen()">+ Catat sekarang</button></div></div>`)}
-  ${done.length?`<details style="margin-top:14px"><summary>Sudah lunas (${done.length} orang)</summary><div class="lst" style="margin-top:8px">${done.map(row).join('')}</div></details>`:''}
+  ${P.length>3?`<div class="f" style="margin:6px 0 12px"><input placeholder="Cari nama atau catatan…" value="${e(DB.q)}" oninput="DB.q=this.value;V(1)" style="grid-column:span 2"></div>`:''}
+  ${act.length?`<div class="db-grid">${act.map(card).join('')}</div>`:(P.length?`<div class="c empty"><b>${q_?'Tidak ada yang cocok':'Semua sudah lunas'}</b>${q_?'Coba kata kunci lain.':'Tidak ada hutang atau piutang aktif.'}</div>`:`<div class="c empty">${CHIBI('note',68)}<b>Belum ada catatan</b>Catat orang yang hutang ke kamu atau sebaliknya biar nggak lupa.<div style="margin-top:12px"><button class="b" onclick="dbOpen()">+ Catat sekarang</button></div></div>`)}
+  ${done.length?`<details style="margin-top:16px"><summary>Sudah lunas (${done.length} orang)</summary><div class="db-grid" style="margin-top:10px">${done.map(card).join('')}</div></details>`:''}
   ${dbFormSheet()}${dbPaySheet()}`;
 }
 
@@ -1578,7 +1595,7 @@ async function doaTrigger(){
   }catch(_){}
 }
 /* === Misi Sehat Adek (Weekly Commitment, FIFO Reward & Withdrawal) === */
-const MSA={ready:0,loading:0,busy:0,err:'',tab:'ov',periods:[],checkins:[],batches:[],withdrawals:[],allocations:[],catF:'all',moF:'',ciEd:null,ciDraft:null,wdOpen:0,wdDraft:null};
+const MSA={ready:0,loading:0,busy:0,err:'',tab:'ov',periods:[],checkins:[],batches:[],withdrawals:[],allocations:[],catF:'all',moF:'',perF:'all',ciEd:null,ciDraft:null,wdOpen:0,wdDraft:null};
 function msaToday(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(_){return td()}}
 function msaSummary(){
   const actB=(MSA.batches||[]).filter(b=>b.status=='active');
@@ -1761,24 +1778,32 @@ function msaLedger(){
   return ev.reverse();
 }
 function msaTabOverview(){
-  const s=msaSummary(),cur=s.cur;
+  const s=msaSummary(),cur=s.cur,actB=(MSA.batches||[]).filter(b=>b.status=='active'&&(+b.remaining_amount||0)>0);
   const stLbl=st=>st=='passed'?'Berhasil':st=='failed'?'Gugur':'Belum Check-in';
   const stCls=st=>st=='passed'?'ns':st=='failed'?'sp':'ac';
   return `${msaReminderCard()}
-  ${s.unconf.map(b=>`<div class="c" style="border-color:var(--wn)"><div class="row" style="align-items:flex-start"><div><span class="lw-badge">Perlu Konfirmasi Saldo Awal</span><b style="display:block;margin-top:6px">${R(b.amount)} · ${dn(b.earned_date)}</b><small>${e(b.note||'Catatan saldo awal existing')}</small></div></div><div class="db-act"><button class="b" ${MSA.busy?'disabled':''} onclick="msaConfirmOpening('${b.id}','confirm')">Konfirmasi masuk saldo</button><button class="l rd" ${MSA.busy?'disabled':''} onclick="msaConfirmOpening('${b.id}','void')">Abaikan</button></div></div>`).join('')}
-  <h2>Periode minggu berjalan</h2>
-  <div class="c">
-    ${cur?`<div class="row" style="align-items:flex-start"><div><b>${dn(cur.start_date)} – ${dn(cur.end_date)}</b><br><small>Potensi reward: <b>Rp35.000</b> · batas evaluasi ${dn(cur.eval_deadline)}</small></div><span class="lw-badge ${stCls(cur.status)}">${stLbl(cur.status)}</span></div>`:'<small>Belum ada periode aktif.</small>'}
-    <div class="db-act" style="margin-top:12px">
-      <button class="b" onclick="msaOpenCheckin(null,'passed',0)">Check-in Mingguan</button>
-      ${cur&&cur.status=='pending'?`<button class="l rd" onclick="msaOpenCheckin('${cur.id}','violation',0)">Catat Pelanggaran</button>`:''}
-      <button class="l" onclick="msaOpenWithdraw()">Tarik Tunai</button>
+  ${s.unconf.map(b=>`<div class="c" style="border-color:var(--wn)"><div class="row" style="align-items:flex-start"><div><span class="lw-badge">Perlu Konfirmasi Saldo Awal</span><b style="display:block;margin-top:6px">${R(b.amount)} · ${dn(b.earned_date)}</b><small>${e(b.note||'Catatan saldo awal existing')}</small></div></div><div class="db-foot"><button class="b" ${MSA.busy?'disabled':''} onclick="msaConfirmOpening('${b.id}','confirm')">Konfirmasi masuk saldo</button><button class="db-pill rd" ${MSA.busy?'disabled':''} onclick="msaConfirmOpening('${b.id}','void')">Abaikan</button></div></div>`).join('')}
+  <div class="pg-split" style="margin-top:6px">
+    <div>
+      <h2 style="margin-top:6px">Periode minggu berjalan</h2>
+      <div class="c">
+        ${cur?`<div class="row" style="align-items:flex-start"><div><b style="font-size:16px">${dn(cur.start_date)} – ${dn(cur.end_date)}</b><br><small>Potensi reward: <b>Rp35.000</b> · batas evaluasi ${dn(cur.eval_deadline)}</small></div><span class="lw-badge ${stCls(cur.status)}">${stLbl(cur.status)}</span></div>`:'<small>Belum ada periode aktif.</small>'}
+        <div class="db-foot">
+          <button class="b" onclick="msaOpenCheckin(null,'passed',0)">Check-in Mingguan</button>
+          <button class="db-pill" onclick="msaOpenWithdraw()">Tarik Tunai</button>
+          ${cur&&cur.status=='pending'?`<button class="db-pill rd" style="margin-left:auto" onclick="msaOpenCheckin('${cur.id}','violation',0)">Catat Pelanggaran</button>`:''}
+        </div>
+      </div>
     </div>
-  </div>
-  <div class="gs" style="grid-template-columns:repeat(3,1fr)">
-    <div class="c" style="margin:0;padding:12px"><small>Berhasil</small><b class="gn" style="font-size:20px">${s.passed}</b><small>minggu</small></div>
-    <div class="c" style="margin:0;padding:12px"><small>Gugur</small><b class="rd" style="font-size:20px">${s.failed}</b><small>minggu</small></div>
-    <div class="c" style="margin:0;padding:12px"><small>Belum check-in</small><b style="font-size:20px">${s.pending}</b><small>minggu</small></div>
+    <div>
+      <h2 style="margin-top:6px">Statistik komitmen</h2>
+      <div class="gs" style="margin-top:0;grid-template-columns:repeat(3,1fr)">
+        <div class="c" style="margin:0;padding:12px"><small>Berhasil</small><b class="gn" style="font-size:22px">${s.passed}</b><small>minggu</small></div>
+        <div class="c" style="margin:0;padding:12px"><small>Gugur</small><b class="rd" style="font-size:22px">${s.failed}</b><small>minggu</small></div>
+        <div class="c" style="margin:0;padding:12px"><small>Belum</small><b style="font-size:22px">${s.pending}</b><small>check-in</small></div>
+      </div>
+      <div class="c" style="margin-top:12px;margin-bottom:0"><div class="row"><div><b>${actB.length} batch reward aktif</b><br><small>Tersimpan otomatis dengan urutan FIFO</small></div><button class="db-pill" onclick="MSA.tab='sal';V()">Lihat batch ›</button></div></div>
+    </div>
   </div>`;
 }
 function msaTabPeriods(){
@@ -1786,24 +1811,28 @@ function msaTabPeriods(){
   const stLbl=st=>st=='passed'?'Berhasil':st=='failed'?'Gugur':'Belum Check-in';
   const stCls=st=>st=='passed'?'ns':st=='failed'?'sp':'ac';
   const actLbl=a=>a=='checkin_pass'?'Check-in Berhasil':a=='violation'?'Pelanggaran':a=='auto_expire'?'Otomatis Gugur':a=='correction'?'Koreksi':'Check-in Gugur';
-  if(!ps.length)return `<div class="c empty">${CHIBI('note',68)}<b>Belum ada periode</b></div>`;
-  return `<div class="c">${ps.map(p=>{
+  const flts=[['all',`Semua (${ps.length})`],['passed',`Berhasil (${ps.filter(p=>p.status=='passed').length})`],['failed',`Gugur (${ps.filter(p=>p.status=='failed').length})`],['pending',`Belum (${ps.filter(p=>p.status=='pending').length})`]];
+  const list=ps.filter(p=>MSA.perF=='all'||p.status==MSA.perF);
+  return `<div class="lw-tabs">${flts.map(f=>`<button class="chip ${MSA.perF==f[0]?'on':''}" onclick="MSA.perF='${f[0]}';V()">${f[1]}</button>`).join('')}</div>
+  ${list.length?`<div class="msa-cards">${list.map(p=>{
     const hist=cis.filter(c=>c.period_id==p.id),lastC=hist[0],batch=bs.find(b=>b.period_id==p.id&&b.status=='active');
     const viol=hist.find(c=>c.action=='violation');
-    return `<div class="db-it">
-      <div class="row" style="align-items:flex-start">
-        <div style="flex:1;min-width:0"><b>${dn(p.start_date)} – ${dn(p.end_date)}</b><br><small>${p.start_date.slice(0,4)} · batas evaluasi ${dn(p.eval_deadline)}</small></div>
-        <div style="text-align:right;white-space:nowrap"><span class="lw-badge ${stCls(p.status)}">${stLbl(p.status)}</span>${batch?`<div class="gn" style="font-weight:700;font-size:13px;margin-top:4px">+${R(batch.amount)}</div>`:''}</div>
+    return `<div class="msa-pcard">
+      <div>
+        <div class="row" style="align-items:flex-start">
+          <div style="flex:1;min-width:0"><b style="font-size:15px">${dn(p.start_date)} – ${dn(p.end_date)}</b><br><small>${p.start_date.slice(0,4)} · evaluasi s/d ${dn(p.eval_deadline)}</small></div>
+          <div style="text-align:right;white-space:nowrap"><span class="lw-badge ${stCls(p.status)}">${stLbl(p.status)}</span>${batch?`<div class="gn" style="font-weight:700;font-size:13px;margin-top:4px">+${R(batch.amount)}</div>`:''}</div>
+        </div>
+        ${p.legacy_note?`<small style="display:block;margin-top:6px">Catatan existing: <b>${e(p.legacy_note)}</b></small>`:''}
+        ${lastC?`<small style="display:block;margin-top:3px">Evaluasi: ${dn(String(lastC.checked_at).slice(0,10))}${lastC.note?' · '+e(lastC.note):''}</small>`:''}
+        ${viol&&viol.note?`<small class="rd" style="display:block;margin-top:3px">Pelanggaran: ${e(viol.note)}</small>`:''}
+        ${hist.length?`<details style="margin-top:8px"><summary>Histori evaluasi (${hist.length})</summary><div class="db-hist">${hist.map(h=>`<div class="db-hrow"><span>${dn(String(h.checked_at).slice(0,10))} · <b>${actLbl(h.action)}</b>${h.note?' · '+e(h.note):''}</span><small style="white-space:nowrap">${stLbl(h.new_status)}</small></div>`).join('')}</div></details>`:''}
       </div>
-      ${p.legacy_note?`<small style="display:block;margin-top:4px">Catatan existing: <b>${e(p.legacy_note)}</b></small>`:''}
-      ${lastC?`<small style="display:block;margin-top:2px">Evaluasi terakhir: ${dn(String(lastC.checked_at).slice(0,10))}${lastC.note?' · '+e(lastC.note):''}</small>`:''}
-      ${viol&&viol.note?`<small class="rd" style="display:block;margin-top:2px">Pelanggaran: ${e(viol.note)}</small>`:''}
-      ${hist.length?`<details style="margin-top:6px"><summary>Histori evaluasi &amp; koreksi (${hist.length})</summary>${hist.map(h=>`<small>• ${dn(String(h.checked_at).slice(0,10))} · <b>${actLbl(h.action)}</b> (${stLbl(h.prev_status||'pending')} → ${stLbl(h.new_status)})${h.note?' · '+e(h.note):''}</small>`).join('')}</details>`:''}
-      <div class="db-act">
-        ${p.status=='pending'?`<button class="b" onclick="msaOpenCheckin('${p.id}','passed',0)">Check-in Berhasil</button><button class="l rd" onclick="msaOpenCheckin('${p.id}','violation',0)">Gugurkan</button>`:`<button class="l" onclick="msaOpenCheckin('${p.id}','${p.status=='passed'?'failed':'passed'}',1)">Koreksi status</button>`}
+      <div class="db-foot">
+        ${p.status=='pending'?`<button class="b" style="min-height:36px;padding:6px 12px;font-size:13px" onclick="msaOpenCheckin('${p.id}','passed',0)">Check-in Berhasil</button><button class="db-pill rd" onclick="msaOpenCheckin('${p.id}','violation',0)">Gugurkan</button>`:`<button class="db-pill" onclick="msaOpenCheckin('${p.id}','${p.status=='passed'?'failed':'passed'}',1)">Koreksi status</button>`}
       </div>
     </div>`;
-  }).join('')}</div>`;
+  }).join('')}</div>`:`<div class="c empty">${CHIBI('note',64)}<b>Tidak ada periode</b>Belum ada periode dengan status ini.</div>`}`;
 }
 function msaTabLedger(){
   const all=msaLedger(),bMap=new Map((MSA.batches||[]).map(b=>[b.id,b]));
@@ -1812,19 +1841,26 @@ function msaTabLedger(){
   const cats=[['all','Semua'],['reward','Reward Masuk'],['expense','Pengeluaran Diet'],['withdrawal','Tarik Tunai']];
   const actB=(MSA.batches||[]).filter(b=>b.status=='active');
   return `<div class="lw-tabs">${cats.map(c=>`<button class="chip ${MSA.catF==c[0]?'on':''}" onclick="MSA.catF='${c[0]}';V()">${c[1]}</button>`).join('')}</div>
-  ${months.length?`<div class="f" style="margin-bottom:8px"><select style="grid-column:span 2" onchange="MSA.moF=this.value;V()"><option value="">Semua periode bulan</option>${months.map(m=>`<option value="${m}" ${MSA.moF==m?'selected':''}>${ML(m)}</option>`).join('')}</select></div>`:''}
-  ${list.length?`<div class="c">${list.map(x=>{
-    const bCls=x.cat=='reward'?'ns':x.cat=='expense'?'ac':'sp',bLbl=x.cat=='reward'?'Reward':x.cat=='expense'?'Pengeluaran':'Tarik Tunai';
-    return `<div class="db-it">
-      <div class="row" style="align-items:flex-start">
-        <div style="flex:1;min-width:0"><span class="lw-badge ${bCls}">${bLbl}</span><b style="display:block;margin-top:4px">${e(x.lbl)}</b><small>${dn(x.d)}${x.note?' · '+e(x.note):''}</small></div>
-        <div style="text-align:right;white-space:nowrap"><div class="am ${x.dir>0?'gn':'rd'}">${x.dir>0?'+':'−'}${R(x.amt)}</div><small>Saldo ${R(x.after)}</small></div>
-      </div>
-      ${x.allocs&&x.allocs.length?`<details style="margin-top:6px"><summary>Rincian batch FIFO (${x.allocs.length})</summary>${x.allocs.map(a=>{const bb=bMap.get(a.batch_id);return `<small>• Reward ${bb?dn(bb.earned_date):'–'}: <b>${R(a.amount)}</b></small>`}).join('')}</details>`:''}
-      ${x.cat=='withdrawal'?`<div class="db-act"><button class="l rd" ${MSA.busy?'disabled':''} onclick="msaCancelWithdraw('${x.id}')">Batalkan penarikan</button></div>`:''}
-    </div>`;
-  }).join('')}</div>`:`<div class="c empty">${CHIBI('note',64)}<b>Belum ada riwayat saldo</b>Reward masuk, pengeluaran Uang Diet Adek, dan tarik tunai akan muncul di sini.</div>`}
-  <details style="margin-top:10px"><summary>Daftar Batch Reward FIFO (${actB.length} aktif)</summary><div class="c tw" style="margin-top:8px">${actB.length?`<table><tr><th>Tanggal</th><th>Reward</th><th>Terpakai</th><th>Sisa</th></tr>${actB.map(b=>`<tr><td>${dn(b.earned_date)}<br><small>${b.source=='opening_balance'?'Saldo awal':'Mingguan'}</small></td><td>${R(b.amount)}</td><td>${R(b.used_amount)}</td><td><b>${R(b.remaining_amount)}</b></td></tr>`).join('')}</table>`:'<small>Belum ada batch reward aktif.</small>'}</div></details>`;
+  ${months.length?`<div class="f" style="margin-bottom:10px"><select style="grid-column:span 2" onchange="MSA.moF=this.value;V()"><option value="">Semua periode bulan</option>${months.map(m=>`<option value="${m}" ${MSA.moF==m?'selected':''}>${ML(m)}</option>`).join('')}</select></div>`:''}
+  <div class="pg-split">
+    <div>
+      ${list.length?`<div class="c">${list.map(x=>{
+        const bCls=x.cat=='reward'?'ns':x.cat=='expense'?'ac':'sp',bLbl=x.cat=='reward'?'Reward':x.cat=='expense'?'Pengeluaran':'Tarik Tunai';
+        return `<div class="db-it">
+          <div class="row" style="align-items:flex-start">
+            <div style="flex:1;min-width:0"><span class="lw-badge ${bCls}" style="font-size:11px;padding:2px 8px">${bLbl}</span><b style="display:block;margin-top:4px">${e(x.lbl)}</b><small>${dn(x.d)}${x.note?' · '+e(x.note):''}</small></div>
+            <div style="text-align:right;white-space:nowrap"><div class="am ${x.dir>0?'gn':'rd'}">${x.dir>0?'+':'−'}${R(x.amt)}</div><small>Saldo ${R(x.after)}</small></div>
+          </div>
+          ${x.allocs&&x.allocs.length?`<details style="margin-top:8px"><summary>Rincian batch FIFO (${x.allocs.length})</summary><div class="db-hist">${x.allocs.map(a=>{const bb=bMap.get(a.batch_id);return `<div class="db-hrow"><span>Reward ${bb?dn(bb.earned_date):'–'}</span><b>${R(a.amount)}</b></div>`}).join('')}</div></details>`:''}
+          ${x.cat=='withdrawal'?`<div class="db-foot"><button class="db-pill rd" ${MSA.busy?'disabled':''} onclick="msaCancelWithdraw('${x.id}')">Batalkan penarikan</button></div>`:''}
+        </div>`;
+      }).join('')}</div>`:`<div class="c empty">${CHIBI('note',64)}<b>Belum ada riwayat saldo</b>Reward masuk, pengeluaran Uang Diet Adek, dan tarik tunai akan muncul di sini.</div>`}
+    </div>
+    <div>
+      <h2 style="margin-top:4px">Batch Reward FIFO (${actB.length})</h2>
+      <div class="c tw">${actB.length?`<table><tr><th>Tanggal</th><th>Reward</th><th>Terpakai</th><th>Sisa</th></tr>${actB.map(b=>`<tr><td>${dn(b.earned_date)}<br><small>${b.source=='opening_balance'?'Saldo awal':'Mingguan'}</small></td><td>${R(b.amount)}</td><td>${R(b.used_amount)}</td><td><b class="${+b.remaining_amount>0?'gn':''}">${R(b.remaining_amount)}</b></td></tr>`).join('')}</table>`:'<small>Belum ada batch reward aktif.</small>'}</div>
+    </div>
+  </div>`;
 }
 function msaCheckinSheet(){
   if(!MSA.ciEd||!MSA.ciDraft)return '';
@@ -1869,9 +1905,9 @@ function msa(){
   const subTabs=[['ov','Ringkasan'],['per',`Riwayat Mingguan (${MSA.periods.length})`],['sal','Riwayat Saldo']];
   const body=!MSA.ready?(MSA.loading?`<div class="c empty">${CHIBI('happy',68)}<b>Memuat Misi Sehat Adek…</b>Menyinkronkan periode &amp; saldo dari database.</div>`:`<div class="c empty">${CHIBI('sweat',68)}<b>Gagal memuat</b>${e(MSA.err||'Cek koneksi lalu coba lagi.')}<br><button class="b" style="margin-top:12px" onclick="msaLoad(0)">Coba lagi</button></div>`)
     :(MSA.tab=='ov'?msaTabOverview():MSA.tab=='per'?msaTabPeriods():msaTabLedger());
-  return `<div class="row" style="margin-bottom:4px"><button class="l m-only" style="padding-left:0" onclick="go('more')">‹ Lainnya</button><h1 class="d-pgt">Misi Sehat Adek</h1><button class="l" onclick="msaLoad(0)">${MSA.loading?'Memuat…':'Segarkan'}</button></div>
-  <div class="mh" style="margin-top:4px"><div class="mh-w"><div><small>Saldo uang diet tersedia</small><div class="big2">${R(s.avail)}</div><small>Reward Rp35.000/minggu · FIFO otomatis</small></div>${CHIBI(s.avail>0?'rich':'happy',72)}</div>
-  <div class="lw-kpi"><div><b>${R(s.totReward).replace('Rp','')}</b><small>Reward</small></div><div><b>${R(s.totExpense).replace('Rp','')}</b><small>Terpakai</small></div><div><b>${R(s.totWithdraw).replace('Rp','')}</b><small>Ditarik</small></div><div><b>${s.passed}</b><small>Berhasil</small></div></div></div>
+  return `<div class="pg-hd"><div class="pg-hd-l"><button class="l m-only" style="padding:6px 4px 6px 0" onclick="go('more')">‹</button><h1 class="pg-t">Misi Sehat Adek</h1></div><div style="display:flex;align-items:center;gap:6px"><button class="l" onclick="msaLoad(0)">${MSA.loading?'Memuat…':'Segarkan'}</button><button class="b" style="min-height:40px;padding:8px 14px;font-size:13.5px" onclick="msaOpenWithdraw()">Tarik Tunai</button></div></div>
+  <div class="mh" style="margin-top:4px"><div class="mh-w"><div><small>Saldo uang diet tersedia</small><div class="big2">${R(s.avail)}</div><small>Komitmen mingguan Rp35.000 · alokasi FIFO otomatis</small></div>${CHIBI(s.avail>0?'rich':'happy',72)}</div>
+  <div class="msa-kpi"><div><small>Total reward</small><b>${R(s.totReward)}</b></div><div><small>Terpakai</small><b>${R(s.totExpense)}</b></div><div><small>Ditarik</small><b>${R(s.totWithdraw)}</b></div><div><small>Minggu berhasil</small><b class="gn">${s.passed} minggu</b></div></div></div>
   <div class="lw-tabs">${subTabs.map(x=>`<button class="chip ${MSA.tab==x[0]?'on':''}" onclick="MSA.tab='${x[0]}';V()">${x[1]}</button>`).join('')}</div>
   ${body}${msaCheckinSheet()}${msaWithdrawSheet()}`;
 }
