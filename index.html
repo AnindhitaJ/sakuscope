@@ -1612,7 +1612,7 @@ function msaSummary(){
   const totReward=actB.reduce((s,b)=>s+(+b.amount||0),0);
   const totExpense=(S.t||[]).filter(t=>t.ty=='ex'&&t.fs=='diet_adek').reduce((s,t)=>s+(+t.a||0),0);
   const totWithdraw=(MSA.withdrawals||[]).filter(w=>w.status=='active').reduce((s,w)=>s+(+w.amount||0),0);
-  const avail=Math.max(0,totReward-totExpense-totWithdraw);
+  const avail=totReward-totExpense-totWithdraw;
   const ps=MSA.periods||[];
   const passed=ps.filter(p=>p.status=='passed').length,failed=ps.filter(p=>p.status=='failed').length,pending=ps.filter(p=>p.status=='pending').length;
   const today=msaToday();
@@ -1699,7 +1699,7 @@ async function msaSaveCheckin(){
     if(error)throw error;
     MSA.ciEd=null;MSA.ciDraft=null;msg='';
     await msaLoad(1);
-    toast(d.res=='passed'?'Check-in berhasil! Reward +Rp35.000 ditambahkan':d.res=='violation'?'Pelanggaran dicatat — minggu ini gugur':'Status periode diperbarui');
+    toast(d.corr?(d.res=='passed'?'Koreksi ke Berhasil · saldo +Rp35.000':'Koreksi ke Gugur · saldo −Rp35.000'):d.res=='passed'?'Check-in berhasil! Reward +Rp35.000 ditambahkan':d.res=='violation'?'Pelanggaran dicatat — minggu ini gugur':'Status periode diperbarui');
   }catch(err){toast(String(err&&err.message||err))}
   finally{MSA.busy=0;V()}
 }
@@ -1768,7 +1768,7 @@ function msaDashCard(){
   if(!sb)return '';
   if(!MSA.ready)return `<h2>Misi Sehat Adek</h2><div class="lst"><button class="li" onclick="go('msa')">${ICO(MSAIC,'ic-gn')}<span class="lt"><b>Program Komitmen Diet Adek</b><small>${MSA.loading?'Memuat data Misi Sehat Adek…':'Evaluasi mingguan, reward Rp35.000 & saldo FIFO'}</small></span><span class="cv" aria-hidden="true">›</span></button></div>`;
   const s=msaSummary();
-  return `<h2>Misi Sehat Adek</h2><div class="c" onclick="go('msa')" style="cursor:pointer"><div class="row" style="margin-bottom:8px"><div style="display:flex;align-items:center;gap:10px">${ICO(MSAIC,'ic-gn',1)}<div><small>Saldo uang diet tersedia</small><b style="display:block;font-size:19px" class="gn">${R(s.avail)}</b></div></div><span class="lw-badge ns">${s.passed} berhasil · ${s.failed} gugur</span></div><div class="gs" style="margin-top:0;grid-template-columns:repeat(3,1fr)"><div><small>Total reward</small><b>${R(s.totReward)}</b></div><div><small>Terpakai</small><b>${R(s.totExpense)}</b></div><div><small>Ditarik</small><b>${R(s.totWithdraw)}</b></div></div></div>`;
+  return `<h2>Misi Sehat Adek</h2><div class="c" onclick="go('msa')" style="cursor:pointer"><div class="row" style="margin-bottom:8px"><div style="display:flex;align-items:center;gap:10px">${ICO(MSAIC,'ic-gn',1)}<div><small>Saldo uang diet tersedia</small><b style="display:block;font-size:19px" class="${s.avail<0?'rd':'gn'}">${R(s.avail)}</b></div></div><span class="lw-badge ns">${s.passed} berhasil · ${s.failed} gugur</span></div><div class="gs" style="margin-top:0;grid-template-columns:repeat(3,1fr)"><div><small>Total reward</small><b>${R(s.totReward)}</b></div><div><small>Terpakai</small><b>${R(s.totExpense)}</b></div><div><small>Ditarik</small><b>${R(s.totWithdraw)}</b></div></div></div>`;
 }
 function msaLedger(){
   const ev=[];
@@ -1853,7 +1853,7 @@ function msaTabPeriods(){
       ${viol&&viol.note?`<small class="rd" style="display:block;margin-top:4px">Pelanggaran: ${e(viol.note)}</small>`:''}
       ${hist.length?`<details class="db-acc" open><summary><span>Histori evaluasi <span class="lw-badge ac" style="font-size:11px;padding:1px 7px">${hist.length}</span></span></summary><div class="db-hist">${hist.map(h=>`<div class="db-hrow"><span>${dn(String(h.checked_at).slice(0,10))} · <b>${actLbl(h.action)}</b>${h.note?' · '+e(h.note):''}</span><small style="white-space:nowrap">${stLbl(h.new_status)}</small></div>`).join('')}</div></details>`:''}
       <div class="db-foot">
-        ${sel.status=='pending'?`<button class="b" style="min-height:38px;padding:7px 14px;font-size:13.5px" onclick="msaOpenCheckin('${sel.id}','passed',0)">Check-in Berhasil</button><button class="db-pill rd" onclick="msaOpenCheckin('${sel.id}','violation',0)">Gugurkan</button>`:`<button class="db-pill" onclick="msaOpenCheckin('${sel.id}','${sel.status=='passed'?'failed':'passed'}',1)">Koreksi status</button>`}
+        ${sel.status=='pending'?`<button class="b" style="min-height:38px;padding:7px 14px;font-size:13.5px" onclick="msaOpenCheckin('${sel.id}','passed',0)">Check-in Berhasil</button><button class="db-pill rd" onclick="msaOpenCheckin('${sel.id}','violation',0)">Gugurkan</button>`:`<button class="db-pill ${sel.status=='passed'?'rd':''}" onclick="msaOpenCheckin('${sel.id}','${sel.status=='passed'?'failed':'passed'}',1)">${sel.status=='passed'?'Koreksi ke Gugur (−Rp35rb)':'Koreksi ke Berhasil (+Rp35rb)'}</button>`}
       </div>
     </div>`;
   })():`<div class="c empty">${CHIBI('note',64)}<b>Belum ada periode di bulan ini</b>Geser bulan dengan tombol ‹ atau › untuk melihat periode lain.</div>`;
@@ -1910,6 +1910,7 @@ function msaCheckinSheet(){
       <label style="grid-column:span 2"><small>Hasil evaluasi</small><select id="msar" onchange="msaSyncCi();V()"><option value="passed" ${d.res=='passed'?'selected':''}>Berhasil (+Rp35.000)</option><option value="violation" ${d.res=='violation'?'selected':''}>Pelanggaran / Gugurkan Minggu (Rp0)</option><option value="failed" ${d.res=='failed'?'selected':''}>Gugur (Rp0)</option></select></label>
       <label style="grid-column:span 2"><small>Catatan ${d.corr?'koreksi ':''}(opsional)</small><input id="msan" value="${e(d.note)}" placeholder="${d.res=='violation'?'Mis. Makan gorengan malam hari':'Mis. Konsisten jaga makan & olahraga'}"></label>
     </div>
+    ${d.corr&&p?`<div class="lw-hint">${p.status=='failed'&&d.res=='passed'?'Status diubah <b>Gugur → Berhasil</b>: saldo otomatis bertambah <b class="gn">+Rp35.000</b>.':p.status=='passed'&&d.res!='passed'?'Status diubah <b>Berhasil → Gugur</b>: reward <b class="rd">−Rp35.000</b> dibatalkan (saldo boleh minus jika sudah terpakai).':'Status tidak berubah.'}</div>`:''}
     ${p&&p.legacy_note?`<div class="lw-hint">Catatan existing periode ini: <b>${e(p.legacy_note)}</b></div>`:''}
     <div class="row" style="margin-top:14px;gap:10px"><button class="l" style="flex:1;min-height:44px;border:1.5px solid var(--bd);border-radius:14px;color:var(--tx)" onclick="MSA.ciEd=null;MSA.ciDraft=null;V()">Batal</button><button class="b" style="flex:1.4" ${MSA.busy?'disabled':''} onclick="msaSaveCheckin()">Simpan</button></div>
   </div>`;
@@ -1943,7 +1944,7 @@ function msa(){
   const body=!MSA.ready?(MSA.loading?`<div class="c empty">${CHIBI('happy',68)}<b>Memuat Misi Sehat Adek…</b>Menyinkronkan periode &amp; saldo dari database.</div>`:`<div class="c empty">${CHIBI('sweat',68)}<b>Gagal memuat</b>${e(MSA.err||'Cek koneksi lalu coba lagi.')}<br><button class="b" style="margin-top:12px" onclick="msaLoad(0)">Coba lagi</button></div>`)
     :(MSA.tab=='ov'?msaTabOverview():MSA.tab=='per'?msaTabPeriods():msaTabLedger());
   return `<div class="pg-hd"><div class="pg-hd-l"><button class="l m-only" style="padding:6px 4px 6px 0" onclick="go('more')">‹</button><h1 class="pg-t">Misi Sehat Adek</h1></div><div style="display:flex;align-items:center;gap:6px"><button class="l" onclick="msaLoad(0)">${MSA.loading?'Memuat…':'Segarkan'}</button><button class="b" style="min-height:40px;padding:8px 14px;font-size:13.5px" onclick="msaOpenWithdraw()">Tarik Tunai</button></div></div>
-  <div class="mh" style="margin-top:4px"><div class="mh-w"><div><small>Saldo uang diet tersedia</small><div class="big2">${R(s.avail)}</div><small>Komitmen mingguan Rp35.000 · alokasi FIFO otomatis</small></div>${CHIBI(s.avail>0?'rich':'happy',72)}</div>
+  <div class="mh" style="margin-top:4px"><div class="mh-w"><div><small>Saldo uang diet tersedia</small><div class="big2 ${s.avail<0?'rd':''}">${R(s.avail)}</div><small>Komitmen mingguan Rp35.000 · alokasi FIFO otomatis</small></div>${CHIBI(s.avail>0?'rich':'happy',72)}</div>
   <div class="msa-kpi"><div><small>Total reward</small><b>${R(s.totReward)}</b></div><div><small>Terpakai</small><b>${R(s.totExpense)}</b></div><div><small>Ditarik</small><b>${R(s.totWithdraw)}</b></div><div><small>Minggu berhasil</small><b class="gn">${s.passed} minggu</b></div></div></div>
   <div class="msa-nav" role="tablist">${subTabs.map(x=>`<button type="button" role="tab" aria-selected="${MSA.tab==x[0]}" class="${MSA.tab==x[0]?'on':''}" onclick="MSA.tab='${x[0]}';V()">${x[1]}</button>`).join('')}</div>
   ${body}${msaCheckinSheet()}${msaWithdrawSheet()}`;
