@@ -71,6 +71,13 @@ details summary{color:var(--ac);font-weight:600;cursor:pointer;font-size:13px;pa
 .db-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--cd);border:1.5px solid var(--bd);border-radius:20px;padding:15px 16px;color:var(--tx);font:inherit;cursor:pointer;box-shadow:inset 0 -2px 6px rgba(175,115,195,.07),0 6px 18px rgba(175,115,195,.09);transition:border-color .18s ease-out,transform .18s ease-out}.db-card:hover{border-color:rgba(181,69,134,.42)}.db-card:active{transform:scale(.99)}
 .msa-pcard{background:var(--cd);border:1.5px solid var(--bd);border-radius:20px;padding:14px 16px;box-shadow:inset 0 -2px 6px rgba(175,115,195,.07),0 6px 18px rgba(175,115,195,.09);display:flex;flex-direction:column;justify-content:space-between}
 .msa-kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.msa-kpi>div{background:rgba(255,255,255,.62);border-radius:14px;padding:9px 11px}.msa-kpi b{display:block;font-family:"Nunito",system-ui,sans-serif;font-size:16px;line-height:1.25;margin-top:1px}.msa-kpi small{display:block;font-size:11.5px}
+.msa-cal-hd{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:11.5px;font-weight:700;color:var(--mu);margin-bottom:6px;padding:0 6px}
+.msa-wks{display:flex;flex-direction:column;gap:8px}
+.msa-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:100%;padding:6px;border-radius:16px;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s;text-align:center}
+.msa-wk:hover:not(:disabled){border-color:var(--ac)}.msa-wk:active:not(:disabled){transform:scale(.99)}.msa-wk:disabled{opacity:.45;cursor:default}
+.msa-wk.ps{background:#e4f7ef;border-color:#8edbbd;color:#146c52}.msa-wk.fl{background:#ffe5ee;border-color:#f5b0c7;color:#b82d52}.msa-wk.pd{background:#ffe6f2;border-color:#f5c2dc;color:#b54586}
+.msa-wk.sel{box-shadow:0 0 0 2.5px var(--ac)}
+.msa-wd{height:34px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:700}.msa-wd.out{opacity:.42}.msa-wd.td{background:var(--ac);color:#fff;box-shadow:0 2px 8px rgba(181,69,134,.35)}
 .nv-hd,.fab-lb,.d-only,.d-pgt{display:none}
 @media(min-width:900px){
   body{padding-left:236px}
@@ -106,7 +113,7 @@ details summary{color:var(--ac);font-weight:600;cursor:pointer;font-size:13px;pa
 }
 @media(max-width:520px){.hero .scn img{height:76px !important;max-width:118px !important}.hero .big{font-size:28px}}
 @media(min-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button.on{background:rgba(242,142,198,.16)}}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .msa-kpi>div{background:rgba(255,255,255,.09)}:root:not([data-theme="light"]) .db-av{background:rgba(255,255,255,.12);color:#f8effc}:root:not([data-theme="light"]) .msa-rem{background:linear-gradient(135deg,#3f2a1d,#3d2342);border-color:#6b4a33;color:#f8effc}:root:not([data-theme="light"]) .msa-rem small{color:#d3bfe4}:root:not([data-theme="light"]) .doa-ar{background:linear-gradient(135deg,#3d2342,#2f244a);border-color:#4b335c;color:#f8effc}:root:not([data-theme="light"]) .lw-kpi>div,:root:not([data-theme="light"]) .db-sum>div{background:rgba(255,255,255,.09)}:root:not([data-theme="light"]) .db-seg button.on-p{background:rgba(98,219,182,.16);border-color:rgba(98,219,182,.42);color:#62dbb6}:root:not([data-theme="light"]) .db-seg button.on-h{background:rgba(255,133,168,.16);border-color:rgba(255,133,168,.42);color:#ff85a8}:root:not([data-theme="light"]) .lw-badge.ns,:root:not([data-theme="light"]) .lw-day.ns{background:rgba(98,219,182,.16);border-color:rgba(98,219,182,.38);color:#62dbb6}:root:not([data-theme="light"]) .lw-badge.sp,:root:not([data-theme="light"]) .lw-day.sp{background:rgba(255,133,168,.16);border-color:rgba(255,133,168,.38);color:#ff85a8}:root:not([data-theme="light"]) .lw-badge.ac{background:rgba(242,142,198,.2);border-color:rgba(242,142,198,.4);color:#f28ec6}:root:not([data-theme="light"]) .lw-btn-sp{background:rgba(255,133,168,.12);border-color:rgba(255,133,168,.35) !important;color:#ff85a8}}</style></head><body><div id="app"></div>
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .msa-wk.ps{background:rgba(98,219,182,.16);border-color:rgba(98,219,182,.4);color:#62dbb6}:root:not([data-theme="light"]) .msa-wk.fl{background:rgba(255,133,168,.16);border-color:rgba(255,133,168,.4);color:#ff85a8}:root:not([data-theme="light"]) .msa-wk.pd{background:rgba(242,142,198,.18);border-color:rgba(242,142,198,.42);color:#f28ec6}:root:not([data-theme="light"]) .msa-kpi>div{background:rgba(255,255,255,.09)}:root:not([data-theme="light"]) .db-av{background:rgba(255,255,255,.12);color:#f8effc}:root:not([data-theme="light"]) .msa-rem{background:linear-gradient(135deg,#3f2a1d,#3d2342);border-color:#6b4a33;color:#f8effc}:root:not([data-theme="light"]) .msa-rem small{color:#d3bfe4}:root:not([data-theme="light"]) .doa-ar{background:linear-gradient(135deg,#3d2342,#2f244a);border-color:#4b335c;color:#f8effc}:root:not([data-theme="light"]) .lw-kpi>div,:root:not([data-theme="light"]) .db-sum>div{background:rgba(255,255,255,.09)}:root:not([data-theme="light"]) .db-seg button.on-p{background:rgba(98,219,182,.16);border-color:rgba(98,219,182,.42);color:#62dbb6}:root:not([data-theme="light"]) .db-seg button.on-h{background:rgba(255,133,168,.16);border-color:rgba(255,133,168,.42);color:#ff85a8}:root:not([data-theme="light"]) .lw-badge.ns,:root:not([data-theme="light"]) .lw-day.ns{background:rgba(98,219,182,.16);border-color:rgba(98,219,182,.38);color:#62dbb6}:root:not([data-theme="light"]) .lw-badge.sp,:root:not([data-theme="light"]) .lw-day.sp{background:rgba(255,133,168,.16);border-color:rgba(255,133,168,.38);color:#ff85a8}:root:not([data-theme="light"]) .lw-badge.ac{background:rgba(242,142,198,.2);border-color:rgba(242,142,198,.4);color:#f28ec6}:root:not([data-theme="light"]) .lw-btn-sp{background:rgba(255,133,168,.12);border-color:rgba(255,133,168,.35) !important;color:#ff85a8}}</style></head><body><div id="app"></div>
 <nav id="nv"></nav><div id="ts"></div><div id="dqm"></div><div id="doam"></div><div id="msam"></div>
 <script>
 const _er=m=>{const d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;right:0;background:#c2410c;color:#fff;padding:8px;font-size:12px;z-index:99';d.textContent='Error: '+m;document.body.appendChild(d)};
@@ -1595,7 +1602,7 @@ async function doaTrigger(){
   }catch(_){}
 }
 /* === Misi Sehat Adek (Weekly Commitment, FIFO Reward & Withdrawal) === */
-const MSA={ready:0,loading:0,busy:0,err:'',tab:'ov',periods:[],checkins:[],batches:[],withdrawals:[],allocations:[],catF:'all',moF:'',perF:'all',ciEd:null,ciDraft:null,wdOpen:0,wdDraft:null};
+const MSA={ready:0,loading:0,busy:0,err:'',tab:'ov',periods:[],checkins:[],batches:[],withdrawals:[],allocations:[],catF:'all',moF:'',calMo:'',selPid:null,ciEd:null,ciDraft:null,wdOpen:0,wdDraft:null};
 function msaToday(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(_){return td()}}
 function msaSummary(){
   const actB=(MSA.batches||[]).filter(b=>b.status=='active');
@@ -1806,33 +1813,62 @@ function msaTabOverview(){
     </div>
   </div>`;
 }
+function msaStepCal(dir){
+  const cur=MSA.calMo||msaToday().slice(0,7);
+  MSA.calMo=dir<0?pm0(cur):nm(cur);
+  const ps=MSA.periods||[],inM=ps.find(p=>p.start_date.slice(0,7)==MSA.calMo||p.end_date.slice(0,7)==MSA.calMo);
+  if(inM)MSA.selPid=inM.id;
+  V();
+}
 function msaTabPeriods(){
-  const ps=MSA.periods||[],cis=MSA.checkins||[],bs=MSA.batches||[];
+  const ps=MSA.periods||[],cis=MSA.checkins||[],bs=MSA.batches||[],today=msaToday();
+  const ym=MSA.calMo||today.slice(0,7);
+  const y=+ym.slice(0,4),m=+ym.slice(5,7),lastD=new Date(y,m,0).getDate(),firstIso=ym+'-01',lastIso=ym+'-'+String(lastD).padStart(2,'0');
+  const monOff=(new Date(y,m-1,1).getDay()+6)%7,gridStart=addD(firstIso,-monOff);
+  const byStart=new Map(ps.map(p=>[p.start_date,p]));
+  const weeks=[];
+  for(let ws=gridStart;ws<=lastIso;ws=addD(ws,7)){
+    const days=[];for(let i=0;i<7;i++)days.push(addD(ws,i));
+    weeks.push({ws,we:days[6],days,p:byStart.get(ws)||null});
+  }
+  const monthPs=weeks.map(w=>w.p).filter(Boolean);
+  let sel=ps.find(p=>p.id==MSA.selPid)||monthPs[monthPs.length-1]||ps[0]||null;
+  if(sel&&MSA.selPid!=sel.id)MSA.selPid=sel.id;
   const stLbl=st=>st=='passed'?'Berhasil':st=='failed'?'Gugur':'Belum Check-in';
   const stCls=st=>st=='passed'?'ns':st=='failed'?'sp':'ac';
   const actLbl=a=>a=='checkin_pass'?'Check-in Berhasil':a=='violation'?'Pelanggaran':a=='auto_expire'?'Otomatis Gugur':a=='correction'?'Koreksi':'Check-in Gugur';
-  const flts=[['all',`Semua (${ps.length})`],['passed',`Berhasil (${ps.filter(p=>p.status=='passed').length})`],['failed',`Gugur (${ps.filter(p=>p.status=='failed').length})`],['pending',`Belum (${ps.filter(p=>p.status=='pending').length})`]];
-  const list=ps.filter(p=>MSA.perF=='all'||p.status==MSA.perF);
-  return `<div class="lw-tabs">${flts.map(f=>`<button class="chip ${MSA.perF==f[0]?'on':''}" onclick="MSA.perF='${f[0]}';V()">${f[1]}</button>`).join('')}</div>
-  ${list.length?`<div class="msa-cards">${list.map(p=>{
-    const hist=cis.filter(c=>c.period_id==p.id),lastC=hist[0],batch=bs.find(b=>b.period_id==p.id&&b.status=='active');
-    const viol=hist.find(c=>c.action=='violation');
-    return `<div class="msa-pcard">
-      <div>
-        <div class="row" style="align-items:flex-start">
-          <div style="flex:1;min-width:0"><b style="font-size:15px">${dn(p.start_date)} – ${dn(p.end_date)}</b><br><small>${p.start_date.slice(0,4)} · evaluasi s/d ${dn(p.eval_deadline)}</small></div>
-          <div style="text-align:right;white-space:nowrap"><span class="lw-badge ${stCls(p.status)}">${stLbl(p.status)}</span>${batch?`<div class="gn" style="font-weight:700;font-size:13px;margin-top:4px">+${R(batch.amount)}</div>`:''}</div>
-        </div>
-        ${p.legacy_note?`<small style="display:block;margin-top:6px">Catatan existing: <b>${e(p.legacy_note)}</b></small>`:''}
-        ${lastC?`<small style="display:block;margin-top:3px">Evaluasi: ${dn(String(lastC.checked_at).slice(0,10))}${lastC.note?' · '+e(lastC.note):''}</small>`:''}
-        ${viol&&viol.note?`<small class="rd" style="display:block;margin-top:3px">Pelanggaran: ${e(viol.note)}</small>`:''}
-        ${hist.length?`<details style="margin-top:8px"><summary>Histori evaluasi (${hist.length})</summary><div class="db-hist">${hist.map(h=>`<div class="db-hrow"><span>${dn(String(h.checked_at).slice(0,10))} · <b>${actLbl(h.action)}</b>${h.note?' · '+e(h.note):''}</span><small style="white-space:nowrap">${stLbl(h.new_status)}</small></div>`).join('')}</div></details>`:''}
+  const mPass=monthPs.filter(p=>p.status=='passed').length,mFail=monthPs.filter(p=>p.status=='failed').length,mPend=monthPs.filter(p=>p.status=='pending').length;
+  const detail=sel?(()=>{
+    const hist=cis.filter(c=>c.period_id==sel.id),lastC=hist[0],batch=bs.find(b=>b.period_id==sel.id&&b.status=='active'),viol=hist.find(c=>c.action=='violation');
+    return `<div class="c" style="margin-bottom:0">
+      <div class="row" style="align-items:flex-start">
+        <div style="flex:1;min-width:0"><small>Detail minggu terpilih</small><b style="display:block;font-size:17px;margin-top:2px">${dn(sel.start_date)} – ${dn(sel.end_date)}</b><small>${sel.start_date.slice(0,4)} · batas evaluasi ${dn(sel.eval_deadline)}</small></div>
+        <div style="text-align:right;white-space:nowrap"><span class="lw-badge ${stCls(sel.status)}">${stLbl(sel.status)}</span>${batch?`<div class="gn" style="font-weight:800;font-size:14px;margin-top:4px">+${R(batch.amount)}</div>`:''}</div>
       </div>
+      ${sel.legacy_note?`<div class="lw-hint">Catatan existing: <b>${e(sel.legacy_note)}</b></div>`:''}
+      ${lastC?`<small style="display:block;margin-top:8px">Evaluasi terakhir: ${dn(String(lastC.checked_at).slice(0,10))}${lastC.note?' · '+e(lastC.note):''}</small>`:''}
+      ${viol&&viol.note?`<small class="rd" style="display:block;margin-top:4px">Pelanggaran: ${e(viol.note)}</small>`:''}
+      ${hist.length?`<details style="margin-top:10px" open><summary>Histori evaluasi &amp; koreksi (${hist.length})</summary><div class="db-hist">${hist.map(h=>`<div class="db-hrow"><span>${dn(String(h.checked_at).slice(0,10))} · <b>${actLbl(h.action)}</b>${h.note?' · '+e(h.note):''}</span><small style="white-space:nowrap">${stLbl(h.new_status)}</small></div>`).join('')}</div></details>`:''}
       <div class="db-foot">
-        ${p.status=='pending'?`<button class="b" style="min-height:36px;padding:6px 12px;font-size:13px" onclick="msaOpenCheckin('${p.id}','passed',0)">Check-in Berhasil</button><button class="db-pill rd" onclick="msaOpenCheckin('${p.id}','violation',0)">Gugurkan</button>`:`<button class="db-pill" onclick="msaOpenCheckin('${p.id}','${p.status=='passed'?'failed':'passed'}',1)">Koreksi status</button>`}
+        ${sel.status=='pending'?`<button class="b" style="min-height:38px;padding:7px 14px;font-size:13.5px" onclick="msaOpenCheckin('${sel.id}','passed',0)">Check-in Berhasil</button><button class="db-pill rd" onclick="msaOpenCheckin('${sel.id}','violation',0)">Gugurkan</button>`:`<button class="db-pill" onclick="msaOpenCheckin('${sel.id}','${sel.status=='passed'?'failed':'passed'}',1)">Koreksi status</button>`}
       </div>
     </div>`;
-  }).join('')}</div>`:`<div class="c empty">${CHIBI('note',64)}<b>Tidak ada periode</b>Belum ada periode dengan status ini.</div>`}`;
+  })():`<div class="c empty">${CHIBI('note',64)}<b>Belum ada periode di bulan ini</b>Geser bulan dengan tombol ‹ atau › untuk melihat periode lain.</div>`;
+  return `<div class="pg-split" style="margin-top:6px">
+    <div>
+      <div class="c" style="margin-bottom:10px">
+        <div class="row" style="margin-bottom:12px"><button class="l" onclick="msaStepCal(-1)" aria-label="Bulan sebelumnya">‹</button><b style="font-family:Nunito,system-ui,sans-serif;font-size:16px">${ML(ym)}</b><button class="l" onclick="msaStepCal(1)" aria-label="Bulan berikutnya">›</button></div>
+        <div class="msa-cal-hd"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div>
+        <div class="msa-wks">${weeks.map(w=>{
+          const p=w.p,cls=p?(p.status=='passed'?'ps':p.status=='failed'?'fl':'pd'):'',isSel=p&&sel&&p.id==sel.id;
+          return `<button type="button" class="msa-wk ${cls} ${isSel?'sel':''}" ${p?`onclick="MSA.selPid='${p.id}';V()"`:'disabled'} aria-label="Minggu ${w.ws} sampai ${w.we} ${p?stLbl(p.status):'tanpa data'}">${w.days.map(d=>`<span class="msa-wd ${d.slice(0,7)!=ym?'out':''} ${d==today?'td':''}">${+d.slice(8)}</span>`).join('')}</button>`;
+        }).join('')}</div>
+        <div class="row" style="margin-top:12px;justify-content:center;gap:8px;flex-wrap:wrap"><span class="lw-badge ns">Berhasil (${mPass})</span><span class="lw-badge sp">Gugur (${mFail})</span><span class="lw-badge ac">Belum (${mPend})</span></div>
+        <small style="display:block;text-align:center;margin-top:8px">Setiap baris = 1 minggu (Senin–Minggu). Ketuk baris minggu untuk detail.</small>
+      </div>
+    </div>
+    <div>${detail}</div>
+  </div>`;
 }
 function msaTabLedger(){
   const all=msaLedger(),bMap=new Map((MSA.batches||[]).map(b=>[b.id,b]));
