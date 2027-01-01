@@ -78,6 +78,7 @@ details summary{color:var(--ac);font-weight:600;cursor:pointer;font-size:13px;pa
 .msa-wk.ps{background:#e4f7ef;border-color:#8edbbd;color:#146c52}.msa-wk.fl{background:#ffe5ee;border-color:#f5b0c7;color:#b82d52}.msa-wk.pd{background:#ffe6f2;border-color:#f5c2dc;color:#b54586}
 .msa-wk.sel{box-shadow:0 0 0 2.5px var(--ac)}
 .msa-wd{height:34px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:700}.msa-wd.out{opacity:.42}.msa-wd.td{background:var(--ac);color:#fff;box-shadow:0 2px 8px rgba(181,69,134,.35)}
+.msa-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--cd);border:1.5px solid var(--bd);border-radius:16px;padding:4px;margin:4px 0 14px;box-shadow:inset 0 -2px 6px rgba(175,115,195,.05)}.msa-nav button{border:0;background:transparent;color:var(--mu);font:inherit;font-size:13.5px;font-weight:700;padding:9px 10px;border-radius:12px;cursor:pointer;transition:background .15s,color .15s;min-height:40px}.msa-nav button:hover{color:var(--tx)}.msa-nav button.on{background:linear-gradient(135deg,#e27eb2,#c392ee);color:#fff;box-shadow:0 3px 10px rgba(195,146,238,.32)}
 .nv-hd,.fab-lb,.d-only,.d-pgt{display:none}
 @media(min-width:900px){
   body{padding-left:236px}
@@ -110,6 +111,7 @@ details summary{color:var(--ac);font-weight:600;cursor:pointer;font-size:13px;pa
   .pg-2col>.pg-side{position:sticky;top:24px}
   .pg-split{grid-template-columns:1.2fr 1fr;gap:18px;align-items:start}
   .msa-kpi{grid-template-columns:repeat(4,1fr);gap:10px}
+  .msa-nav{max-width:460px}
 }
 @media(max-width:520px){.hero .scn img{height:76px !important;max-width:118px !important}.hero .big{font-size:28px}}
 @media(min-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button.on{background:rgba(242,142,198,.16)}}
@@ -1874,10 +1876,8 @@ function msaTabLedger(){
   const all=msaLedger(),bMap=new Map((MSA.batches||[]).map(b=>[b.id,b]));
   const months=[...new Set(all.map(x=>x.d.slice(0,7)))].sort().reverse();
   const list=all.filter(x=>(MSA.catF=='all'||x.cat==MSA.catF)&&(!MSA.moF||x.d.slice(0,7)==MSA.moF));
-  const cats=[['all','Semua'],['reward','Reward Masuk'],['expense','Pengeluaran Diet'],['withdrawal','Tarik Tunai']];
   const actB=(MSA.batches||[]).filter(b=>b.status=='active');
-  return `<div class="lw-tabs">${cats.map(c=>`<button class="chip ${MSA.catF==c[0]?'on':''}" onclick="MSA.catF='${c[0]}';V()">${c[1]}</button>`).join('')}</div>
-  ${months.length?`<div class="f" style="margin-bottom:10px"><select style="grid-column:span 2" onchange="MSA.moF=this.value;V()"><option value="">Semua periode bulan</option>${months.map(m=>`<option value="${m}" ${MSA.moF==m?'selected':''}>${ML(m)}</option>`).join('')}</select></div>`:''}
+  return `<div class="f" style="margin-bottom:12px"><select aria-label="Filter kategori saldo" onchange="MSA.catF=this.value;V()"><option value="all" ${MSA.catF=='all'?'selected':''}>Semua kategori</option><option value="reward" ${MSA.catF=='reward'?'selected':''}>Reward Masuk</option><option value="expense" ${MSA.catF=='expense'?'selected':''}>Pengeluaran Diet</option><option value="withdrawal" ${MSA.catF=='withdrawal'?'selected':''}>Tarik Tunai</option></select><select aria-label="Filter bulan" onchange="MSA.moF=this.value;V()"><option value="">Semua bulan</option>${months.map(m=>`<option value="${m}" ${MSA.moF==m?'selected':''}>${ML(m)}</option>`).join('')}</select></div>
   <div class="pg-split">
     <div>
       ${list.length?`<div class="c">${list.map(x=>{
@@ -1938,13 +1938,13 @@ function msa(){
   if(!sb)return `<div class="row"><h2 style="margin:12px 0">Misi Sehat Adek</h2><button class="l" onclick="go('more')">‹ Lainnya</button></div><div class="c empty">${CHIBI('think',72)}<b>Butuh koneksi Supabase</b>Masuk ke akun SakuScope untuk mengelola Misi Sehat Adek.</div>`;
   if(!MSA.ready&&!MSA.loading&&!MSA.err)setTimeout(()=>msaLoad(0),0);
   const s=msaSummary();
-  const subTabs=[['ov','Ringkasan'],['per',`Riwayat Mingguan (${MSA.periods.length})`],['sal','Riwayat Saldo']];
+  const subTabs=[['ov','Ringkasan'],['per','Kalender'],['sal','Riwayat Saldo']];
   const body=!MSA.ready?(MSA.loading?`<div class="c empty">${CHIBI('happy',68)}<b>Memuat Misi Sehat Adek…</b>Menyinkronkan periode &amp; saldo dari database.</div>`:`<div class="c empty">${CHIBI('sweat',68)}<b>Gagal memuat</b>${e(MSA.err||'Cek koneksi lalu coba lagi.')}<br><button class="b" style="margin-top:12px" onclick="msaLoad(0)">Coba lagi</button></div>`)
     :(MSA.tab=='ov'?msaTabOverview():MSA.tab=='per'?msaTabPeriods():msaTabLedger());
   return `<div class="pg-hd"><div class="pg-hd-l"><button class="l m-only" style="padding:6px 4px 6px 0" onclick="go('more')">‹</button><h1 class="pg-t">Misi Sehat Adek</h1></div><div style="display:flex;align-items:center;gap:6px"><button class="l" onclick="msaLoad(0)">${MSA.loading?'Memuat…':'Segarkan'}</button><button class="b" style="min-height:40px;padding:8px 14px;font-size:13.5px" onclick="msaOpenWithdraw()">Tarik Tunai</button></div></div>
   <div class="mh" style="margin-top:4px"><div class="mh-w"><div><small>Saldo uang diet tersedia</small><div class="big2">${R(s.avail)}</div><small>Komitmen mingguan Rp35.000 · alokasi FIFO otomatis</small></div>${CHIBI(s.avail>0?'rich':'happy',72)}</div>
   <div class="msa-kpi"><div><small>Total reward</small><b>${R(s.totReward)}</b></div><div><small>Terpakai</small><b>${R(s.totExpense)}</b></div><div><small>Ditarik</small><b>${R(s.totWithdraw)}</b></div><div><small>Minggu berhasil</small><b class="gn">${s.passed} minggu</b></div></div></div>
-  <div class="lw-tabs">${subTabs.map(x=>`<button class="chip ${MSA.tab==x[0]?'on':''}" onclick="MSA.tab='${x[0]}';V()">${x[1]}</button>`).join('')}</div>
+  <div class="msa-nav" role="tablist">${subTabs.map(x=>`<button type="button" role="tab" aria-selected="${MSA.tab==x[0]}" class="${MSA.tab==x[0]?'on':''}" onclick="MSA.tab='${x[0]}';V()">${x[1]}</button>`).join('')}</div>
   ${body}${msaCheckinSheet()}${msaWithdrawSheet()}`;
 }
 let MSA_POP=0;
