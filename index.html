@@ -107,7 +107,7 @@ details summary{color:var(--ac);font-weight:600;cursor:pointer;font-size:13px;pa
 @media(max-width:520px){.hero .scn img{height:76px !important;max-width:118px !important}.hero .big{font-size:28px}}
 @media(min-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button.on{background:rgba(242,142,198,.16)}}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .msa-kpi>div{background:rgba(255,255,255,.09)}:root:not([data-theme="light"]) .db-av{background:rgba(255,255,255,.12);color:#f8effc}:root:not([data-theme="light"]) .msa-rem{background:linear-gradient(135deg,#3f2a1d,#3d2342);border-color:#6b4a33;color:#f8effc}:root:not([data-theme="light"]) .msa-rem small{color:#d3bfe4}:root:not([data-theme="light"]) .doa-ar{background:linear-gradient(135deg,#3d2342,#2f244a);border-color:#4b335c;color:#f8effc}:root:not([data-theme="light"]) .lw-kpi>div,:root:not([data-theme="light"]) .db-sum>div{background:rgba(255,255,255,.09)}:root:not([data-theme="light"]) .db-seg button.on-p{background:rgba(98,219,182,.16);border-color:rgba(98,219,182,.42);color:#62dbb6}:root:not([data-theme="light"]) .db-seg button.on-h{background:rgba(255,133,168,.16);border-color:rgba(255,133,168,.42);color:#ff85a8}:root:not([data-theme="light"]) .lw-badge.ns,:root:not([data-theme="light"]) .lw-day.ns{background:rgba(98,219,182,.16);border-color:rgba(98,219,182,.38);color:#62dbb6}:root:not([data-theme="light"]) .lw-badge.sp,:root:not([data-theme="light"]) .lw-day.sp{background:rgba(255,133,168,.16);border-color:rgba(255,133,168,.38);color:#ff85a8}:root:not([data-theme="light"]) .lw-badge.ac{background:rgba(242,142,198,.2);border-color:rgba(242,142,198,.4);color:#f28ec6}:root:not([data-theme="light"]) .lw-btn-sp{background:rgba(255,133,168,.12);border-color:rgba(255,133,168,.35) !important;color:#ff85a8}}</style></head><body><div id="app"></div>
-<nav id="nv"></nav><div id="ts"></div><div id="dqm"></div><div id="doam"></div>
+<nav id="nv"></nav><div id="ts"></div><div id="dqm"></div><div id="doam"></div><div id="msam"></div>
 <script>
 const _er=m=>{const d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;right:0;background:#c2410c;color:#fff;padding:8px;font-size:12px;z-index:99';d.textContent='Error: '+m;document.body.appendChild(d)};
 addEventListener('error',v=>_er(v.message+' @'+(v.lineno||'')+' '+String(v.error&&v.error.stack||'').split('\n').slice(1,3).join(' | ')));addEventListener('unhandledrejection',v=>_er(String(v.reason&&v.reason.message||v.reason)));
@@ -415,7 +415,7 @@ S.db=(db||[]).map(x=>({id:n++,u:x.id,dir:x.direction=='hutang'?'hutang':'piutang
 S.th=s?+s.small_tx_threshold:25000;
 const RW=rows();for(const k of ORD)H[k]=Object.fromEntries(RW[k].map(x=>[x[KEY[k]],JSON.stringify(x)]));H.th=S.th;
 try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}syncMsg='Tersinkron'}
-async function start(){try{await pull()}catch(x){syncMsg='Offline / gagal sinkron: '+(x.message||x)}V();await Promise.all([lwLoad(1),msaLoad(1)]);dqShow()}
+async function start(){try{await pull()}catch(x){syncMsg='Offline / gagal sinkron: '+(x.message||x)}V();await Promise.all([lwLoad(1),msaLoad(1)]);if(!msaPromptShow())dqShow()}
 function login(m){$('#nv').innerHTML='';$('#app').innerHTML=`<div style="text-align:center;margin-top:32px">${SCENE('squad',108)}<h2 style="margin:6px 0 12px">SakuScope</h2></div><div class="c"><div class="f" style="grid-template-columns:1fr"><input id="le" type="email" placeholder="Email" autocomplete="username"><input id="lp" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key=='Enter')doLogin()"></div><div class="row" style="margin-top:8px"><span class="rd">${e(m||'')}</span><button class="b" onclick="doLogin()">Masuk</button></div></div>`}
 async function doLogin(){const{data,error}=await sb.auth.signInWithPassword({email:$('#le').value.trim(),password:$('#lp').value});if(error)return login('Email atau password salah');UID=data.user.id;await start()}
 async function out(){try{await sb.auth.signOut()}catch(x){}try{localStorage.removeItem(K)}catch(x){}location.reload()}
@@ -1138,7 +1138,7 @@ function dqClose(){DQ_DONE=1;try{sessionStorage.setItem('saku_dq_seen','1')}catc
 function dqShow(){
   if(DQ_DONE)return;
   try{if(sessionStorage.getItem('saku_dq_seen')){DQ_DONE=1;return}}catch(_){}
-  if(PS||ed||BPE||RF||KC!=null||LW.wlEd||LW.claimTx||LW.cel||DB.ed||DB.pay||DOA_OPEN||MSA.ciEd||MSA.wdOpen)return;
+  if(PS||ed||BPE||RF||KC!=null||LW.wlEd||LW.claimTx||LW.cel||DB.ed||DB.pay||DOA_OPEN||MSA.ciEd||MSA.wdOpen||MSA_POP)return;
   const el=$('#dqm');if(!el)return;
   DQ_DONE=1;
   const ctx=dashQuoteCtx(),{q:q_,ch}=dashQuotePick(ctx);
@@ -1910,6 +1910,31 @@ function msa(){
   <div class="msa-kpi"><div><small>Total reward</small><b>${R(s.totReward)}</b></div><div><small>Terpakai</small><b>${R(s.totExpense)}</b></div><div><small>Ditarik</small><b>${R(s.totWithdraw)}</b></div><div><small>Minggu berhasil</small><b class="gn">${s.passed} minggu</b></div></div></div>
   <div class="lw-tabs">${subTabs.map(x=>`<button class="chip ${MSA.tab==x[0]?'on':''}" onclick="MSA.tab='${x[0]}';V()">${x[1]}</button>`).join('')}</div>
   ${body}${msaCheckinSheet()}${msaWithdrawSheet()}`;
+}
+let MSA_POP=0;
+function msaPromptClose(){MSA_POP=0;const el=$('#msam');if(el)el.innerHTML=''}
+async function msaPromptSubmit(pid,res){
+  if(MSA.busy)return;
+  const note=($('#msapn')&&$('#msapn').value.trim())||null;
+  MSA.busy=1;
+  try{
+    const{error}=await sb.rpc('saku_msa_checkin',{p_period_id:pid,p_result:res,p_note:note,p_is_correction:false});
+    if(error)throw error;
+    msaPromptClose();
+    await msaLoad(1);
+    toast(res=='passed'?'Mantap! Minggu lalu berhasil (+Rp35.000)':'Minggu lalu dicatat gugur');
+    if(msaSummary().dueList.length)msaPromptShow();
+  }catch(err){toast(String(err&&err.message||err))}
+  finally{MSA.busy=0;V()}
+}
+function msaPromptShow(){
+  if(!sb||!UID||!MSA.ready||MSA_POP)return false;
+  if(PS||ed||BPE||RF||KC!=null||LW.wlEd||LW.claimTx||LW.cel||DB.ed||DB.pay||DOA_OPEN||MSA.ciEd||MSA.wdOpen)return false;
+  const s=msaSummary();if(!s.dueList.length)return false;
+  const p=s.dueList[0],el=$('#msam');if(!el)return false;
+  MSA_POP=1;
+  el.innerHTML=`<div class="bk" onclick="msaPromptClose()"></div><div class="sh doa-pop" role="dialog" aria-modal="true" aria-labelledby="msap-t"><div style="width:40px;height:4px;border-radius:99px;background:var(--bd);margin:-6px auto 12px"></div><div style="margin-bottom:6px">${CHIBI('think',64,0)}</div><span class="lw-badge ac">Weekly Check-in · Misi Sehat Adek</span><b id="msap-t" class="sht" style="margin:8px 0 4px">Waktunya evaluasi minggu lalu!</b><div class="doa-id" style="text-align:center;margin:10px 0 12px"><b style="font-size:16px;display:block">${dn(p.start_date)} – ${dn(p.end_date)}</b><small style="display:block;margin-top:4px">Apakah adek berhasil menjaga komitmen diet minggu lalu?<br>Batas evaluasi s/d <b>${dn(p.eval_deadline)}</b> (lewat batas otomatis gugur).</small></div><input id="msapn" placeholder="Catatan evaluasi (opsional)" style="width:100%;margin-bottom:12px"><div class="lw-act" style="margin-top:0"><button class="lw-btn-ns" onclick="msaPromptSubmit('${p.id}','passed')">Berhasil (+Rp35rb)</button><button class="lw-btn-sp" onclick="msaPromptSubmit('${p.id}','failed')">Gugur</button></div><button class="l" style="margin-top:8px" onclick="msaPromptClose()">Nanti dulu</button></div>`;
+  return true;
 }
 boot();
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
